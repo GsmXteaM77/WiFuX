@@ -63,7 +63,7 @@ def _wifux_dir():
         pass
     return d
 
-# ── Lisensi offline per perangkat / Offline per-device license (v3.2) ──
+# ── Lisensi offline per perangkat / Offline per-device license (v3.3) ──
 _LICENSE_N = 16517214480402052456674370263535900255504924749837358809032606960990818281875688553083229960173317921911137155235138822404317448089352799649056081094020578226317981886410982110154688415861338778829749905988936340587261206731732252276401323877797658104364337898271640470743090124890471456180672531261441313642573662127148739414600536954837209200573705773046252105399113833168234631307740500815713514668100135263884517460384631572893100935772864240391321876003698335267155473473729978595464234727855630239473688020525502274969711069053071566995927372075585935705864443937123928671947097587972383932892110122904795756327
 _LICENSE_E = 65537
 def _device_id():
@@ -125,7 +125,7 @@ def _require_license():
                 continue
         print(url)
     while True:
-        print(f'{yellow}🔐 ' + tr('WiFuX memerlukan kunci izin dari GsmXteaM.', 'WiFuX requires a permission key from GsmXteaM.') + reset)
+        print(f'{yellow}🔐 ' + tr('WiFuX Premium memerlukan kunci izin dari GsmXteaM.', 'WiFuX Premium requires a permission key from GsmXteaM.') + reset)
         print(f'{cyan}' + tr('ID perangkat Anda:', 'Your device ID:') + f'{reset} {green}{device_id}{reset}')
         print(f'{white}' + tr('Minta kunci izin dengan mengirim ID perangkat ke:', 'Request a permission key by sending your device ID to:') + reset)
         print(f'  {green}[1]{reset} {green}WhatsApp{reset}')
@@ -162,7 +162,7 @@ def _require_license():
         lic_path.write_text(key + '\n', encoding='utf-8')
     except Exception:
         pass
-    print(tr('Kunci izin diterima. Selamat menggunakan WiFuX!', 'Permission key accepted. Enjoy WiFuX!'))
+    print(tr('Kunci izin diterima. Status: Premium. Selamat menggunakan WiFuX!', 'Permission key accepted. Status: Premium. Enjoy WiFuX!'))
     return True
 
 
@@ -260,7 +260,7 @@ def print(*args, **kwargs):
 def input(prompt=''):
     return _orig_input(_localize(prompt))
 
-print('\n\x1b[1;32m\n██╗    ██╗██╗███████╗██╗   ██╗██╗  ██╗\n██║    ██║██║██╔════╝██║   ██║╚██╗██╔╝\n██║ █╗ ██║██║█████╗  ██║   ██║ ╚███╔╝ \n██║███╗██║██║██╔══╝  ██║   ██║ ██╔██╗ \n╚███╔███╔╝██║██║     ╚██████╔╝██╔╝ ██╗\n ╚══╝╚══╝ ╚═╝╚═╝      ╚═════╝ ╚═╝  ╚═╝ \n\x1b[1;37m\n[\x1b[1;32m+\x1b[1;37m] Modified By: GsmXteaM (CrackMe)\n[\x1b[1;32m+\x1b[1;37m] GitHub     : GsmXteaM77\n[\x1b[1;32m+\x1b[1;37m] Facebook   : Ojo.Dumeh.Gan\n[\x1b[1;32m+\x1b[1;37m] Website    : https://github.com/GsmXteaM77 \n\x1b[1;32m\n\t\t\tVersion: WiFuX v3.2\n\x1b[1;37m\n')
+print('\n\x1b[1;32m\n██╗    ██╗██╗███████╗██╗   ██╗██╗  ██╗\n██║    ██║██║██╔════╝██║   ██║╚██╗██╔╝\n██║ █╗ ██║██║█████╗  ██║   ██║ ╚███╔╝ \n██║███╗██║██║██╔══╝  ██║   ██║ ██╔██╗ \n╚███╔███╔╝██║██║     ╚██████╔╝██╔╝ ██╗\n ╚══╝╚══╝ ╚═╝╚═╝      ╚═════╝ ╚═╝  ╚═╝ \n\x1b[1;37m\n[\x1b[1;32m+\x1b[1;37m] Modified By: GsmXteaM (CrackMe)\n[\x1b[1;32m+\x1b[1;37m] GitHub     : GsmXteaM77\n[\x1b[1;32m+\x1b[1;37m] Facebook   : Ojo.Dumeh.Gan\n[\x1b[1;32m+\x1b[1;37m] Website    : https://github.com/GsmXteaM77 \n\x1b[1;32m\n\t\t\tVersion: WiFuX v3.3\n\x1b[1;37m\n')
 
 class NetworkAddress:
     def __init__(self, mac):
@@ -1110,7 +1110,7 @@ class WiFiScanner:
 
     def prompt_network(self) -> str:
         os.system('clear')
-        print('\n\x1b[1;32m\n██╗    ██╗██╗███████╗██╗   ██╗██╗  ██╗\n██║    ██║██║██╔════╝██║   ██║╚██╗██╔╝\n██║ █╗ ██║██║█████╗  ██║   ██║ ╚███╔╝ \n██║███╗██║██║██╔══╝  ██║   ██║ ██╔██╗ \n╚███╔███╔╝██║██║     ╚██████╔╝██╔╝ ██╗\n ╚══╝╚══╝ ╚═╝╚═╝      ╚═════╝ ╚═╝  ╚═╝ \n\x1b[1;37m\n[\x1b[1;32m+\x1b[1;37m] Modified By: GsmXteaM (CrackMe)\n[\x1b[1;32m+\x1b[1;37m] GitHub     : GsmXteaM77\n[\x1b[1;32m+\x1b[1;37m] Facebook   : Ojo.Dumeh.Gan\n[\x1b[1;32m+\x1b[1;37m] Website    : https://github.com/GsmXteaM77 \n\x1b[1;32m\n\t\t\tVersion: WiFuX v3.2\n\x1b━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n')
+        print('\n\x1b[1;32m\n██╗    ██╗██╗███████╗██╗   ██╗██╗  ██╗\n██║    ██║██║██╔════╝██║   ██║╚██╗██╔╝\n██║ █╗ ██║██║█████╗  ██║   ██║ ╚███╔╝ \n██║███╗██║██║██╔══╝  ██║   ██║ ██╔██╗ \n╚███╔███╔╝██║██║     ╚██████╔╝██╔╝ ██╗\n ╚══╝╚══╝ ╚═╝╚═╝      ╚═════╝ ╚═╝  ╚═╝ \n\x1b[1;37m\n[\x1b[1;32m+\x1b[1;37m] Modified By: GsmXteaM (CrackMe)\n[\x1b[1;32m+\x1b[1;37m] GitHub     : GsmXteaM77\n[\x1b[1;32m+\x1b[1;37m] Facebook   : Ojo.Dumeh.Gan\n[\x1b[1;32m+\x1b[1;37m] Website    : https://github.com/GsmXteaM77 \n\x1b[1;32m\n\t\t\tVersion: WiFuX v3.3\n\x1b━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n')
         networks = self.iw_scanner()
         if not networks:
             print('[\x1b[1;31mi\x1b[1;37m] No WPS networks found!')

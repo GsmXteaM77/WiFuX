@@ -4,6 +4,10 @@ All notable changes to WiFuX are documented in this file.
 
 ---
 
+## v3.3 — 2026-12-15
+
+- WiFuX Premium: semua fitur hanya untuk pengguna Premium dengan kunci izin dari GsmXteaM; status Premium tampil di menu, kunci lama tetap berlaku.
+
 ## v3.2 — 2026-12-15
 
 - Kunci izin offline per perangkat: WiFuX menampilkan ID perangkat dan hanya berjalan setelah kunci izin dari GsmXteaM dimasukkan; kunci tersimpan di `~/.WiFuX/license` dan tidak bisa dipakai di perangkat lain.
