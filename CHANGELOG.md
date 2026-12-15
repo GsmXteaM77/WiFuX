@@ -4,6 +4,10 @@ All notable changes to WiFuX are documented in this file.
 
 ---
 
+## v3.5 — 2026-12-15
+
+- Menu [M] Perangkat Aktif di Router (kode menu 11 Reverse_Wifi: ping sweep paralel 50 pekerja, ARP empat jalur, penyaring host hantu, vendor MAC, peran Gateway/Perangkat ini/Perangkat lain, hasil terakhir tersimpan), menu [R] menampilkan MAC/model router dan bantuan user/pass default 28 merek, legenda tanda jaringan dwibahasa, banner sekali saja tanpa jejak, daftar rentan Pixie Dust ditambah AirLive/Alfa/Arris dan vulnwsc.txt digabung dari OneShot-Extended menjadi 689 entri, menu [7] menampilkan semua model.
+
 ## v3.4 — 2026-12-15
 
 - WiFuX Premium lengkap: kunci dengan masa berlaku (30/90/365 hari/selamanya) dan nama pemilik, menu [S] Status Lisensi, sapaan pemilik di header, menu [T] Tema Premium 30 warna dwibahasa, banner WIFUX ikut warna tema, laporan HTML Premium, notifikasi update Premium, menu [R] Halaman Router otomatis membuka admin router dari gateway terdeteksi, menu [M] Monitor Live WiFi memantau perangkat terhubung (IP/MAC/status) dengan refresh. Kunci lama tetap berlaku selamanya, status Monitor Live dwibahasa AKTIF/LAMA.

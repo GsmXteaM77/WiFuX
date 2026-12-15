@@ -59,7 +59,7 @@ def tr(id_text, en_text):
     return id_text if LANG == 'id' else en_text
 
 _PHRASES = [
-    ('Help Guide — v3.4', 'Panduan Bantuan — v3.4'),
+    ('Help Guide — v3.5', 'Panduan Bantuan — v3.5'),
     ('Press Enter to go back to menu...', 'Tekan Enter untuk kembali ke menu...'),
     ('What do you want to know? Pick a number:', 'Mau tahu apa? Pilih nomor:'),
     ('What is WiFuX? Introduction', 'Apa itu WiFuX? Pengenalan'),
@@ -292,7 +292,7 @@ def banner():
 ██║███╗██║██║██╔══╝  ██║   ██║ ██╔██╗
 ╚███╔███╔╝██║██║     ╚██████╔╝██╔╝ ██╗
  ╚══╝╚══╝ ╚═╝╚═╝      ╚═════╝ ╚═╝  ╚═╝\033[0m
-{C}         Help Guide — v3.4{RS}
+{C}         Help Guide — v3.5{RS}
 {M}         ★ Stay With Reverse{RS}
 ''')
 
@@ -916,4 +916,4 @@ def main():
 
 if __name__ == '__main__':
     main()
-# Menu Premium v3.4: [M] Monitor Live WiFi / Live WiFi Monitor, [R] Halaman Router / Router Page, [S] Status Lisensi / License Status, [T] Tema Premium / Premium Theme
+# Menu Premium v3.5: [M] Perangkat Aktif di Router / Active Devices on Router, [R] Halaman Router / Router Page, [S] Status Lisensi / License Status, [T] Tema Premium / Premium Theme

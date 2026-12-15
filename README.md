@@ -9,7 +9,7 @@
  ╚══╝╚══╝ ╚═╝╚═╝      ╚═════╝ ╚═╝  ╚═╝
 ```
 
-**WiFuX Premium v3.4** — WPS Security Auditing Tool for Android / Termux
+**WiFuX Premium v3.5** — WPS Security Auditing Tool for Android / Termux
 
 👾 **GSMXTEAM — Reverse Engineer**
 
@@ -27,7 +27,7 @@
 
 WiFuX adalah tool audit keamanan WPS (Wi-Fi Protected Setup) untuk Android yang berjalan di Termux. Tool ini mengotomatiskan pengujian Pixie Dust dan Bruteforce PIN terhadap router yang mengaktifkan WPS, supaya pemilik jaringan bisa mengevaluasi kekuatan routernya sendiri.
 
-Versi **3.4** adalah rilis source bersih oleh **GsmXteaM (CrackMe)**: `main.py` dan `w1.py` yang sebelumnya ter-obfuscation (marshal bytecode) sudah di-decompile kembali menjadi source Python yang terbaca, tanpa obfuscation lagi, sehingga bisa dijalankan di Python modern dan diedit bebas.
+Versi **3.5** adalah rilis source bersih oleh **GsmXteaM (CrackMe)**: `main.py` dan `w1.py` yang sebelumnya ter-obfuscation (marshal bytecode) sudah di-decompile kembali menjadi source Python yang terbaca, tanpa obfuscation lagi, sehingga bisa dijalankan di Python modern dan diedit bebas.
 
 > Gunakan hanya pada jaringan milik sendiri atau yang kamu punya izin tertulis untuk menguji. Be ethical hacking, not a criminal.
 
@@ -55,7 +55,7 @@ Versi **3.4** adalah rilis source bersih oleh **GsmXteaM (CrackMe)**: `main.py` 
 | Profil Target (menu P) | Simpan BSSID + mode favorit (`~/.WiFuX/profiles.json`), jalankan/hapus dari menu |
 | Audit Pasif (menu A / `--passive-audit`) | Scan saja tanpa serangan, skor kerentanan WPS 0-100 per jaringan |
 | Notifikasi update Premium | Menu mengecek segera setiap dibuka dan memberi tahu bila ada update, diam saat offline |
-| Monitor Live WiFi (menu M) | Pantau perangkat terhubung di router (IP/MAC/status AKTIF/LAMA dwibahasa) dengan refresh |
+| Perangkat Aktif di Router (menu M) | Pantau perangkat terhubung di router (IP/MAC/status AKTIF/LAMA dwibahasa) dengan refresh |
 | Halaman Router (menu R) | Membuka admin router otomatis dari gateway terdeteksi |
 | Status Lisensi (menu S) | Kartu Premium: pemilik, ID perangkat, masa berlaku kunci |
 | Tema Premium (menu T) | 30 warna dwibahasa, banner WIFUX ikut warna tema |
@@ -218,4 +218,4 @@ Itu membantu proyek ini berkembang.
 
 ## Kunci Izin
 
-WiFuX v3.4 memerlukan kunci izin offline per perangkat dari GsmXteaM. Saat pertama dibuka, WiFuX menampilkan ID perangkat; kirim ID tersebut lewat WhatsApp/Telegram untuk meminta kunci. Kunci tersimpan di perangkat dan tidak bisa dipakai di perangkat lain.
+WiFuX v3.5 memerlukan kunci izin offline per perangkat dari GsmXteaM. Saat pertama dibuka, WiFuX menampilkan ID perangkat; kirim ID tersebut lewat WhatsApp/Telegram untuk meminta kunci. Kunci tersimpan di perangkat dan tidak bisa dipakai di perangkat lain.
