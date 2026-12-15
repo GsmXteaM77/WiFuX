@@ -1037,6 +1037,8 @@ class WiFuXMenu:
                 self._pause(tr('Tekan Enter untuk kembali...', 'Press Enter to return...'))
                 continue
             if choice != '1':
+                print(f'{warn} ' + tr('Pilihan tidak valid.', 'Invalid choice.'))
+                self._pause(tr('Tekan Enter untuk kembali...', 'Press Enter to return...'))
                 continue
             # Pindai: ping sweep paralel 50 pekerja + ARP empat jalur + vendor/peran
             devices, seen, gw = [], set(), ''
@@ -1082,11 +1084,14 @@ class WiFuXMenu:
                         seen.add(_mac)
                         _role = tr('Gateway (router)', 'Gateway (router)') if _ip == gw else tr('Perangkat lain', 'Other device')
                         devices.append({'ip': _ip, 'mac': _mac, 'vendor': _vendor_from_mac(_mac), 'role': _role, 'state': _state})
+            devices.sort(key=lambda d: [int(x) for x in d['ip'].split('.')] if d['ip'].count('.') == 3 else [999])
             print(f'\n{cyan}┌─[ WiFuX Premium ]─•─[ ' + tr('Peta Perangkat', 'Device Map') + f' ]─[ {len(devices)} ' + tr('perangkat', 'devices') + f' ]┐{reset}')
             for i, d in enumerate(devices, 1):
                 _st = {'REACHABLE': tr('AKTIF', 'REACHABLE'), 'STALE': tr('LAMA', 'STALE')}.get(d['state'], d['state'])
                 print(f"{cyan}│{reset}  {green}[{i:02d}]{reset} {white}{d['ip']:<15}{reset} {yellow}{d['mac']}{reset} {cyan}{_st}{reset}")
                 print(f"{cyan}│{reset}       {d['vendor']} — {d['role']}")
+            if not devices:
+                print(f'{cyan}│{reset}  {warn} ' + tr('Tidak ada perangkat terdeteksi. Cek WiFi dan root.', 'No devices detected. Check WiFi and root.'))
             print(f'{cyan}└──────────────────────────────────────────────┘{reset}')
             try:
                 _dir = Path.home() / '.WiFuX'
