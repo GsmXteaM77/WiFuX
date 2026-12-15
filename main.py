@@ -1028,6 +1028,21 @@ class WiFuXMenu:
                             devices.append((parts[0], mac, parts[-1]))
             except Exception:
                 pass
+            for _cmd in (['su', '-c', 'ip neigh show'], ['su', '-c', 'cat /proc/net/arp']):
+                try:
+                    _out = _sp.run(_cmd, capture_output=True, text=True, timeout=5).stdout
+                    for _line in _out.splitlines():
+                        _parts = _line.split()
+                        if 'lladdr' in _parts and 'FAILED' not in _parts and 'INCOMPLETE' not in _parts and 'PROBE' not in _parts and not _parts[0].startswith('fe80'):
+                            _mac = _parts[_parts.index('lladdr') + 1]
+                            if _mac not in seen:
+                                seen.add(_mac)
+                                devices.append((_parts[0], _mac, _parts[-1]))
+                        elif len(_parts) >= 4 and _parts[3] != '00:00:00:00:00:00' and ':' in _parts[3] and _parts[3] not in seen:
+                            seen.add(_parts[3])
+                            devices.append((_parts[0], _parts[3], 'ARP'))
+                except Exception:
+                    pass
             try:
                 for line in Path('/proc/net/arp').read_text(encoding='utf-8').splitlines()[1:]:
                     parts = line.split()
@@ -1048,12 +1063,14 @@ class WiFuXMenu:
                     if gw and gw.count('.') == 3:
                         base = gw.rsplit('.', 1)[0]
                         print(f'{cyan}' + tr('Memindai perangkat di jaringan...', 'Scanning devices on the network...') + f'{reset}')
-                        procs = [_sp.Popen(['ping', '-c', '1', '-w', '1', f'{base}.{i}'], stdout=_sp.DEVNULL, stderr=_sp.DEVNULL) for i in range(1, 255)]
-                        for proc in procs:
+                        from concurrent.futures import ThreadPoolExecutor as _TPE
+                        def _ping_one(_i):
                             try:
-                                proc.wait(timeout=3)
+                                _sp.run(['ping', '-c', '1', '-w', '1', f'{base}.{_i}'], stdout=_sp.DEVNULL, stderr=_sp.DEVNULL, timeout=3)
                             except Exception:
-                                proc.kill()
+                                pass
+                        with _TPE(max_workers=50) as _pool:
+                            list(_pool.map(_ping_one, range(1, 255)))
                         for line in Path('/proc/net/arp').read_text(encoding='utf-8').splitlines()[1:]:
                             parts = line.split()
                             if len(parts) >= 4 and parts[3] != '00:00:00:00:00:00' and parts[3] not in seen:
