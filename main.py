@@ -820,7 +820,6 @@ class WiFuXMenu:
 
     def _run_cmd(self, cmd):
         self._clear()
-        self._header()
         try:
             os.system(cmd)
         except (KeyboardInterrupt, EOFError):
