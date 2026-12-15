@@ -4124,8 +4124,8 @@ Returns (level, vendor):
 
         if not print_list:
             return network_list
-        print('Network marks: {1} {0} {2} {0} {3} {0} {4} {0} {5}'.format('|', colored('Strong Chance', color='bright_green'), colored('Worth a Try', color='magenta'), colored('Low Chance', color='orange'), colored('Stored', color='yellow'), colored('WPS Locked', color='red')))
-        print('Networks list:\n')
+        print(tr('Tanda jaringan:', 'Network marks:') + '  {1} {0} {2} {0} {3} {0} {4} {0} {5}'.format('|', colored(tr('Peluang Tinggi', 'Strong Chance'), color='bright_green'), colored(tr('Layak Dicoba', 'Worth a Try'), color='magenta'), colored(tr('Peluang Rendah', 'Low Chance'), color='orange'), colored(tr('Tersimpan', 'Stored'), color='yellow'), colored(tr('WPS Terkunci', 'WPS Locked'), color='red')))
+        print(tr('Daftar jaringan:', 'Networks list:') + '\n')
         network_list_items = list(network_list.items())
         if self.reverse_scan:
             network_list_items = network_list_items[::-1]
