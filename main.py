@@ -919,6 +919,8 @@ class WiFuXMenu:
             self._clear()
             self._header()
             devices = []
+            seen = set()
+            # 1) Tabel tetangga ip neigh
             try:
                 out = _sp.run(['ip', 'neigh'], capture_output=True, text=True, timeout=5).stdout
                 for line in out.splitlines():
@@ -926,10 +928,46 @@ class WiFuXMenu:
                     if 'lladdr' in parts and 'FAILED' not in parts and 'INCOMPLETE' not in parts:
                         ip = parts[0]
                         mac = parts[parts.index('lladdr') + 1]
-                        state = parts[-1]
-                        devices.append((ip, mac, state))
+                        if mac not in seen:
+                            seen.add(mac)
+                            devices.append((ip, mac, parts[-1]))
             except Exception:
                 pass
+            # 2) /proc/net/arp (sering lebih lengkap di Android)
+            try:
+                for line in Path('/proc/net/arp').read_text(encoding='utf-8').splitlines()[1:]:
+                    parts = line.split()
+                    if len(parts) >= 4 and parts[3] != '00:00:00:00:00:00' and parts[3] not in seen:
+                        seen.add(parts[3])
+                        devices.append((parts[0], parts[3], 'ARP'))
+            except Exception:
+                pass
+            # 3) Ping sweep subnet gateway biar perangkat muncul, lalu baca ulang ARP
+            if len(devices) <= 1:
+                try:
+                    gw = ''
+                    out = _sp.run(['ip', 'route'], capture_output=True, text=True, timeout=5).stdout
+                    for line in out.splitlines():
+                        parts = line.split()
+                        if parts[:1] == ['default'] and 'via' in parts:
+                            gw = parts[parts.index('via') + 1]
+                            break
+                    if gw and gw.count('.') == 3:
+                        base = gw.rsplit('.', 1)[0]
+                        print(f'{cyan}' + tr('Memindai perangkat di jaringan...', 'Scanning devices on the network...') + f'{reset}')
+                        procs = [_sp.Popen(['ping', '-c', '1', '-W', '1', f'{base}.{i}'], stdout=_sp.DEVNULL, stderr=_sp.DEVNULL) for i in range(1, 255)]
+                        for proc in procs:
+                            try:
+                                proc.wait(timeout=3)
+                            except Exception:
+                                proc.kill()
+                        for line in Path('/proc/net/arp').read_text(encoding='utf-8').splitlines()[1:]:
+                            parts = line.split()
+                            if len(parts) >= 4 and parts[3] != '00:00:00:00:00:00' and parts[3] not in seen:
+                                seen.add(parts[3])
+                                devices.append((parts[0], parts[3], 'ARP'))
+                except Exception:
+                    pass
             print(f'{cyan}┌─[ WiFuX Premium ]─•─[ ' + tr('Monitor Live WiFi', 'Live WiFi Monitor') + f' ]─[ {len(devices)} ' + tr('perangkat', 'devices') + f' ]┐{reset}')
             if devices:
                 for i, (ip, mac, state) in enumerate(devices, 1):
