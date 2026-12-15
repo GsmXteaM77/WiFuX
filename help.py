@@ -151,7 +151,7 @@ _PHRASES = [
     ('Log all activity to a file', 'Catat semua aktivitas ke file'),
     ('Network Scan', 'Scan Jaringan'),
     ('File with list of vulnerable devices', 'File daftar perangkat rentan'),
-    ('Auto-add cracked devices to vuln list', 'Otomatis tambah perangkat terbuka ke daftar rentan'),
+    ('Auto-add to vuln list', 'Tambah otomatis ke daftar rentan'),
     ('Reverse the network list order', 'Balik urutan daftar jaringan'),
     ('Detect routers with weak WPS algorithm', 'Deteksi router algoritma WPS lemah'),
     ('Analyze signal strength before attack', 'Analisis kekuatan sinyal sebelum serangan'),
@@ -159,8 +159,8 @@ _PHRASES = [
     ('Show all Pixie Dust vulnerable routers', 'Tampilkan semua router rentan Pixie Dust'),
     ('Show all router models in database', 'Tampilkan semua model router di database'),
     ('Quick Launch', 'Jalankan Cepat'),
-    ('Run with default settings (wlan0 + Pixie Dust)', 'Jalankan pengaturan bawaan (wlan0 + Pixie Dust)'),
-    ('Open WiFuX interactive menu (no auto-attack)', 'Buka menu interaktif WiFuX (tanpa auto-attack)'),
+    ('Default wlan0 + Pixie Dust', 'Pengaturan bawaan wlan0 + Pixie'),
+    ('Open WiFuX interactive menu (no auto-attack)', 'Menu interaktif WiFuX'),
     ('Run old engine (w1.py) with wlan0', 'Jalankan engine lama (w1.py) dengan wlan0'),
     ('Update WiFuX to latest version', 'Update WiFuX ke versi terbaru'),
     ('Show this help guide', 'Tampilkan panduan bantuan ini'),
@@ -168,7 +168,7 @@ _PHRASES = [
     ('Contact the developer (GsmXteaM)', 'Kontak developer (GsmXteaM)'),
     ("Don't touch Android WiFi settings", 'Jangan ubah pengaturan WiFi Android'),
     ('Enable MediaTek WiFi driver', 'Aktifkan driver WiFi MediaTek'),
-    ('Auto-unblock if rfkill is blocking WiFi', 'Buka blokir otomatis jika rfkill memblokir WiFi'),
+    ('Auto-unblock if rfkill is blocking WiFi', 'Buka blokir rfkill WiFi'),
     ('Bring interface down after finishing', 'Matikan interface setelah selesai'),
     ('Other', 'Lainnya'), ('Show detailed debug output', 'Tampilkan output debug detail'),
     ('Restart scan after finishing', 'Ulangi scan setelah selesai'),
@@ -551,7 +551,7 @@ def section_commands():
 
 {Y}  ─── Network Scan ───{RS}
   {G}--vuln-list{RS}       File with list of vulnerable devices
-  {G}--auto-vuln-list{RS}  Auto-add cracked devices to vuln list
+  {G}--auto-vuln-list{RS}  Auto-add to vuln list
   {G}-r{RS}, {G}--reverse-scan{RS} Reverse the network list order
   {G}--detect-weak-algo{RS} Detect routers with weak WPS algorithm
   {G}--signal-analysis{RS}  Analyze signal strength before attack
@@ -559,7 +559,7 @@ def section_commands():
   {G}--pixie-list{RS}       Show all Pixie Dust vulnerable routers
   {G}--list-all-models{RS}  Show all router models in database
 
-{Y}  ─── Quick Launch ───{RS}\n  {G}wifux{RS}              Run with default settings (wlan0 + Pixie Dust)\n  {G}wifux menu{RS}         Open WiFuX interactive menu (no auto-attack)\n  {G}wifux old{RS}          Run old engine (w1.py) with wlan0\n  {G}wifux update{RS}       Update WiFuX to latest version\n  {G}wifux help{RS}         Show this help guide\n  {G}wifux fix{RS}          Fix root/superuser issues\n  {G}wifux contact{RS}      Contact the developer (GsmXteaM)\n\n{Y}  ─── Android / Termux ───{RS}
+{Y}  ─── Quick Launch ───{RS}\n  {G}wifux{RS}              Default wlan0 + Pixie Dust\n  {G}wifux menu{RS}         Open WiFuX interactive menu (no auto-attack)\n  {G}wifux old{RS}          Run old engine (w1.py) with wlan0\n  {G}wifux update{RS}       Update WiFuX to latest version\n  {G}wifux help{RS}         Show this help guide\n  {G}wifux fix{RS}          Fix root/superuser issues\n  {G}wifux contact{RS}      Contact the developer (GsmXteaM)\n\n{Y}  ─── Android / Termux ───{RS}
   {G}--dts{RS}              Don't touch Android WiFi settings
   {G}--mtk-wifi{RS}         Enable MediaTek WiFi driver
   {G}--handle-rfkill{RS}    Auto-unblock if rfkill is blocking WiFi
