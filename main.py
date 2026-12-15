@@ -34,6 +34,122 @@ ask = f'{cyan}[{white}?{cyan}]{reset}'
 iinfo = f'{blue}[{white}i{blue}]{reset}'
 p_ok = f'{green}[{white}P{green}]{reset}'
 
+# ── Bahasa / Language (id|en) ─────────────────
+def _load_lang():
+    env = os.environ.get('WIFUX_LANG', '').strip().lower()
+    if env in ('id', 'en'):
+        return env
+    try:
+        val = (pathlib.Path.home() / '.WiFuX' / 'lang').read_text(encoding='utf-8').strip().lower()
+        if val in ('id', 'en'):
+            return val
+    except Exception:
+        pass
+    return 'id'
+
+LANG = _load_lang()
+
+def set_lang(lang):
+    global LANG
+    if lang in ('id', 'en'):
+        LANG = lang
+        os.environ['WIFUX_LANG'] = lang
+        try:
+            d = pathlib.Path.home() / '.WiFuX'
+            d.mkdir(parents=True, exist_ok=True)
+            (d / 'lang').write_text(lang + '\n', encoding='utf-8')
+        except Exception:
+            pass
+    return LANG
+
+def tr(id_text, en_text):
+    return id_text if LANG == 'id' else en_text
+
+_PHRASES = [
+    ('No WPS networks found!', 'Tidak ada jaringan WPS ditemukan!'),
+    ('Turn on your hotspot if turned off!', 'Nyalakan hotspot jika mati!'),
+    ('Turn on wifi for some moment then turn off!', 'Nyalakan WiFi sebentar lalu matikan!'),
+    ('Turn off location if turned on!', 'Matikan lokasi jika menyala!'),
+    ('Restarting in', 'Memulai ulang dalam'), ('second!', 'detik!'),
+    ('Invalid number', 'Nomor tidak valid'),
+    ('Run it as root', 'Jalankan sebagai root'),
+    ('Unable to up interface', 'Tidak bisa mengaktifkan interface'),
+    ('WiFi is rfkill blocked — attempting to unblock…', 'WiFi terblokir rfkill — mencoba membuka blokir…'),
+    ('Running wpa_supplicant…', 'Menjalankan wpa_supplicant…'),
+    ('Running Pixiewps…', 'Menjalankan Pixiewps…'),
+    ('Scanning…', 'Memindai…'), ('Authenticating…', 'Autentikasi…'), ('Authenticated', 'Terautentikasi'),
+    ('Associating with AP…', 'Menghubungkan ke AP…'), ('Associated with', 'Terhubung ke'),
+    ('Sending EAPOL Start…', 'Mengirim EAPOL Start…'),
+    ('Received Identity Request', 'Menerima Identity Request'),
+    ('Sending Identity Response…', 'Mengirim Identity Response…'),
+    ('Selected AP:', 'AP terpilih:'),
+    ('Sending WPS Message', 'Mengirim Pesan WPS'), ('Received WPS Message', 'Menerima Pesan WPS'),
+    ('Received WSC NACK', 'Menerima WSC NACK'), ('Error: wrong PIN code', 'Error: kode PIN salah'),
+    ('The first half of the PIN is valid', 'Separuh pertama PIN valid'),
+    ('length, skipping', 'panjang tidak valid, dilewati'), ('Invalid', 'Tidak valid'),
+    ('Credentials saved to', 'Kredensial disimpan ke'),
+    ('This network was already cracked!', 'Jaringan ini sudah pernah terbuka!'),
+    ('No saved bruteforce sessions found.', 'Tidak ada sesi bruteforce tersimpan.'),
+    ('Saved Sessions', 'Sesi Tersimpan'), ('Attempts', 'Percobaan'), ('Saved at', 'Disimpan pada'),
+    ('Resume with:', 'Lanjutkan dengan:'), ('session(s) in', 'sesi di'),
+    ('No cracked networks found in storage', 'Tidak ada jaringan terbuka di penyimpanan'),
+    ('Cracked Networks', 'Jaringan Terbuka'), ('total):', 'total):'),
+    ('Router Database', 'Database Router'), ('vendors in database', 'vendor di database'), ('models)', 'model)'),
+    ('Weak Algorithm Detection', 'Deteksi Algoritma Lemah'),
+    ('No weak-algorithm vendors detected in current scan.', 'Tidak ada vendor algoritma lemah terdeteksi di scan ini.'),
+    ('PIXIE DUST VULNERABLE ROUTERS — WiFuX DATABASE', 'ROUTER RENTAN PIXIE DUST — DATABASE WiFuX'),
+    ('Total Pixie Dust vulnerable vendors:', 'Total vendor rentan Pixie Dust:'),
+    ('Failed to load vuln list:', 'Gagal memuat daftar rentan:'),
+    ('Error saving data:', 'Error menyimpan data:'),
+    ('Error while retrieving scan state:', 'Error mengambil status scan:'),
+    ('Android: disabling Wi-Fi', 'Android: mematikan Wi-Fi'), ('Android: enabling Wi-Fi', 'Android: menyalakan Wi-Fi'),
+    ('Error while disabling Wi-Fi:', 'Error mematikan Wi-Fi:'), ('Error while enabling Wi-Fi:', 'Error menyalakan Wi-Fi:'),
+    ('Saved', 'Tersimpan'), ('Progress :', 'Progres :'), ('Speed :', 'Kecepatan :'), ('ETA :', 'Perkiraan :'),
+    ('Starting WPS push button connection', 'Memulai koneksi tombol WPS'),
+    ('PINs generated for', 'PIN dibuat untuk'), ('The only probable PIN is selected:', 'PIN yang paling mungkin dipilih:'),
+    ('Quick Command Reference', 'Referensi Perintah Cepat'),
+    ('WiFi interface name (required)', 'Nama interface WiFi (wajib)'),
+    ('Target router MAC address', 'Alamat MAC router target'),
+    ('Pixie Dust attack (fast, try first)', 'Serangan Pixie Dust (cepat, coba dulu)'),
+    ('Bruteforce attack (slow, tries all)', 'Serangan Bruteforce (lambat, coba semua)'),
+    ('Try a specific PIN manually', 'Coba PIN tertentu manual'),
+    ('Pixie Dust full range (stronger)', 'Pixie Dust rentang penuh (lebih kuat)'),
+    ('Delay between attempts (avoid lock)', 'Jeda antar percobaan (hindari kunci)'),
+    ('WPS response timeout [default: 10s]', 'Timeout respons WPS [bawaan: 10s]'),
+    ('Max attempts [0 = unlimited]', 'Maks percobaan [0 = tanpa batas]'),
+    ('Ignore router lock, keep going', 'Abaikan kunci router, lanjut terus'),
+    ('Change MAC on each attempt', 'Ganti MAC tiap percobaan'),
+    ('Loop — restart scan after finishing', 'Loop — ulangi scan setelah selesai'),
+    ('Verbose — show detailed output', 'Verbose — tampilkan output detail'),
+    ('Push Button Connect (WPS button)', 'Push Button Connect (tombol WPS)'),
+    ("Don't touch Android WiFi settings", 'Jangan ubah pengaturan WiFi Android'),
+    ('Auto-unblock WiFi if rfkill blocked', 'Buka blokir WiFi otomatis jika rfkill'),
+    ('Continue previous bruteforce session', 'Lanjutkan sesi bruteforce sebelumnya'),
+    ('Show all saved sessions', 'Tampilkan semua sesi tersimpan'),
+    ('Show Pixie Dust vulnerable routers', 'Tampilkan router rentan Pixie Dust'),
+    ('Save cracked results as HTML report', 'Simpan hasil sebagai laporan HTML'),
+    ('Default interface name (may vary)', 'Nama interface bawaan (bisa beda)'),
+    ('Example:', 'Contoh:'), ('Full guide:', 'Panduan lengkap:'),
+    ('Goodbye!', 'Sampai jumpa!'),
+]
+def _localize(text):
+    if LANG != 'id' or not isinstance(text, str):
+        return text
+    for en, idn in _PHRASES:
+        if en in text:
+            text = text.replace(en, idn)
+    return text
+
+import builtins as _builtins
+_orig_print = _builtins.print
+_orig_input = _builtins.input
+def print(*args, **kwargs):
+    _orig_print(*[_localize(a) if isinstance(a, str) else a for a in args], **kwargs)
+def input(prompt=''):
+    return _orig_input(_localize(prompt))
+
+
+
 def _print_banner():
     print('\x1b[1;32m\n██╗    ██╗██╗███████╗██╗   ██╗██╗  ██╗\n██║    ██║██║██╔════╝██║   ██║╚██╗██╔╝\n██║ █╗ ██║██║█████╗  ██║   ██║ ╚███╔╝ \n██║███╗██║██║██╔══╝  ██║   ██║ ██╔██╗ \n╚███╔███╔╝██║██║     ╚██████╔╝██╔╝ ██╗\n ╚══╝╚══╝ ╚═╝╚═╝      ╚═════╝ ╚═╝  ╚═╝\x1b[0m\n\n\x1b[1;36m╭──────────────────────────────────────────╮\n\x1b[1;36m│ \x1b[1;33m✦ \x1b[1;32mAuthor  \x1b[1;37m: GsmXteaM (CrackMe)           \x1b[1;36m│\n\x1b[1;36m│ \x1b[1;33m✦ \x1b[1;32mGitHub  \x1b[1;37m: GsmXteaM77                   \x1b[1;36m│\n\x1b[1;36m│ \x1b[1;33m✦ \x1b[1;32mFacebook\x1b[1;37m: Ojo.Dumeh.Gan                \x1b[1;36m│\n\x1b[1;36m│ \x1b[1;33m✦ \x1b[1;32mWebsite \x1b[1;37m: https://github.com/GsmXteaM77\x1b[1;36m│\n\x1b[1;36m╰──────────────────────────────────────────╯\x1b[0m\n       \x1b[1;35m★ \x1b[1;32mVersion \x1b[1;37m: \x1b[1;32mv3.0 \x1b[1;31m(Latest Release)\x1b[0m\n\n\x1b[1;37m[\x1b[1;31m!\x1b[1;37m] \x1b[1;33mUpdate: Type \x1b[1;32mwifux update\x1b[1;33m in terminal\x1b[0m\n\x1b[1;37m[\x1b[1;34m✦\x1b[1;37m] \x1b[1;33mContact: \x1b[1;32mwifux contact \x1b[1;37m|\x1b[1;33m Help: \x1b[1;32mwifux help\x1b[0m\n')
 
@@ -45,7 +161,9 @@ class WiFuXMenu:
     Contact option runs contact.py from the same directory.
     '''
 
-    MENU_ITEMS = [('1', 'Smart Auto Scan'), ('2', 'Scan & Pixie Dust'), ('3', 'Scan & Bruteforce'), ('4', 'Target Specific BSSID'), ('5', 'List Saved Sessions'), ('6', 'Signal Analysis'), ('7', 'Pixie Dust Vuln List'), ('8', 'Router Database'), ('9', 'View Cracked Networks'), ('0', 'Contact GSMXTEAM'), ('q', 'Exit')]
+    @property
+    def MENU_ITEMS(self):
+        return [('1', tr('Scan Otomatis Pintar', 'Smart Auto Scan')), ('2', tr('Scan & Pixie Dust', 'Scan & Pixie Dust')), ('3', tr('Scan & Bruteforce', 'Scan & Bruteforce')), ('4', tr('Target BSSID Tertentu', 'Target Specific BSSID')), ('5', tr('Daftar Sesi Tersimpan', 'List Saved Sessions')), ('6', tr('Analisis Sinyal', 'Signal Analysis')), ('7', tr('Daftar Rentan Pixie Dust', 'Pixie Dust Vuln List')), ('8', tr('Database Router', 'Router Database')), ('9', tr('Lihat Jaringan Terbuka', 'View Cracked Networks')), ('L', tr('Pilih Bahasa / Language', 'Pilih Bahasa / Language')), ('0', tr('Kontak GSMXTEAM', 'Contact GSMXTEAM')), ('q', tr('Keluar', 'Exit'))]
     def __init__(self, interface='wlan0'):
         self.interface = interface
 
@@ -57,7 +175,7 @@ class WiFuXMenu:
         print(f'{cyan}{'━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━'}{reset}\n')
 
     def _show_menu(self):
-        print(f'{cyan}┌─[ WiFuX ]─•─[ Main Menu ]────────────────────┐{reset}')
+        print(f'{cyan}┌─[ WiFuX ]─•─[ ' + tr('Menu Utama', 'Main Menu') + ' ]────────────────────┐' + reset)
         for item in self.MENU_ITEMS:
             key, label = item
             if key == 'q':
@@ -71,25 +189,27 @@ class WiFuXMenu:
 
     def _check_root(self):
         if os.getuid() != 0:
-            print(f'{err} This option requires root. Run: sudo python wifux.py')
-            input(f'[{yellow}?{reset}] Press Enter to continue...')
+            print(f"{err} " + tr('Opsi ini butuh root. Jalankan: sudo python wifux.py', 'This option requires root. Run: sudo python wifux.py'))
+            input(f'[{yellow}?{reset}] ' + tr('Tekan Enter untuk lanjut...', 'Press Enter to continue...'))
             return False
         return True
 
     def _build_cmd(self, extra_args=''):
         script = os.path.abspath(sys.argv[0])
-        return f'python {script} -i {self.interface} {extra_args}'.strip()
+        return f'WIFUX_LANG={LANG} python {script} -i {self.interface} {extra_args}'.strip()
 
     def _run_cmd(self, cmd):
-        print(f'\n{info} Running: {cyan}{cmd}{reset}\n')
+        print(f"\n{info} " + tr('Menjalankan: ', 'Running: ') + f'{cyan}{cmd}{reset}\n')
         try:
             os.system(cmd)
         except KeyboardInterrupt:
             pass
         print()
-        input(f'[{yellow}?{reset}] Press Enter to return to menu...')
+        input(f'[{yellow}?{reset}] ' + tr('Tekan Enter untuk kembali ke menu...', 'Press Enter to return to menu...'))
 
-    def _pause(self, msg='Press Enter to continue...'):
+    def _pause(self, msg=None):
+        if msg is None:
+            msg = tr('Tekan Enter untuk lanjut...', 'Press Enter to continue...')
         try:
             input(f'[{yellow}?{reset}] {msg}')
         except KeyboardInterrupt:
@@ -107,11 +227,11 @@ class WiFuXMenu:
 
         if not self._check_root():
             return
-        print(f'\n{info} Optional settings (press Enter to skip each):')
+        print(f"\n{info} " + tr('Pengaturan opsional (Enter untuk lewati):', 'Optional settings (press Enter to skip each):'))
         try:
-            delay = input(f'  [{yellow}?{reset}] Delay between attempts (sec) [0]: ').strip()
-            max_att = input(f'  [{yellow}?{reset}] Max attempts [0=unlimited]: ').strip()
-            mac_ch = input(f'  [{yellow}?{reset}] Change MAC each attempt? [y/N]: ').strip().lower()
+            delay = input(f'  [{yellow}?{reset}] ' + tr('Jeda antar percobaan (detik) [0]: ', 'Delay between attempts (sec) [0]: ')).strip()
+            max_att = input(f'  [{yellow}?{reset}] ' + tr('Maks percobaan [0=tanpa batas]: ', 'Max attempts [0=unlimited]: ')).strip()
+            mac_ch = input(f'  [{yellow}?{reset}] ' + tr('Ganti MAC tiap percobaan? [y/N]: ', 'Change MAC each attempt? [y/N]: ')).strip().lower()
         except KeyboardInterrupt:
             pass
         else:
@@ -129,12 +249,12 @@ class WiFuXMenu:
 
         if not self._check_root():
             return
-        print(f'\n{info} Optional settings (press Enter for defaults):')
+        print(f"\n{info} " + tr('Pengaturan opsional (Enter untuk bawaan):', 'Optional settings (press Enter for defaults):'))
         try:
-            p_timeout = input(f'  [{yellow}?{reset}] Pixie Dust timeout per network [30s]: ').strip()
-            pin_timeout = input(f'  [{yellow}?{reset}] PIN attempt timeout [15s]: ').strip()
-            sig_thr = input(f'  [{yellow}?{reset}] Min signal threshold dBm [-85]: ').strip()
-            reset_h = input(f'  [{yellow}?{reset}] Clear previous attack history? [y/N]: ').strip().lower()
+            p_timeout = input(f'  [{yellow}?{reset}] ' + tr('Timeout Pixie Dust per jaringan [30s]: ', 'Pixie Dust timeout per network [30s]: ')).strip()
+            pin_timeout = input(f'  [{yellow}?{reset}] ' + tr('Timeout percobaan PIN [15s]: ', 'PIN attempt timeout [15s]: ')).strip()
+            sig_thr = input(f'  [{yellow}?{reset}] ' + tr('Ambang sinyal minimum dBm [-85]: ', 'Min signal threshold dBm [-85]: ')).strip()
+            reset_h = input(f'  [{yellow}?{reset}] ' + tr('Hapus riwayat serangan sebelumnya? [y/N]: ', 'Clear previous attack history? [y/N]: ')).strip().lower()
         except KeyboardInterrupt:
             pass
         else:
@@ -155,23 +275,23 @@ class WiFuXMenu:
         if not self._check_root():
             return
         try:
-            bssid = input(f'\n  [{yellow}?{reset}] Enter target BSSID (AA:BB:CC:DD:EE:FF): ').strip().upper()
+            bssid = input(f'\n  [{yellow}?{reset}] ' + tr('Masukkan BSSID target (AA:BB:CC:DD:EE:FF): ', 'Enter target BSSID (AA:BB:CC:DD:EE:FF): ')).strip().upper()
         except KeyboardInterrupt:
             return
         if len(bssid) != 17:
-            print(f'{err} Invalid BSSID format.')
+            print(f"{err} " + tr('Format BSSID tidak valid.', 'Invalid BSSID format.'))
             self._pause()
             return
-        print(f'\n{info} Choose attack mode:')
+        print(f"\n{info} " + tr('Pilih mode serangan:', 'Choose attack mode:'))
         print(f'  {green}[1]{reset}  Pixie Dust')
         print(f'  {green}[2]{reset}  Pixie Dust + Force')
         print(f'  {green}[3]{reset}  Bruteforce')
         print(f'  {green}[4]{reset}  Bruteforce + MAC Changer')
-        print(f'  {green}[5]{reset}  Try specific PIN')
-        print(f'  {green}[6]{reset}  Check vulnerability report')
+        print(f"  {green}[5]{reset}  " + tr('Coba PIN tertentu', 'Try specific PIN'))
+        print(f"  {green}[6]{reset}  " + tr('Cek laporan kerentanan', 'Check vulnerability report'))
         print()
         try:
-            mode = input(f'  [{yellow}?{reset}] Select [1-6]: ').strip()
+            mode = input(f'  [{yellow}?{reset}] ' + tr('Pilih [1-6]: ', 'Select [1-6]: ')).strip()
         except KeyboardInterrupt:
             return
         if mode == '1':
@@ -184,14 +304,14 @@ class WiFuXMenu:
             extra = f'-b {bssid} -B -M'
         elif mode == '5':
             try:
-                pin = input(f'  [{yellow}?{reset}] Enter PIN: ').strip()
+                pin = input(f'  [{yellow}?{reset}] ' + tr('Masukkan PIN: ', 'Enter PIN: ')).strip()
             except KeyboardInterrupt:
                 return
             extra = f'-b {bssid} -p {pin}'
         elif mode == '6':
             extra = f'-b {bssid} -K --check-vuln'
         else:
-            print(f'{err} Invalid option.')
+            print(f"{err} " + tr('Opsi tidak valid.', 'Invalid option.'))
             self._pause()
             return
         self._run_cmd(self._build_cmd(extra))
@@ -227,15 +347,15 @@ class WiFuXMenu:
         self._header()
         networks = storage.cracked_networks
         if not networks:
-            print(f'{cyan}┌─[ WiFuX ]─•─[ Cracked Networks ]───────────────────┐{reset}')
+            print(f'{cyan}┌─[ WiFuX ]─•─[ ' + tr('Jaringan Terbuka', 'Cracked Networks') + ' ]───────────────────┐' + reset)
             print(f'{cyan}│{reset}')
-            print(f'{cyan}│{reset}  {warn} No cracked networks found yet.')
-            print(f'{cyan}│{reset}  {info} Use options 1-4 to crack networks first.')
+            print(f'{cyan}│{reset}  {warn} ' + tr('Belum ada jaringan yang terbuka.', 'No cracked networks found yet.'))
+            print(f'{cyan}│{reset}  {info} ' + tr('Pakai opsi 1-4 untuk membuka jaringan dulu.', 'Use options 1-4 to crack networks first.'))
             print(f'{cyan}│{reset}')
             print(f'{cyan}└─[ Stay With GSMXTEAM ]──────────────────────────────────┘{reset}')
         else:
             total = len(networks)
-            print(f'{cyan}┌─[ WiFuX ]─•─[ Cracked Networks ]─[ Total: {total} ]{'────────'}┐{reset}')
+            print(f'{cyan}┌─[ WiFuX ]─•─[ ' + tr('Jaringan Terbuka', 'Cracked Networks') + f' ]─[ Total: {total} ]' + '────────' + '┐' + reset)
             print(f'{cyan}│{reset}')
             for i, (bssid, data) in enumerate(networks.items(), 1):
                 essid = data.get('essid', 'N/A')
@@ -249,7 +369,7 @@ class WiFuXMenu:
                 print(f'{cyan}│{reset}    ESSID : {white}{essid}{reset}')
                 print(f'{cyan}│{reset}    PIN   : {green}{pin}{reset}')
                 print(f'{cyan}│{reset}    PSK   : {green}{psk}{reset}')
-                print(f'{cyan}│{reset}    Date  : {light_gray}{date}{reset}')
+                print(f"{cyan}│{reset}    " + tr('Tanggal', 'Date') + f'  : {light_gray}{date}{reset}')
                 if not i < total:
                     continue
                 print(f'{cyan}│{reset}  {'────────────────────────────────────────────'}')
@@ -264,28 +384,61 @@ class WiFuXMenu:
 
         contact_path = os.path.join(os.path.dirname(os.path.abspath(sys.argv[0])), 'contact.py')
         if not os.path.exists(contact_path):
-            print(f'\n{err} contact.py not found in same directory.')
-            print(f'{info} Expected: {contact_path}')
+            print(f"\n{err} " + tr('contact.py tidak ditemukan di folder yang sama.', 'contact.py not found in same directory.'))
+            print(f"{info} " + tr('Diharapkan: ', 'Expected: ') + f'{contact_path}')
             self._pause()
             return
         try:
-            os.system(f'python {contact_path}')
+            os.system(f'WIFUX_LANG={LANG} python {contact_path}')
         except KeyboardInterrupt:
             pass
 
+
+    def _opt_language(self):
+        '''L — Pilih Bahasa / Language'''
+        while True:
+            self._clear()
+            self._header()
+            print(f'{cyan}┌─[ WiFuX ]─•─[ ' + tr('Pilih Bahasa', 'Language') + ' ]────────────────────┐' + reset)
+            print(f'{cyan}│{reset}  {green}[1]{reset}  {white}Bahasa Indonesia{reset}' + (f'  {green}✔{reset}' if LANG == 'id' else ''))
+            print(f'{cyan}│{reset}  {green}[2]{reset}  {white}English{reset}' + (f'  {green}✔{reset}' if LANG == 'en' else ''))
+            print(f'{cyan}├──────────────────────────────────────────────┤{reset}')
+            print(f'{cyan}│{reset}  {red}[0]{reset}  {red}' + tr('Kembali', 'Back') + f'{reset}')
+            print(f'{cyan}└──────────────────────────────────────────────┘{reset}')
+            print()
+            try:
+                choice = input(f'[{yellow}?{reset}] ' + tr('Pilih bahasa: ', 'Select language: ')).strip().lower()
+            except KeyboardInterrupt:
+                return
+            if choice in ('0', 'q', ''):
+                return
+            elif choice == '1':
+                set_lang('id')
+                print(f'\n{ok} Bahasa: Bahasa Indonesia')
+                time.sleep(1)
+                return
+            elif choice == '2':
+                set_lang('en')
+                print(f'\n{ok} Language: English')
+                time.sleep(1)
+                return
+            else:
+                print(f"\n{err} " + tr('Opsi tidak valid.', 'Invalid option.'))
+                time.sleep(1)
+
     def run(self):
-        ACTIONS = {'1': self._opt_auto, '2': self._opt_pixie, '3': self._opt_bruteforce, '4': self._opt_target, '5': self._opt_sessions, '6': self._opt_signal, '7': self._opt_pixie_list, '8': self._opt_db, '9': self._opt_cracked, '0': self._opt_contact}
+        ACTIONS = {'1': self._opt_auto, '2': self._opt_pixie, '3': self._opt_bruteforce, '4': self._opt_target, '5': self._opt_sessions, '6': self._opt_signal, '7': self._opt_pixie_list, '8': self._opt_db, '9': self._opt_cracked, 'l': self._opt_language, '0': self._opt_contact}
         while True:
             self._clear()
             self._header()
             self._show_menu()
             try:
-                choice = input(f'[{yellow}?{reset}] Select option: ').strip().lower()
+                choice = input(f'[{yellow}?{reset}] ' + tr('Pilih opsi: ', 'Select option: ')).strip().lower()
             except KeyboardInterrupt:
-                print(f'\n\n{ok} Goodbye! Stay With GSMXTEAM\n')
+                print(f"\n\n{ok} " + tr('Sampai jumpa! Stay With GSMXTEAM', 'Goodbye! Stay With GSMXTEAM') + '\n')
                 return
             if choice in ('q', 'exit', ''):
-                print(f'\n{ok} Goodbye! Stay With GSMXTEAM\n')
+                print(f"\n{ok} " + tr('Sampai jumpa! Stay With GSMXTEAM', 'Goodbye! Stay With GSMXTEAM') + '\n')
                 return
             action = ACTIONS.get(choice)
             if action:
@@ -293,7 +446,7 @@ class WiFuXMenu:
                 self._header()
                 action()
             else:
-                print(f'\n{err} Invalid option "{choice}". Enter a number from the menu.')
+                print(f"\n{err} " + tr(f'Opsi tidak valid "{choice}". Masukkan nomor dari menu.', f'Invalid option "{choice}". Enter a number from the menu.'))
                 time.sleep(1)
 
 
@@ -2339,7 +2492,7 @@ class Companion:
             try:
                 self.__wps_connection(bssid, pin, pixiemode)
             except KeyboardInterrupt:
-                print(f'\n{warn} Aborted. Stay With GSMXTEAM!\n')
+                print(f'\n{warn} {tr('Dibatalkan. Stay With GSMXTEAM!', 'Aborted. Stay With GSMXTEAM!')}\n')
                 self.__savePin(bssid, pin)
                 return False
         else:
@@ -2527,7 +2680,7 @@ class Companion:
             self.storage.delete_bruteforce_session(bssid)
             full_session_path = os.path.join(self.sessions_dir, bssid.replace(':', '').upper() + '.session.json')
         except KeyboardInterrupt:
-            print(f'\n{warn} Aborted. Stay With GSMXTEAM!\n')
+            print(f'\n{warn} {tr('Dibatalkan. Stay With GSMXTEAM!', 'Aborted. Stay With GSMXTEAM!')}\n')
             self._print_bruteforce_summary(bssid)
             self.storage.save_bruteforce_session(bssid, self.bruteforce.mask)
             filename = self.sessions_dir + '{}.run'.format(bssid.replace(':', '').upper())
@@ -2547,7 +2700,7 @@ class Companion:
             except Exception:
                 return
         except KeyboardInterrupt:
-            print(f'\n{warn} Aborted. Stay With GSMXTEAM!\n')
+            print(f'\n{warn} {tr('Dibatalkan. Stay With GSMXTEAM!', 'Aborted. Stay With GSMXTEAM!')}\n')
             self._print_bruteforce_summary(bssid)
             self.storage.save_bruteforce_session(bssid, self.bruteforce.mask)
             filename = self.sessions_dir + '{}.run'.format(bssid.replace(':', '').upper())
@@ -3113,7 +3266,7 @@ Returns (level, vendor):
                 continue
             try:
                 print('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━')
-                networkNo = input('[\x1b[1;33m?\x1b[1;37m] Select target (press Enter to refresh): ')
+                networkNo = input('[\x1b[1;33m?\x1b[1;37m] ' + tr('Pilih target (Enter untuk refresh): ', 'Select target (press Enter to refresh): '))
                 if networkNo.lower() not in ('r', '0', ''):
                     break
             except Exception:
@@ -3588,6 +3741,7 @@ if __name__ == '__main__':
 
 
     parser = WiFuXParser(description='WiFuX-Wifi Hacker By GSMXTEAM (Updated v3.0).', epilog='Example: %(prog)s -i wlan0 -b 00:90:4C:C1:AC:21 -K')
+    parser.add_argument('--lang', type=str, choices=['id', 'en'], default=None, help='Bahasa / Language: id atau en')
     parser.add_argument('-i', '--interface', type=str, required=True, help='Name of the interface to use')
     parser.add_argument('-b', '--bssid', type=str, help='BSSID of the target AP')
     parser.add_argument('-p', '--pin', type=str, help='Use the specified pin (arbitrary string or 4/8 digit pin)')
@@ -3635,11 +3789,18 @@ if __name__ == '__main__':
     parser.add_argument('--auto-reset', action='store_true', help='Clear --auto attacked history so all networks get tried again')
     parser.add_argument('--auto-signal', type=int, default=-85, metavar='DBM', help='Skip networks weaker than this dBm in --auto mode [default: -85]')
     parser.add_argument('--list-all-models', action='store_true', help='List all router models/vendors in database and exit')
-    if len(sys.argv) == 1:
+    _argv = sys.argv[1:]
+    if '--lang' in _argv:
+        _i = _argv.index('--lang')
+        if _i + 1 < len(_argv) and _argv[_i + 1] in ('id', 'en'):
+            set_lang(_argv[_i + 1])
+    if len(sys.argv) == 1 or (len(_argv) == 2 and _argv[0] == '--lang'):
         menu = WiFuXMenu()
         menu.run()
         sys.exit(0)
     args = parser.parse_args()
+    if getattr(args, 'lang', None):
+        set_lang(args.lang)
     if args.list_sessions:
         sessions_dir = str(pathlib.Path.home()) + '/.WiFuX/sessions/'
         StorageManager(sessions_dir).list_sessions()
@@ -3689,7 +3850,7 @@ if __name__ == '__main__':
         try:
             scanner.run()
         except KeyboardInterrupt:
-            print(f'\n{warn} Aborted. Stay With GSMXTEAM!\n')
+            print(f'\n{warn} {tr('Dibatalkan. Stay With GSMXTEAM!', 'Aborted. Stay With GSMXTEAM!')}\n')
         if args.iface_down:
             ifaceUp(args.interface, down=True)
         sys.exit(0)
@@ -3752,7 +3913,7 @@ if __name__ == '__main__':
                 if not args.bssid:
                     scanner = WiFiScanner(args.interface, vuln_list, reverse_scan=args.reverse_scan)
                     if not args.loop:
-                        print(f'{info} BSSID not specified (--bssid) — scanning for available networks')
+                        print(f"{info} " + tr('BSSID tidak ditentukan (--bssid) — memindai jaringan yang tersedia', 'BSSID not specified (--bssid) — scanning for available networks'))
                     args.bssid = scanner.prompt_network()
                 if args.bssid:
                     companion = Companion(args.interface, print_debug=args.verbose, loop=args.loop)
@@ -3779,7 +3940,7 @@ if __name__ == '__main__':
                     else:
                         companion.single_connection(args.bssid, pin=None, pixiemode=True, showpixiecmd=args.show_pixie_cmd, pixieforce=args.pixie_force)
         except KeyboardInterrupt:
-            print(f'\n{warn} Aborted. Stay With GSMXTEAM!\n')
+            print(f'\n{warn} {tr('Dibatalkan. Stay With GSMXTEAM!', 'Aborted. Stay With GSMXTEAM!')}\n')
             break
         except Exception:
             if android_network and isAndroid():
@@ -3798,13 +3959,13 @@ if __name__ == '__main__':
                 except KeyboardInterrupt:
                     if args.loop:
                         if input('\n[\x1b[1;33m?\x1b[1;37m] Exit the script (otherwise continue to AP scan)? [N/y] ').lower() == 'y':
-                            print(f'\n{warn} Aborted. Stay With GSMXTEAM!\n')
+                            print(f'\n{warn} {tr('Dibatalkan. Stay With GSMXTEAM!', 'Aborted. Stay With GSMXTEAM!')}\n')
             except KeyboardInterrupt:
                 if args.loop:
                     if input('\n[\x1b[1;33m?\x1b[1;37m] Exit the script (otherwise continue to AP scan)? [N/y] ').lower() == 'y':
-                        print(f'\n{warn} Aborted. Stay With GSMXTEAM!\n')
+                        print(f'\n{warn} {tr('Dibatalkan. Stay With GSMXTEAM!', 'Aborted. Stay With GSMXTEAM!')}\n')
         except KeyboardInterrupt:
-            print(f'\n{warn} Aborted. Stay With GSMXTEAM!\n')
+            print(f'\n{warn} {tr('Dibatalkan. Stay With GSMXTEAM!', 'Aborted. Stay With GSMXTEAM!')}\n')
             break
         except Exception:
             if android_network and isAndroid():
