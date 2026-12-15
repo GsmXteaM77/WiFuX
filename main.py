@@ -530,7 +530,7 @@ class WiFuXMenu:
 
     @property
     def MENU_ITEMS(self):
-        return [('1', tr('Scan Otomatis Pintar', 'Smart Auto Scan')), ('2', tr('Scan & Pixie Dust', 'Scan & Pixie Dust')), ('3', tr('Scan & Bruteforce', 'Scan & Bruteforce')), ('4', tr('Target BSSID Tertentu', 'Target Specific BSSID')), ('5', tr('Daftar Sesi Tersimpan', 'List Saved Sessions')), ('6', tr('Analisis Sinyal', 'Signal Analysis')), ('7', tr('Daftar Rentan Pixie Dust', 'Pixie Dust Vuln List')), ('8', tr('Database Router', 'Router Database')), ('9', tr('Lihat Jaringan Terbuka', 'View Cracked Networks')), ('H', tr('Riwayat & Laporan', 'History & Reports')), ('P', tr('Profil Target', 'Target Profiles')), ('A', tr('Audit Pasif (Scan Saja)', 'Passive Audit (Scan Only)')), ('R', tr('Halaman Router', 'Router Page')), ('S', tr('Status Lisensi', 'License Status')), ('T', tr('Tema Premium', 'Premium Theme')), ('L', tr('Pilih Bahasa', 'Language')), ('0', tr('Kontak GSMXTEAM', 'Contact GSMXTEAM')), ('q', tr('Keluar', 'Exit'))]
+        return [('1', tr('Scan Otomatis Pintar', 'Smart Auto Scan')), ('2', tr('Scan & Pixie Dust', 'Scan & Pixie Dust')), ('3', tr('Scan & Bruteforce', 'Scan & Bruteforce')), ('4', tr('Target BSSID Tertentu', 'Target Specific BSSID')), ('5', tr('Daftar Sesi Tersimpan', 'List Saved Sessions')), ('6', tr('Analisis Sinyal', 'Signal Analysis')), ('7', tr('Daftar Rentan Pixie Dust', 'Pixie Dust Vuln List')), ('8', tr('Database Router', 'Router Database')), ('9', tr('Lihat Jaringan Terbuka', 'View Cracked Networks')), ('H', tr('Riwayat & Laporan', 'History & Reports')), ('P', tr('Profil Target', 'Target Profiles')), ('A', tr('Audit Pasif (Scan Saja)', 'Passive Audit (Scan Only)')), ('M', tr('Monitor Live WiFi', 'Live WiFi Monitor')), ('R', tr('Halaman Router', 'Router Page')), ('S', tr('Status Lisensi', 'License Status')), ('T', tr('Tema Premium', 'Premium Theme')), ('L', tr('Pilih Bahasa', 'Language')), ('0', tr('Kontak GSMXTEAM', 'Contact GSMXTEAM')), ('q', tr('Keluar', 'Exit'))]
     def __init__(self, interface='wlan0'):
         self.interface = interface
 
@@ -911,6 +911,40 @@ class WiFuXMenu:
 
 
 
+
+    def _opt_monitor(self):
+        '''M — Monitor Live WiFi / Live WiFi Monitor (Premium)'''
+        import subprocess as _sp
+        while True:
+            self._clear()
+            self._header()
+            devices = []
+            try:
+                out = _sp.run(['ip', 'neigh'], capture_output=True, text=True, timeout=5).stdout
+                for line in out.splitlines():
+                    parts = line.split()
+                    if 'lladdr' in parts and 'FAILED' not in parts and 'INCOMPLETE' not in parts:
+                        ip = parts[0]
+                        mac = parts[parts.index('lladdr') + 1]
+                        state = parts[-1]
+                        devices.append((ip, mac, state))
+            except Exception:
+                pass
+            print(f'{cyan}┌─[ WiFuX Premium ]─•─[ ' + tr('Monitor Live WiFi', 'Live WiFi Monitor') + f' ]─[ {len(devices)} ' + tr('perangkat', 'devices') + f' ]┐{reset}')
+            if devices:
+                for i, (ip, mac, state) in enumerate(devices, 1):
+                    print(f'{cyan}│{reset}  {green}[{i}]{reset}  {white}{ip:<15}{reset}  {yellow}{mac}{reset}  {cyan}{state}{reset}')
+            else:
+                print(f'{cyan}│{reset}  ' + tr('Belum ada perangkat terdeteksi. Pastikan terhubung ke WiFi dan root aktif.', 'No devices detected yet. Make sure WiFi is connected and root is active.'))
+            print(f'{cyan}└──────────────────────────────────────────────┘{reset}')
+            print()
+            try:
+                choice = input(f'[{yellow}?{reset}] ' + tr('Enter = refresh, q = kembali: ', 'Enter = refresh, q = back: ')).strip().lower()
+            except (KeyboardInterrupt, EOFError):
+                return
+            if choice in ('q', '0'):
+                return
+
     def _opt_router(self):
         '''R — Halaman Router / Router Page (Premium)'''
         import subprocess as _sp
@@ -1012,7 +1046,7 @@ class WiFuXMenu:
 
     def run(self):
         self._update_notice = _check_update_notice()
-        ACTIONS = {'1': self._opt_auto, '2': self._opt_pixie, '3': self._opt_bruteforce, '4': self._opt_target, '5': self._opt_sessions, '6': self._opt_signal, '7': self._opt_pixie_list, '8': self._opt_db, '9': self._opt_cracked, 'h': self._opt_history, 'p': self._opt_profiles, 'a': self._opt_passive, 'r': self._opt_router, 's': self._opt_license, 't': self._opt_theme, 'l': self._opt_language, '0': self._opt_contact}
+        ACTIONS = {'1': self._opt_auto, '2': self._opt_pixie, '3': self._opt_bruteforce, '4': self._opt_target, '5': self._opt_sessions, '6': self._opt_signal, '7': self._opt_pixie_list, '8': self._opt_db, '9': self._opt_cracked, 'h': self._opt_history, 'p': self._opt_profiles, 'a': self._opt_passive, 'm': self._opt_monitor, 'r': self._opt_router, 's': self._opt_license, 't': self._opt_theme, 'l': self._opt_language, '0': self._opt_contact}
         while True:
             self._clear()
             self._header()
