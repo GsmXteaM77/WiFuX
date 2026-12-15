@@ -332,21 +332,30 @@ def _check_update_notice():
     if os.environ.get('WIFUX_NO_UPDATE_CHECK'):
         return None
     script_dir = os.path.dirname(os.path.abspath(sys.argv[0])) or '.'
-    cache = _wifux_dir() / 'last_update_check'
-    now = time.time()
     local = remote = ''
+    for cand in (script_dir, os.getcwd(), str(Path.home() / 'WiFuX')):
+        try:
+            local = subprocess.run(['git', '-C', cand, 'rev-parse', 'HEAD'],
+                                   capture_output=True, text=True, timeout=5).stdout.strip()
+            if local:
+                break
+        except Exception:
+            continue
     try:
-        local = subprocess.run(['git', '-C', script_dir, 'rev-parse', 'HEAD'],
-                               capture_output=True, text=True, timeout=5).stdout.strip()
         out = subprocess.run(['git', 'ls-remote', 'https://github.com/GsmXteaM77/WiFuX.git', 'HEAD'],
-                             capture_output=True, text=True, timeout=5).stdout.strip()
+                             capture_output=True, text=True, timeout=8).stdout.strip()
         remote = out.split()[0] if out else ''
     except Exception:
         pass
-    try:
-        cache.write_text(f'{now} {remote} {local}\n', encoding='utf-8')
-    except Exception:
-        pass
+    if not remote:
+        try:
+            import urllib.request as _ur, json as _json
+            req = _ur.Request('https://api.github.com/repos/GsmXteaM77/WiFuX/commits/main',
+                              headers={'User-Agent': 'WiFuX-Premium'})
+            with _ur.urlopen(req, timeout=8) as resp:
+                remote = _json.loads(resp.read().decode('utf-8')).get('sha', '')
+        except Exception:
+            pass
     if remote and local and remote != local:
         return tr('★ Premium: update WiFuX tersedia lebih dulu — jalankan: wifux update',
                   '★ Premium: WiFuX update available early — run: wifux update')
