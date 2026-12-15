@@ -327,6 +327,79 @@ def delete_profile(index):
         return removed
     return None
 
+OUI_VENDOR = {
+    # TP-Link
+    "50C7BF": "TP-Link", "60E327": "TP-Link", "84D81B": "TP-Link",
+    "B04E26": "TP-Link", "C025A5": "TP-Link", "EC086B": "TP-Link",
+    "F4F26D": "TP-Link",
+    # Xiaomi
+    "0C1DAF": "Xiaomi", "14F65A": "Xiaomi", "286C07": "Xiaomi",
+    "3480B3": "Xiaomi", "64CC2E": "Xiaomi", "7C1DD8": "Xiaomi",
+    "8CBEBE": "Xiaomi", "ACC1EE": "Xiaomi", "F0B429": "Xiaomi",
+    "009EC8": "Xiaomi", "ECD09F": "Xiaomi",
+    # ZTE
+    "301F48": "ZTE",
+    # Samsung
+    "0012FB": "Samsung", "001B98": "Samsung", "002399": "Samsung",
+    "34BE00": "Samsung", "78521A": "Samsung", "8425DB": "Samsung",
+    "90187C": "Samsung", "A0CBCC": "Samsung", "BC4486": "Samsung",
+    "D022BE": "Samsung", "E440E2": "Samsung", "F025B7": "Samsung",
+    # Apple
+    "000393": "Apple", "001124": "Apple", "0017F2": "Apple",
+    "001FF3": "Apple", "002312": "Apple", "0026BB": "Apple",
+    "283737": "Apple", "3C0754": "Apple",
+    # Huawei
+    "001882": "Huawei", "001E10": "Huawei", "002568": "Huawei",
+    "00259E": "Huawei", "0034FE": "Huawei", "00464B": "Huawei",
+    "005A13": "Huawei", "00664B": "Huawei", "006883": "Huawei",
+    "009ACD": "Huawei",
+    # Espressif (ESP32 / ESP8266 — IoT)
+    "240AC4": "Espressif", "246F28": "Espressif", "30AEA4": "Espressif",
+    "3C71BF": "Espressif", "84F3EB": "Espressif", "A47B9D": "Espressif",
+    "AC6706": "Espressif", "BCDDC2": "Espressif", "DC4F22": "Espressif",
+    # Raspberry Pi
+    "B827EB": "Raspberry Pi", "D83ADD": "Raspberry Pi",
+    "DCA632": "Raspberry Pi", "E45F01": "Raspberry Pi",
+    # D-Link
+    "000500": "D-Link", "001346": "D-Link", "0015E9": "D-Link",
+    "00179A": "D-Link", "00195B": "D-Link", "001B11": "D-Link",
+    "001E58": "D-Link", "002191": "D-Link",
+    # MikroTik
+    "000C42": "MikroTik", "085531": "MikroTik", "18FD74": "MikroTik",
+    "2CC81B": "MikroTik", "488F5A": "MikroTik", "4C5E0C": "MikroTik",
+    "6C3B6B": "MikroTik", "744D28": "MikroTik", "B869F4": "MikroTik",
+    "CC2DE0": "MikroTik", "D4CA6D": "MikroTik", "E48D8C": "MikroTik",
+    # Netgear
+    "00095B": "Netgear", "000FB5": "Netgear", "00146C": "Netgear",
+    "00184D": "Netgear", "001B2F": "Netgear", "001E2A": "Netgear",
+    "001F33": "Netgear", "00223F": "Netgear",
+    # Asus
+    "000C6E": "Asus", "000EA6": "Asus", "00112F": "Asus",
+    "0013D4": "Asus", "0015F2": "Asus", "001731": "Asus",
+    "0018F3": "Asus", "0019D1": "Asus", "001A92": "Asus",
+    "001BFC": "Asus",
+    # Intel
+    "0002B3": "Intel", "000347": "Intel", "000423": "Intel",
+    "0007E9": "Intel", "000CF1": "Intel", "000E0C": "Intel",
+    "000F1F": "Intel", "001111": "Intel", "0012F0": "Intel",
+    # Ubiquiti
+    "00156D": "Ubiquiti", "002722": "Ubiquiti", "0418D6": "Ubiquiti",
+    "18E829": "Ubiquiti", "24A43C": "Ubiquiti", "687251": "Ubiquiti",
+    "7483C2": "Ubiquiti", "788A20": "Ubiquiti", "802AA8": "Ubiquiti",
+    "B4FBE4": "Ubiquiti", "DC9FDB": "Ubiquiti", "E063DA": "Ubiquiti",
+    # Google / Amazon
+    "001A11": "Google", "3C5AB4": "Google",
+    "6837E9": "Amazon", "74C63B": "Amazon", "F0272D": "Amazon",
+    # Tenda
+    "C83A35": "Tenda", "D83214": "Tenda",
+    # Realtek
+    "00E04C": "Realtek",
+}
+
+def _vendor_from_mac(mac):
+    oui = mac.replace(':', '').replace('-', '').upper()[:6]
+    return OUI_VENDOR.get(oui, '-')
+
 def _check_update_notice():
     """Cek update Premium segera setiap menu dibuka; diam saja kalau offline/gagal."""
     if os.environ.get('WIFUX_NO_UPDATE_CHECK'):
@@ -992,7 +1065,10 @@ class WiFuXMenu:
             if devices:
                 for i, (ip, mac, state) in enumerate(devices, 1):
                     _st = {'REACHABLE': tr('AKTIF', 'REACHABLE'), 'STALE': tr('LAMA', 'STALE'), 'DELAY': tr('TUNDA', 'DELAY'), 'PROBE': tr('CEK', 'PROBE'), 'ARP': 'ARP'}.get(state, state)
+                    _vendor = _vendor_from_mac(mac)
+                    _role = tr('Gateway (router)', 'Gateway (router)') if ip.endswith('.1') else tr('Perangkat lain', 'Other device')
                     print(f'{cyan}│{reset}  {green}[{i}]{reset}  {white}{ip:<15}{reset}  {yellow}{mac}{reset}  {cyan}{_st}{reset}')
+                    print(f'{cyan}│{reset}       {_vendor} — {_role}')
             else:
                 print(f'{cyan}│{reset}  ' + tr('Belum ada perangkat terdeteksi.', 'No devices detected yet.'))
             print(f'{cyan}└──────────────────────────────────────────────┘{reset}')
