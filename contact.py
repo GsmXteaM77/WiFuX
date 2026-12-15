@@ -105,9 +105,9 @@ def goodbye():
     print()
 
 def main():
-    banner()
 
     while True:
+        banner()
         show_menu()
         try:
             choice = input(
