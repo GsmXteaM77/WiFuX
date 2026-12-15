@@ -108,6 +108,7 @@ def _require_license():
     if saved and _license_valid(saved, device_id):
         return True
     import subprocess as _sp, urllib.parse as _up
+    red, green, yellow, cyan, white, reset = '\x1b[1;31m', '\x1b[1;32m', '\x1b[1;33m', '\x1b[1;36m', '\x1b[1;97m', '\x1b[0m'
     def _open_contact(url):
         cmds = []
         try:
