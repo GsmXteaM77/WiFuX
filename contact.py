@@ -62,15 +62,9 @@ def show_menu():
     print()
 
 def open_url(url):
-    # Di mode root termux-open-url sering gagal, jadi coba intent Android dulu
-    cmds = []
-    if 'wa.me/' in url:
-        phone = url.rstrip('/').split('/')[-1]
-        cmds.append(['am', 'start', '-a', 'android.intent.action.VIEW', '-d', f'whatsapp://send?phone={phone}', '-p', 'com.whatsapp'])
-        cmds.append(['am', 'start', '-a', 'android.intent.action.VIEW', '-d', f'https://api.whatsapp.com/send?phone={phone}', '-p', 'com.whatsapp'])
-    cmds.append(['am', 'start', '-a', 'android.intent.action.VIEW', '-d', url])
-    for cmd in (*cmds,
-                ['termux-open-url', url],
+    # Urutan asli yang terbukti jalan di perangkat: termux-open-url dulu
+    for cmd in (['termux-open-url', url],
+                ['am', 'start', '-a', 'android.intent.action.VIEW', '-d', url],
                 ['xdg-open', url]):
         try:
             result = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=10)
