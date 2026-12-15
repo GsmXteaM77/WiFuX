@@ -1057,7 +1057,7 @@ class WiFuXMenu:
                 from concurrent.futures import ThreadPoolExecutor as _TPE
                 def _ping_one(_i):
                     try:
-                        _sp.run(['ping', '-c', '1', '-w', '1', f'{base}.{_i}'], stdout=_sp.DEVNULL, stderr=_sp.DEVNULL, timeout=3)
+                        _sp.run(['ping', '-c', '1', '-W', '1', f'{base}.{_i}'], stdout=_sp.DEVNULL, stderr=_sp.DEVNULL, timeout=3)
                     except Exception:
                         pass
                 with _TPE(max_workers=50) as _pool:
