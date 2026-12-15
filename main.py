@@ -131,6 +131,56 @@ _PHRASES = [
     ('Default interface name (may vary)', 'Nama interface bawaan (bisa beda)'),
     ('Example:', 'Contoh:'), ('Full guide:', 'Panduan lengkap:'),
     ('Goodbye!', 'Sampai jumpa!'),
+    ('WiFuX Report', 'Laporan WiFuX'), ('Generated:', 'Dibuat:'), ('Generated :', 'Dibuat :'),
+    ('Networks Cracked', 'Jaringan Terbuka'), ('Networks  :', 'Jaringan  :'),
+    ('<th>Date</th>', '<th>Tanggal</th>'), ('Date    :', 'Tanggal :'),
+    ('Source  :', 'Sumber  :'), ('Signal  :', 'Sinyal  :'), ('Channel :', 'Kanal   :'),
+    ('report saved:', 'laporan disimpan:'), ('report error:', 'error laporan:'),
+    ('No cracked networks to report', 'Tidak ada jaringan terbuka untuk dilaporkan'),
+    ('Report error:', 'Error laporan:'), ('Vulnerability Report', 'Laporan Kerentanan'),
+    ('Signal Analysis Report', 'Laporan Analisis Sinyal'),
+    ('Exit the script (otherwise continue to AP scan)?', 'Keluar dari script (atau lanjut scan AP)?'),
+    ('Required arguments:', 'Argumen wajib:'), ('Optional arguments:', 'Argumen opsional:'),
+    ('Advanced arguments:', 'Argumen lanjutan:'),
+    ('Name of the interface to use', 'Nama interface yang dipakai'),
+    ('BSSID of the target AP', 'BSSID AP target'),
+    ('Use the specified pin (arbitrary string or 4/8 digit pin)', 'Pakai PIN tertentu (string bebas atau PIN 4/8 digit)'),
+    ('Run Pixie Dust attack', 'Jalankan serangan Pixie Dust'),
+    ('Run online bruteforce attack', 'Jalankan serangan bruteforce online'),
+    ('Run WPS push button connection', 'Jalankan koneksi tombol WPS'),
+    ('Set the delay between pin attempts', 'Atur jeda antar percobaan PIN'),
+    ('WPS response timeout in seconds', 'Timeout respons WPS dalam detik'),
+    ('Wait time after AP locks WPS', 'Waktu tunggu setelah AP mengunci WPS'),
+    ('Max PIN attempts before stopping', 'Maks percobaan PIN sebelum berhenti'),
+    ('Ignore AP WPS lock announcements', 'Abaikan pengumuman kunci WPS AP'),
+    ('Change MAC address on each bruteforce attempt', 'Ganti alamat MAC tiap percobaan bruteforce'),
+    ('Run Pixiewps with --force option (bruteforce full range)', 'Jalankan Pixiewps dengan --force (bruteforce rentang penuh)'),
+    ('Always print Pixiewps command', 'Selalu tampilkan perintah Pixiewps'),
+    ('Use custom file with vulnerable devices list', 'Pakai file daftar perangkat rentan sendiri'),
+    ('Down network interface when the work is finished', 'Matikan interface jaringan setelah selesai'),
+    ('Run in a loop', 'Jalankan berulang (loop)'),
+    ('Reverse order of networks in the list of networks', 'Balik urutan jaringan di daftar'),
+    ('Activate MediaTek Wi-Fi interface driver on startup', 'Aktifkan driver interface Wi-Fi MediaTek saat mulai'),
+    ('Verbose output', 'Output detail (verbose)'),
+    ('Generate HTML report in reports/ after successful crack', 'Buat laporan HTML di reports/ setelah berhasil'),
+    ('Automatically unblock WiFi rfkill on startup', 'Buka blokir rfkill WiFi otomatis saat mulai'),
+    ('Sleep N seconds after 10 consecutive failures', 'Tidur N detik setelah 10 kegagalan berturut-turut'),
+    ('Sleep Y seconds every X attempts (e.g. 10:5)', 'Tidur Y detik tiap X percobaan (mis. 10:5)'),
+    ('Disable colored terminal output', 'Matikan output terminal berwarna'),
+    ('Do not modify Android WiFi settings (Termux safe)', 'Jangan ubah pengaturan WiFi Android (aman Termux)'),
+    ('M5/M7 response timeout in seconds', 'Timeout respons M5/M7 dalam detik'),
+    ('Append cracked credentials to JSON file', 'Tambahkan kredensial terbuka ke file JSON'),
+    ('Append cracked credentials to CSV file', 'Tambahkan kredensial terbuka ke file CSV'),
+    ('Log all activity to file', 'Catat semua aktivitas ke file'),
+    ('List all saved bruteforce sessions', 'Tampilkan semua sesi bruteforce tersimpan'),
+    ('Resume bruteforce for specific BSSID', 'Lanjutkan bruteforce untuk BSSID tertentu'),
+    ('Auto-add cracked APs to vuln list (vulnwsc.txt)', 'Tambah AP terbuka otomatis ke daftar rentan (vulnwsc.txt)'),
+    ('Note: Credentials are saved automatically on success (no flag needed).', 'Catatan: Kredensial tersimpan otomatis saat berhasil (tanpa flag).'),
+    ('ARGUMENT ERROR', 'ERROR ARGUMEN'), ('Interface name is required!', 'Nama interface wajib diisi!'),
+    ('Find your interface:', 'Cari interface kamu:'), ('Need help?', 'Butuh bantuan?'),
+    ('Full guide', 'Panduan lengkap'), ('All arguments', 'Semua argumen'),
+    ('Pixie Dust attack', 'Serangan Pixie Dust'), ('Bruteforce attack', 'Serangan Bruteforce'),
+    ('models)', 'model)'), ('Total:', 'Total:'),
 ]
 def _localize(text):
     if LANG != 'id' or not isinstance(text, str):
@@ -163,7 +213,7 @@ class WiFuXMenu:
 
     @property
     def MENU_ITEMS(self):
-        return [('1', tr('Scan Otomatis Pintar', 'Smart Auto Scan')), ('2', tr('Scan & Pixie Dust', 'Scan & Pixie Dust')), ('3', tr('Scan & Bruteforce', 'Scan & Bruteforce')), ('4', tr('Target BSSID Tertentu', 'Target Specific BSSID')), ('5', tr('Daftar Sesi Tersimpan', 'List Saved Sessions')), ('6', tr('Analisis Sinyal', 'Signal Analysis')), ('7', tr('Daftar Rentan Pixie Dust', 'Pixie Dust Vuln List')), ('8', tr('Database Router', 'Router Database')), ('9', tr('Lihat Jaringan Terbuka', 'View Cracked Networks')), ('L', tr('Pilih Bahasa / Language', 'Pilih Bahasa / Language')), ('0', tr('Kontak GSMXTEAM', 'Contact GSMXTEAM')), ('q', tr('Keluar', 'Exit'))]
+        return [('1', tr('Scan Otomatis Pintar', 'Smart Auto Scan')), ('2', tr('Scan & Pixie Dust', 'Scan & Pixie Dust')), ('3', tr('Scan & Bruteforce', 'Scan & Bruteforce')), ('4', tr('Target BSSID Tertentu', 'Target Specific BSSID')), ('5', tr('Daftar Sesi Tersimpan', 'List Saved Sessions')), ('6', tr('Analisis Sinyal', 'Signal Analysis')), ('7', tr('Daftar Rentan Pixie Dust', 'Pixie Dust Vuln List')), ('8', tr('Database Router', 'Router Database')), ('9', tr('Lihat Jaringan Terbuka', 'View Cracked Networks')), ('L', tr('Pilih Bahasa', 'Language')), ('0', tr('Kontak GSMXTEAM', 'Contact GSMXTEAM')), ('q', tr('Keluar', 'Exit'))]
     def __init__(self, interface='wlan0'):
         self.interface = interface
 
@@ -1760,7 +1810,7 @@ class ReportGenerator:
         fpath = os.path.join(self.output_dir, filename)
         try:
             with open(fpath, 'w', encoding='utf-8') as f:
-                f.write('WiFuX Report — {}\n'.format(datetime.now().strftime('%d/%m/%y %H:%M:%S')))
+                f.write(_localize('WiFuX Report — {}\n'.format(datetime.now().strftime('%d/%m/%y %H:%M:%S'))))
                 f.write('==================================================\n\n')
                 if isinstance(results, list):
                     for r in results:
@@ -1817,7 +1867,7 @@ cracked_list: list of dicts with keys:
         html = '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n<title>WiFuX Report</title>\n<style>\n  body {{ font-family: monospace; background: #0d0d0d; color: #e0e0e0; margin: 0; padding: 20px; }}\n  h1 {{ color: #00ff88; text-align: center; letter-spacing: 3px; }}\n  .subtitle {{ text-align: center; color: #888; margin-bottom: 30px; font-size: 13px; }}\n  .summary {{ display: flex; gap: 20px; justify-content: center; margin-bottom: 30px; }}\n  .card {{ background: #1a1a1a; border: 1px solid #333; border-radius: 8px;\n           padding: 15px 30px; text-align: center; }}\n  .card .num {{ font-size: 2em; color: #00ff88; font-weight: bold; }}\n  .card .label {{ color: #888; font-size: 12px; }}\n  table {{ width: 100%; border-collapse: collapse; background: #1a1a1a; border-radius: 8px; overflow: hidden; }}\n  th {{ background: #00ff88; color: #000; padding: 10px 14px; text-align: left; font-size: 13px; }}\n  td {{ padding: 9px 14px; border-bottom: 1px solid #2a2a2a; font-size: 13px; }}\n  tr:hover td {{ background: #222; }}\n  .pin {{ color: #ffcc00; font-weight: bold; }}\n  .psk {{ color: #88aaff; }}\n  .footer {{ text-align: center; color: #555; margin-top: 30px; font-size: 12px; }}\n</style>\n</head>\n<body>\n<h1>&#9889; WiFuX Report</h1>\n<p class="subtitle">Generated: {generated} &nbsp;|&nbsp; Stay With GSMXTEAM</p>\n<div class="summary">\n  <div class="card"><div class="num">{total}</div><div class="label">Networks Cracked</div></div>\n</div>\n<table>\n  <thead>\n    <tr>\n      <th>BSSID</th><th>ESSID</th><th>WPS PIN</th><th>WPA PSK</th><th>Date</th>\n    </tr>\n  </thead>\n  <tbody>\n    {rows}\n  </tbody>\n</table>\n<p class="footer">WiFuX v3.0 &mdash; GsmXteaM77 &mdash; https://github.com/GsmXteaM77</p>\n</body>\n</html>'.format(generated=generated, total=total, rows=rows_html)
         try:
             with open(fpath, 'w', encoding='utf-8') as f:
-                f.write(html)
+                f.write(_localize(html))
             print(f'{ok} HTML report saved: {fpath}')
         except Exception as e:
             print(f'{err} HTML report error: {e}')
@@ -1838,9 +1888,9 @@ cracked_list: list of dicts with keys:
         generated = datetime.now().strftime('%d/%m/%y %H:%M:%S')
         try:
             with open(fpath, 'w', encoding='utf-8') as f:
-                f.write('WiFuX Report — Stay With GSMXTEAM\n')
-                f.write('Generated : {}\n'.format(generated))
-                f.write('Networks  : {}\n'.format(len(cracked_list)))
+                f.write(_localize('WiFuX Report — Stay With GSMXTEAM\n'))
+                f.write(_localize('Generated : {}\n'.format(generated)))
+                f.write(_localize('Networks  : {}\n'.format(len(cracked_list))))
                 f.write('=======================================================\n\n')
                 for entry in cracked_list:
                     f.write('{}\n'.format('-------------------------------------------------------'))
@@ -1848,14 +1898,14 @@ cracked_list: list of dicts with keys:
                     f.write('ESSID   : {}\n'.format(entry.get('essid', 'N/A')))
                     f.write('WPS PIN : {}\n'.format(entry.get('pin', 'N/A')))
                     f.write('WPA PSK : {}\n'.format(entry.get('psk', entry.get('password', 'N/A'))))
-                    f.write('Date    : {}\n'.format(entry.get('date', entry.get('timestamp', 'N/A'))))
+                    f.write(_localize('Date    : {}\n'.format(entry.get('date', entry.get('timestamp', 'N/A')))))
                     if detailed:
                         src = entry.get('source', 'json')
-                        f.write('Source  : {}\n'.format(src))
+                        f.write(_localize('Source  : {}\n'.format(src)))
                         if entry.get('signal'):
-                            f.write('Signal  : {} dBm\n'.format(entry['signal']))
+                            f.write(_localize('Signal  : {} dBm\n'.format(entry['signal'])))
                         if entry.get('channel'):
-                            f.write('Channel : {}\n'.format(entry['channel']))
+                            f.write(_localize('Channel : {}\n'.format(entry['channel'])))
                     f.write('\n')
                     continue
                 f.write('=======================================================\n')
@@ -1871,8 +1921,8 @@ cracked_list: list of dicts with keys:
             filename = 'wifux_report_{}.csv'.format(datetime.now().strftime('%Y%m%d_%H%M%S'))
         fpath = os.path.join(self.output_dir, filename)
         try:
-            base_fields = ['Date', 'BSSID', 'ESSID', 'WPS PIN', 'WPA PSK']
-            extra_fields = ['Source', 'Signal', 'Channel'] if detailed else []
+            base_fields = [tr('Tanggal', 'Date'), 'BSSID', 'ESSID', 'WPS PIN', 'WPA PSK']
+            extra_fields = [tr('Sumber', 'Source'), tr('Sinyal', 'Signal'), tr('Kanal', 'Channel')] if detailed else []
             fieldnames = base_fields + extra_fields
             with open(fpath, 'w', newline='', encoding='utf-8') as f:
                 writer = csv.writer(f, delimiter=';', quoting=csv.QUOTE_ALL)
@@ -3728,7 +3778,7 @@ def die(msg):
     sys.exit(1)
 
 def usage():
-    return "\nWiFuX-Wifi Hacker By GSMXTEAM (Updated v3.0).\n\n%(prog)s <arguments>\n\nRequired arguments:\n    -i, --interface=<wlan0>  : Name of the interface to use\n\nOptional arguments:\n    -b, --bssid=<mac>        : BSSID of the target AP\n    -p, --pin=<wps pin>      : Use the specified pin (arbitrary string or 4/8 digit pin)\n    -K, --pixie-dust         : Run Pixie Dust attack\n    -B, --bruteforce         : Run online bruteforce attack\n    --pbc, --push-button-connect : Run WPS push button connection\n\nAdvanced arguments:\n    -d, --delay=<n>          : Set the delay between pin attempts [0]\n    -t, --timeout=<n>        : WPS response timeout in seconds [10]\n    --lock-delay=<n>         : Wait time after AP locks WPS [60]\n    -g, --max-attempts=<n>   : Max PIN attempts before stopping [0 = unlimited]\n    -L, --ignore-locks       : Ignore AP WPS lock announcements\n    -M, --mac-changer        : Change MAC address on each bruteforce attempt\n    -F, --pixie-force        : Run Pixiewps with --force option (bruteforce full range)\n    -X, --show-pixie-cmd     : Always print Pixiewps command\n    --vuln-list=<filename>   : Use custom file with vulnerable devices list ['vulnwsc.txt']\n    --iface-down             : Down network interface when the work is finished\n    -l, --loop               : Run in a loop\n    -r, --reverse-scan       : Reverse order of networks in the list of networks\n    --mtk-wifi               : Activate MediaTek Wi-Fi interface driver on startup\n    -v, --verbose            : Verbose output\n    --html-report            : Generate HTML report in reports/ after successful crack\n    --handle-rfkill          : Automatically unblock WiFi rfkill on startup\n    --fail-wait=<n>          : Sleep N seconds after 10 consecutive failures [0]\n    --recurring-delay=<x:y> : Sleep Y seconds every X attempts (e.g. 10:5)\n    --no-colors              : Disable colored terminal output\n    --dts, --dont-touch-settings : Do not modify Android WiFi settings (Termux safe)\n    -T, --m57-timeout=<sec>  : M5/M7 response timeout in seconds [0.40]\n    --json-output=<file>     : Append cracked credentials to JSON file\n    --csv-output=<file>      : Append cracked credentials to CSV file\n    --log-file=<file>        : Log all activity to file\n    --list-sessions          : List all saved bruteforce sessions\n    --resume-session=<bssid> : Resume bruteforce for specific BSSID\n    --auto-vuln-list         : Auto-add cracked APs to vuln list (vulnwsc.txt)\n\nNote: Credentials are saved automatically on success (no flag needed).\n\nExample:\n    %(prog)s -i wlan0 -b 00:90:4C:C1:AC:21 -K\n    %(prog)s -i wlan0 -B -M --lock-delay 90\n    %(prog)s -i wlan0 -B -g 500 --timeout 15\n    %(prog)s -i wlan0 -b AA:BB:CC:DD:EE:FF -K -w\n    %(prog)s --pixie-list\n    %(prog)s --list-all-models\n    %(prog)s -i wlan0 -B --pin-algo pin_generation\n    %(prog)s -i wlan0 -b AA:BB:CC:DD:EE:FF -K --check-vuln\n    %(prog)s -i wlan0 --signal-analysis -B\n    %(prog)s -i wlan0 -B --detect-weak-algo\n    %(prog)s -i wlan0 -K --html-report --report-format json --detailed-report\n"
+    return _localize("\nWiFuX-Wifi Hacker By GSMXTEAM (Updated v3.0).\n\n%(prog)s <arguments>\n\nRequired arguments:\n    -i, --interface=<wlan0>  : Name of the interface to use\n\nOptional arguments:\n    -b, --bssid=<mac>        : BSSID of the target AP\n    -p, --pin=<wps pin>      : Use the specified pin (arbitrary string or 4/8 digit pin)\n    -K, --pixie-dust         : Run Pixie Dust attack\n    -B, --bruteforce         : Run online bruteforce attack\n    --pbc, --push-button-connect : Run WPS push button connection\n\nAdvanced arguments:\n    -d, --delay=<n>          : Set the delay between pin attempts [0]\n    -t, --timeout=<n>        : WPS response timeout in seconds [10]\n    --lock-delay=<n>         : Wait time after AP locks WPS [60]\n    -g, --max-attempts=<n>   : Max PIN attempts before stopping [0 = unlimited]\n    -L, --ignore-locks       : Ignore AP WPS lock announcements\n    -M, --mac-changer        : Change MAC address on each bruteforce attempt\n    -F, --pixie-force        : Run Pixiewps with --force option (bruteforce full range)\n    -X, --show-pixie-cmd     : Always print Pixiewps command\n    --vuln-list=<filename>   : Use custom file with vulnerable devices list ['vulnwsc.txt']\n    --iface-down             : Down network interface when the work is finished\n    -l, --loop               : Run in a loop\n    -r, --reverse-scan       : Reverse order of networks in the list of networks\n    --mtk-wifi               : Activate MediaTek Wi-Fi interface driver on startup\n    -v, --verbose            : Verbose output\n    --html-report            : Generate HTML report in reports/ after successful crack\n    --handle-rfkill          : Automatically unblock WiFi rfkill on startup\n    --fail-wait=<n>          : Sleep N seconds after 10 consecutive failures [0]\n    --recurring-delay=<x:y> : Sleep Y seconds every X attempts (e.g. 10:5)\n    --no-colors              : Disable colored terminal output\n    --dts, --dont-touch-settings : Do not modify Android WiFi settings (Termux safe)\n    -T, --m57-timeout=<sec>  : M5/M7 response timeout in seconds [0.40]\n    --json-output=<file>     : Append cracked credentials to JSON file\n    --csv-output=<file>      : Append cracked credentials to CSV file\n    --log-file=<file>        : Log all activity to file\n    --list-sessions          : List all saved bruteforce sessions\n    --resume-session=<bssid> : Resume bruteforce for specific BSSID\n    --auto-vuln-list         : Auto-add cracked APs to vuln list (vulnwsc.txt)\n\nNote: Credentials are saved automatically on success (no flag needed).\n\nExample:\n    %(prog)s -i wlan0 -b 00:90:4C:C1:AC:21 -K\n    %(prog)s -i wlan0 -B -M --lock-delay 90\n    %(prog)s -i wlan0 -B -g 500 --timeout 15\n    %(prog)s -i wlan0 -b AA:BB:CC:DD:EE:FF -K -w\n    %(prog)s --pixie-list\n    %(prog)s --list-all-models\n    %(prog)s -i wlan0 -B --pin-algo pin_generation\n    %(prog)s -i wlan0 -b AA:BB:CC:DD:EE:FF -K --check-vuln\n    %(prog)s -i wlan0 --signal-analysis -B\n    %(prog)s -i wlan0 -B --detect-weak-algo\n    %(prog)s -i wlan0 -K --html-report --report-format json --detailed-report\n")
 
 if __name__ == '__main__':
     import argparse
@@ -3740,55 +3790,61 @@ if __name__ == '__main__':
             sys.exit(2)
 
 
-    parser = WiFuXParser(description='WiFuX-Wifi Hacker By GSMXTEAM (Updated v3.0).', epilog='Example: %(prog)s -i wlan0 -b 00:90:4C:C1:AC:21 -K')
-    parser.add_argument('--lang', type=str, choices=['id', 'en'], default=None, help='Bahasa / Language: id atau en')
-    parser.add_argument('-i', '--interface', type=str, required=True, help='Name of the interface to use')
-    parser.add_argument('-b', '--bssid', type=str, help='BSSID of the target AP')
-    parser.add_argument('-p', '--pin', type=str, help='Use the specified pin (arbitrary string or 4/8 digit pin)')
-    parser.add_argument('-K', '--pixie-dust', action='store_true', help='Run Pixie Dust attack')
-    parser.add_argument('-F', '--pixie-force', action='store_true', help='Run Pixiewps with --force option (bruteforce full range)')
-    parser.add_argument('-X', '--show-pixie-cmd', action='store_true', help='Always print Pixiewps command')
-    parser.add_argument('-B', '--bruteforce', action='store_true', help='Run online bruteforce attack')
-    parser.add_argument('--pbc', '--push-button-connect', action='store_true', help='Run WPS push button connection')
-    parser.add_argument('-d', '--delay', type=float, help='Set the delay between pin attempts')
-    parser.add_argument('--fail-wait', type=int, default=0, help='Sleep N seconds after 10 consecutive failures [0]')
-    parser.add_argument('--recurring-delay', type=str, default=None, metavar='X:Y', help='Sleep Y seconds every X attempts (e.g. 10:5)')
-    parser.add_argument('--iface-down', action='store_true', help='Down network interface when the work is finished')
-    parser.add_argument('--vuln-list', type=str, default=os.path.dirname(os.path.abspath(sys.argv[0])) + '/vulnwsc.txt', help='Use custom file with vulnerable devices list')
-    parser.add_argument('-l', '--loop', action='store_true', help='Run in a loop')
-    parser.add_argument('-r', '--reverse-scan', action='store_true', help='Reverse order of networks in the list of networks')
-    parser.add_argument('--mtk-wifi', action='store_true', help='Activate MediaTek Wi-Fi interface driver')
-    parser.add_argument('-v', '--verbose', action='store_true', help='Verbose output')
-    parser.add_argument('--html-report', action='store_true', help='Generate HTML report after successful crack')
-    parser.add_argument('--handle-rfkill', action='store_true', help='Auto handle rfkill on startup')
-    parser.add_argument('--auto-vuln-list', action='store_true', help='Auto-add cracked APs to vuln list (vulnwsc.txt) — next scan  green highlight ')
-    parser.add_argument('-t', '--timeout', type=int, default=10, metavar='SEC', help='WPS response timeout in seconds [10]')
-    parser.add_argument('--lock-delay', type=int, default=60, metavar='SEC', help='Wait time (seconds) after AP locks WPS [60]')
-    parser.add_argument('-g', '--max-attempts', type=int, default=0, metavar='NUM', help='Max PIN attempts before stopping [0 = unlimited]')
-    parser.add_argument('-L', '--ignore-locks', action='store_true', help='Ignore AP WPS lock announcements and keep attacking')
-    parser.add_argument('-M', '--mac-changer', action='store_true', help='Change MAC address (last octet) on each bruteforce attempt')
-    parser.add_argument('--no-colors', action='store_true', help='Disable colored terminal output (useful for log files / pipes)')
-    parser.add_argument('--dts', '--dont-touch-settings', action='store_true', dest='dont_touch_settings', help='Do not modify Android WiFi settings (useful for Termux)')
-    parser.add_argument('-T', '--m57-timeout', type=float, default=0.4, metavar='SEC', help='M5/M7 response timeout in seconds [0.40] — fine-tune for slow APs')
-    parser.add_argument('--json-output', type=str, default=None, metavar='FILE.json', help='Append cracked credentials to JSON file on success')
-    parser.add_argument('--csv-output', type=str, default=None, metavar='FILE.csv', help='Append cracked credentials to CSV file on success')
-    parser.add_argument('--log-file', type=str, default=None, metavar='FILE.log', help='Log all activity and events to file')
-    parser.add_argument('--list-sessions', action='store_true', help='List all saved bruteforce sessions with progress')
-    parser.add_argument('--resume-session', type=str, default=None, metavar='BSSID', help='Resume bruteforce session for specific BSSID')
-    parser.add_argument('--detect-weak-algo', action='store_true', help='After scan: highlight networks using weak WPS algorithms (Realtek/Broadcom/Atheros/MediaTek chipsets)')
-    parser.add_argument('--signal-analysis', action='store_true', help='Run iwlist signal analysis (5 scans) and show per-AP avg/min/max dBm + stability before attacking')
-    parser.add_argument('--check-vuln', action='store_true', help='Before attack: show detailed vulnerability report for the target BSSID (Pixie Dust, Weak WPS, vuln list, chipset)')
-    parser.add_argument('--report-format', type=str, default='html', choices=['html', 'txt', 'csv', 'json'], metavar='FORMAT', help='Report output format: html (default), txt, csv, json — used with --html-report flag')
-    parser.add_argument('--detailed-report', action='store_true', help='Include extra detail in reports (source, signal, channel) — works with --report-format')
-    parser.add_argument('--pin-algo', type=str, default=None, metavar='ALGO', help='WPS PIN generation algorithm to use (e.g. pin24, pinASUS)')
-    parser.add_argument('--write-legacy', action='store_true', help='Also write legacy stored.txt / stored.csv format on crack')
-    parser.add_argument('--pixie-list', action='store_true', help='List all Pixie Dust vulnerable routers in database and exit')
-    parser.add_argument('--auto', action='store_true', help='One-Pass Area Scanner: scan all WPS networks and try each once (Pixie Dust → default PINs → suggested PINs). Already-attacked BSSIDs are skipped automatically.')
-    parser.add_argument('--auto-timeout', type=int, default=30, metavar='SEC', help='Pixie Dust timeout per network in --auto mode [30]')
-    parser.add_argument('--auto-pin-timeout', type=int, default=15, metavar='SEC', help='Timeout per PIN attempt in --auto mode [15]')
-    parser.add_argument('--auto-reset', action='store_true', help='Clear --auto attacked history so all networks get tried again')
-    parser.add_argument('--auto-signal', type=int, default=-85, metavar='DBM', help='Skip networks weaker than this dBm in --auto mode [default: -85]')
-    parser.add_argument('--list-all-models', action='store_true', help='List all router models/vendors in database and exit')
+    _pre = sys.argv[1:]
+    for _i, _a in enumerate(_pre):
+        if _a == '--lang' and _i + 1 < len(_pre) and _pre[_i + 1] in ('id', 'en'):
+            set_lang(_pre[_i + 1])
+        elif _a.startswith('--lang=') and _a.split('=', 1)[1] in ('id', 'en'):
+            set_lang(_a.split('=', 1)[1])
+    parser = WiFuXParser(description=tr('WiFuX - Alat Audit WPS oleh GSMXTEAM (v3.0).', 'WiFuX-Wifi Hacker By GSMXTEAM (Updated v3.0).'), epilog=tr('Contoh: %(prog)s -i wlan0 -b 00:90:4C:C1:AC:21 -K', 'Example: %(prog)s -i wlan0 -b 00:90:4C:C1:AC:21 -K'))
+    parser.add_argument('--lang', type=str, choices=['id', 'en'], default=None, help=tr('Bahasa / Language: id atau en', 'Bahasa / Language: id atau en'))
+    parser.add_argument('-i', '--interface', type=str, required=True, help=tr('Nama interface yang dipakai', 'Name of the interface to use'))
+    parser.add_argument('-b', '--bssid', type=str, help=tr('BSSID AP target', 'BSSID of the target AP'))
+    parser.add_argument('-p', '--pin', type=str, help=tr('Pakai PIN tertentu (string bebas atau PIN 4/8 digit)', 'Use the specified pin (arbitrary string or 4/8 digit pin)'))
+    parser.add_argument('-K', '--pixie-dust', action='store_true', help=tr('Jalankan serangan Pixie Dust', 'Run Pixie Dust attack'))
+    parser.add_argument('-F', '--pixie-force', action='store_true', help=tr('Jalankan Pixiewps dengan --force (bruteforce rentang penuh)', 'Run Pixiewps with --force option (bruteforce full range)'))
+    parser.add_argument('-X', '--show-pixie-cmd', action='store_true', help=tr('Selalu tampilkan perintah Pixiewps', 'Always print Pixiewps command'))
+    parser.add_argument('-B', '--bruteforce', action='store_true', help=tr('Jalankan serangan bruteforce online', 'Run online bruteforce attack'))
+    parser.add_argument('--pbc', '--push-button-connect', action='store_true', help=tr('Jalankan koneksi tombol WPS', 'Run WPS push button connection'))
+    parser.add_argument('-d', '--delay', type=float, help=tr('Atur jeda antar percobaan PIN', 'Set the delay between pin attempts'))
+    parser.add_argument('--fail-wait', type=int, default=0, help=tr('Tidur N detik setelah 10 kegagalan berturut-turut [0]', 'Sleep N seconds after 10 consecutive failures [0]'))
+    parser.add_argument('--recurring-delay', type=str, default=None, metavar='X:Y', help=tr('Tidur Y detik tiap X percobaan (mis. 10:5)', 'Sleep Y seconds every X attempts (e.g. 10:5)'))
+    parser.add_argument('--iface-down', action='store_true', help=tr('Matikan interface jaringan setelah selesai', 'Down network interface when the work is finished'))
+    parser.add_argument('--vuln-list', type=str, default=os.path.dirname(os.path.abspath(sys.argv[0])) + '/vulnwsc.txt', help=tr('Pakai file daftar perangkat rentan sendiri', 'Use custom file with vulnerable devices list'))
+    parser.add_argument('-l', '--loop', action='store_true', help=tr('Jalankan berulang (loop)', 'Run in a loop'))
+    parser.add_argument('-r', '--reverse-scan', action='store_true', help=tr('Balik urutan jaringan di daftar', 'Reverse order of networks in the list of networks'))
+    parser.add_argument('--mtk-wifi', action='store_true', help=tr('Aktifkan driver interface Wi-Fi MediaTek', 'Activate MediaTek Wi-Fi interface driver'))
+    parser.add_argument('-v', '--verbose', action='store_true', help=tr('Output detail (verbose)', 'Verbose output'))
+    parser.add_argument('--html-report', action='store_true', help=tr('Buat laporan HTML setelah berhasil', 'Generate HTML report after successful crack'))
+    parser.add_argument('--handle-rfkill', action='store_true', help=tr('Tangani rfkill otomatis saat mulai', 'Auto handle rfkill on startup'))
+    parser.add_argument('--auto-vuln-list', action='store_true', help=tr('Tambah AP terbuka otomatis ke daftar rentan (vulnwsc.txt) — scan berikutnya highlight hijau ', 'Auto-add cracked APs to vuln list (vulnwsc.txt) — next scan  green highlight '))
+    parser.add_argument('-t', '--timeout', type=int, default=10, metavar='SEC', help=tr('Timeout respons WPS dalam detik [10]', 'WPS response timeout in seconds [10]'))
+    parser.add_argument('--lock-delay', type=int, default=60, metavar='SEC', help=tr('Waktu tunggu (detik) setelah AP mengunci WPS [60]', 'Wait time (seconds) after AP locks WPS [60]'))
+    parser.add_argument('-g', '--max-attempts', type=int, default=0, metavar='NUM', help=tr('Maks percobaan PIN sebelum berhenti [0 = tanpa batas]', 'Max PIN attempts before stopping [0 = unlimited]'))
+    parser.add_argument('-L', '--ignore-locks', action='store_true', help=tr('Abaikan pengumuman kunci WPS AP dan lanjut menyerang', 'Ignore AP WPS lock announcements and keep attacking'))
+    parser.add_argument('-M', '--mac-changer', action='store_true', help=tr('Ganti alamat MAC (oktet terakhir) tiap percobaan bruteforce', 'Change MAC address (last octet) on each bruteforce attempt'))
+    parser.add_argument('--no-colors', action='store_true', help=tr('Matikan output berwarna (berguna untuk file log / pipe)', 'Disable colored terminal output (useful for log files / pipes)'))
+    parser.add_argument('--dts', '--dont-touch-settings', action='store_true', dest='dont_touch_settings', help=tr('Jangan ubah pengaturan WiFi Android (berguna untuk Termux)', 'Do not modify Android WiFi settings (useful for Termux)'))
+    parser.add_argument('-T', '--m57-timeout', type=float, default=0.4, metavar='SEC', help=tr('Timeout respons M5/M7 dalam detik [0.40] — sesuaikan untuk AP lambat', 'M5/M7 response timeout in seconds [0.40] — fine-tune for slow APs'))
+    parser.add_argument('--json-output', type=str, default=None, metavar='FILE.json', help=tr('Tambahkan kredensial terbuka ke file JSON saat berhasil', 'Append cracked credentials to JSON file on success'))
+    parser.add_argument('--csv-output', type=str, default=None, metavar='FILE.csv', help=tr('Tambahkan kredensial terbuka ke file CSV saat berhasil', 'Append cracked credentials to CSV file on success'))
+    parser.add_argument('--log-file', type=str, default=None, metavar='FILE.log', help=tr('Catat semua aktivitas dan kejadian ke file', 'Log all activity and events to file'))
+    parser.add_argument('--list-sessions', action='store_true', help=tr('Tampilkan semua sesi bruteforce tersimpan dengan progres', 'List all saved bruteforce sessions with progress'))
+    parser.add_argument('--resume-session', type=str, default=None, metavar='BSSID', help=tr('Lanjutkan sesi bruteforce untuk BSSID tertentu', 'Resume bruteforce session for specific BSSID'))
+    parser.add_argument('--detect-weak-algo', action='store_true', help=tr('Setelah scan: tandai jaringan dengan algoritma WPS lemah (chipset Realtek/Broadcom/Atheros/MediaTek)', 'After scan: highlight networks using weak WPS algorithms (Realtek/Broadcom/Atheros/MediaTek chipsets)'))
+    parser.add_argument('--signal-analysis', action='store_true', help=tr('Jalankan analisis sinyal iwlist (5 scan) dan tampilkan rata-rata/min/maks dBm + stabilitas per AP sebelum menyerang', 'Run iwlist signal analysis (5 scans) and show per-AP avg/min/max dBm + stability before attacking'))
+    parser.add_argument('--check-vuln', action='store_true', help=tr('Sebelum menyerang: tampilkan laporan kerentanan detail BSSID target (Pixie Dust, WPS Lemah, daftar rentan, chipset)', 'Before attack: show detailed vulnerability report for the target BSSID (Pixie Dust, Weak WPS, vuln list, chipset)'))
+    parser.add_argument('--report-format', type=str, default='html', choices=['html', 'txt', 'csv', 'json'], metavar='FORMAT', help=tr('Format laporan: html (bawaan), txt, csv, json — dipakai dengan flag --html-report', 'Report output format: html (default), txt, csv, json — used with --html-report flag'))
+    parser.add_argument('--detailed-report', action='store_true', help=tr('Sertakan detail ekstra di laporan (sumber, sinyal, kanal) — bekerja dengan --report-format', 'Include extra detail in reports (source, signal, channel) — works with --report-format'))
+    parser.add_argument('--pin-algo', type=str, default=None, metavar='ALGO', help=tr('Algoritma pembuatan PIN WPS (mis. pin24, pinASUS)', 'WPS PIN generation algorithm to use (e.g. pin24, pinASUS)'))
+    parser.add_argument('--write-legacy', action='store_true', help=tr('Tulis juga format lama stored.txt / stored.csv saat berhasil', 'Also write legacy stored.txt / stored.csv format on crack'))
+    parser.add_argument('--pixie-list', action='store_true', help=tr('Tampilkan semua router rentan Pixie Dust di database lalu keluar', 'List all Pixie Dust vulnerable routers in database and exit'))
+    parser.add_argument('--auto', action='store_true', help=tr('Scanner Area Sekali Jalan: scan semua jaringan WPS dan coba masing-masing sekali (Pixie Dust → PIN bawaan → PIN saran). BSSID yang sudah dicoba dilewati otomatis.', 'One-Pass Area Scanner: scan all WPS networks and try each once (Pixie Dust → default PINs → suggested PINs). Already-attacked BSSIDs are skipped automatically.'))
+    parser.add_argument('--auto-timeout', type=int, default=30, metavar='SEC', help=tr('Timeout Pixie Dust per jaringan mode --auto [30]', 'Pixie Dust timeout per network in --auto mode [30]'))
+    parser.add_argument('--auto-pin-timeout', type=int, default=15, metavar='SEC', help=tr('Timeout per percobaan PIN mode --auto [15]', 'Timeout per PIN attempt in --auto mode [15]'))
+    parser.add_argument('--auto-reset', action='store_true', help=tr('Hapus riwayat --auto supaya semua jaringan dicoba lagi', 'Clear --auto attacked history so all networks get tried again'))
+    parser.add_argument('--auto-signal', type=int, default=-85, metavar='DBM', help=tr('Lewati jaringan lebih lemah dari dBm ini mode --auto [bawaan: -85]', 'Skip networks weaker than this dBm in --auto mode [default: -85]'))
+    parser.add_argument('--list-all-models', action='store_true', help=tr('Tampilkan semua model/vendor router di database lalu keluar', 'List all router models/vendors in database and exit'))
     _argv = sys.argv[1:]
     if '--lang' in _argv:
         _i = _argv.index('--lang')

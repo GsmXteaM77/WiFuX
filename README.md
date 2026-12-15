@@ -46,7 +46,7 @@ Versi **3.0** adalah rilis source bersih oleh **GsmXteaM (CrackMe)**: `main.py` 
 | Push Button (PBC) | Mode tombol WPS fisik router |
 | Scan jaringan | Daftar AP WPS di sekitar beserta model dan status rentan |
 | Generator PIN | Algoritma PIN dari MAC (pin24/pin28/pin32, D-Link, ASUS, dan lain-lain) |
-| Menu interaktif | `wifux menu` tanpa langsung menyerang |
+| Menu interaktif + pilih bahasa Indonesia/English (menu L, tersimpan) | `wifux menu` tanpa langsung menyerang |
 | Sesi & resume | Sesi bruteforce tersimpan dan bisa dilanjutkan |
 | Laporan | Laporan hasil dalam format HTML, TXT, dan JSON |
 | Engine lama | `wifux old` menjalankan engine v1 (`w1.py`) |

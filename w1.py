@@ -13,6 +13,97 @@ import collections
 import statistics
 import csv
 from typing import Dict
+# ── Bahasa / Language (id|en) ─────────────────
+def _load_lang():
+    env = os.environ.get('WIFUX_LANG', '').strip().lower()
+    if env in ('id', 'en'):
+        return env
+    try:
+        val = (pathlib.Path.home() / '.WiFuX' / 'lang').read_text(encoding='utf-8').strip().lower()
+        if val in ('id', 'en'):
+            return val
+    except Exception:
+        pass
+    return 'id'
+
+LANG = _load_lang()
+
+def set_lang(lang):
+    global LANG
+    if lang in ('id', 'en'):
+        LANG = lang
+        os.environ['WIFUX_LANG'] = lang
+        try:
+            d = pathlib.Path.home() / '.WiFuX'
+            d.mkdir(parents=True, exist_ok=True)
+            (d / 'lang').write_text(lang + '\n', encoding='utf-8')
+        except Exception:
+            pass
+    return LANG
+
+def tr(id_text, en_text):
+    return id_text if LANG == 'id' else en_text
+
+_PHRASES = [
+    ('Select target (press Enter to refresh):', 'Pilih target (Enter untuk refresh):'),
+    ('Select the PIN:', 'Pilih PIN:'),
+    ('Use previously calculated PIN', 'Pakai PIN hasil hitungan sebelumnya'),
+    ('Restore previous session for', 'Pulihkan sesi sebelumnya untuk'),
+    ('Exit the script (otherwise continue to AP scan)?', 'Keluar dari script (atau lanjut scan AP)?'),
+    ('BSSID not specified (--bssid) — scanning for available networks', 'BSSID tidak ditentukan (--bssid) — memindai jaringan yang tersedia'),
+    ('Aborting…', 'Dibatalkan…'),
+    ('No WPS networks found!', 'Tidak ada jaringan WPS ditemukan!'),
+    ('Turn on your hotspot if turned off!', 'Nyalakan hotspot jika mati!'),
+    ('Turn on wifi for some moment then turn off!', 'Nyalakan WiFi sebentar lalu matikan!'),
+    ('Turn off location if turned on!', 'Matikan lokasi jika menyala!'),
+    ('Restarting in', 'Memulai ulang dalam'), ('second!', 'detik!'),
+    ('Invalid number', 'Nomor tidak valid'), ('Run it as root', 'Jalankan sebagai root'),
+    ('Unable to up interface', 'Tidak bisa mengaktifkan interface'),
+    ('Running wpa_supplicant…', 'Menjalankan wpa_supplicant…'),
+    ('Running Pixiewps…', 'Menjalankan Pixiewps…'),
+    ('Scanning…', 'Memindai…'), ('Authenticating…', 'Autentikasi…'), ('Authenticated', 'Terautentikasi'),
+    ('Associating with AP…', 'Menghubungkan ke AP…'), ('Associated with', 'Terhubung ke'),
+    ('Sending EAPOL Start…', 'Mengirim EAPOL Start…'),
+    ('Received Identity Request', 'Menerima Identity Request'),
+    ('Sending Identity Response…', 'Mengirim Identity Response…'),
+    ('Selected AP:', 'AP terpilih:'),
+    ('Sending WPS Message', 'Mengirim Pesan WPS'), ('Received WPS Message', 'Menerima Pesan WPS'),
+    ('Received WSC NACK', 'Menerima WSC NACK'), ('Error: wrong PIN code', 'Error: kode PIN salah'),
+    ('The first half of the PIN is valid', 'Separuh pertama PIN valid'),
+    ('Credentials saved to', 'Kredensial disimpan ke'),
+    ('Required arguments:', 'Argumen wajib:'), ('Optional arguments:', 'Argumen opsional:'),
+    ('Advanced arguments:', 'Argumen lanjutan:'),
+    ('Name of the interface to use', 'Nama interface yang dipakai'),
+    ('BSSID of the target AP', 'BSSID AP target'),
+    ('Use the specified pin (arbitrary string or 4/8 digit pin)', 'Pakai PIN tertentu (string bebas atau PIN 4/8 digit)'),
+    ('Run Pixie Dust attack', 'Jalankan serangan Pixie Dust'),
+    ('Run online bruteforce attack', 'Jalankan serangan bruteforce online'),
+    ('Set the delay between pin attempts', 'Atur jeda antar percobaan PIN'),
+    ('Write AP credentials to the file on success', 'Tulis kredensial AP ke file saat berhasil'),
+    ('Run Pixiewps with --force option (bruteforce full range)', 'Jalankan Pixiewps dengan --force (bruteforce rentang penuh)'),
+    ('Always print Pixiewps command', 'Selalu tampilkan perintah Pixiewps'),
+    ('Use custom file with vulnerable devices list', 'Pakai file daftar perangkat rentan sendiri'),
+    ('Down network interface when the work is finished', 'Matikan interface jaringan setelah selesai'),
+    ('Run in a loop', 'Jalankan berulang (loop)'),
+    ('Reverse order of networks in the list of networks. Useful on small displays', 'Balik urutan jaringan di daftar. Berguna di layar kecil'),
+    ('Verbose output', 'Output detail (verbose)'), ('Example:', 'Contoh:'),
+]
+def _localize(text):
+    if LANG != 'id' or not isinstance(text, str):
+        return text
+    for en, idn in _PHRASES:
+        if en in text:
+            text = text.replace(en, idn)
+    return text
+
+import builtins as _builtins
+_orig_print = _builtins.print
+_orig_input = _builtins.input
+def print(*args, **kwargs):
+    _orig_print(*[_localize(a) if isinstance(a, str) else a for a in args], **kwargs)
+def input(prompt=''):
+    return _orig_input(_localize(prompt))
+
 print('\n\x1b[1;32m\n██╗    ██╗██╗███████╗██╗   ██╗██╗  ██╗\n██║    ██║██║██╔════╝██║   ██║╚██╗██╔╝\n██║ █╗ ██║██║█████╗  ██║   ██║ ╚███╔╝ \n██║███╗██║██║██╔══╝  ██║   ██║ ██╔██╗ \n╚███╔███╔╝██║██║     ╚██████╔╝██╔╝ ██╗\n ╚══╝╚══╝ ╚═╝╚═╝      ╚═════╝ ╚═╝  ╚═╝ \n\x1b[1;37m\n[\x1b[1;32m+\x1b[1;37m] Modified By: GsmXteaM (CrackMe)\n[\x1b[1;32m+\x1b[1;37m] GitHub     : GsmXteaM77\n[\x1b[1;32m+\x1b[1;37m] Facebook   : Ojo.Dumeh.Gan\n[\x1b[1;32m+\x1b[1;37m] Website    : https://github.com/GsmXteaM77 \n\x1b[1;32m\n\t\t\tVersion: WiFuX v3.0\n\x1b[1;37m\n')
 
 class NetworkAddress:
@@ -900,25 +991,32 @@ def die(msg):
     sys.exit(1)
 
 def usage():
-    return "\nWiFuX-Wifi Hacker By GSMXTEAM (modified).\n\n%(prog)s <arguments>\n\nRequired arguments:\n    -i, --interface=<wlan0>  : Name of the interface to use\n\nOptional arguments:\n    -b, --bssid=<mac>        : BSSID of the target AP\n    -p, --pin=<wps pin>      : Use the specified pin (arbitrary string or 4/8 digit pin)\n    -K, --pixie-dust         : Run Pixie Dust attack\n    -B, --bruteforce         : Run online bruteforce attack\n\nAdvanced arguments:\n    -d, --delay=<n>          : Set the delay between pin attempts [0]\n    -w, --write              : Write AP credentials to the file on success\n    -F, --pixie-force        : Run Pixiewps with --force option (bruteforce full range)\n    -X, --show-pixie-cmd     : Always print Pixiewps command\n    --vuln-list=<filename>   : Use custom file with vulnerable devices list ['vulnwsc.txt']\n    --iface-down             : Down network interface when the work is finished\n    -l, --loop               : Run in a loop\n    -r, --reverse-scan       : Reverse order of networks in the list of networks. Useful on small displays\n    -v, --verbose            : Verbose output\n\nExample:\n    %(prog)s -i wlan0 -b 00:90:4C:C1:AC:21 -K\n"
+    return _localize("\nWiFuX-Wifi Hacker By GSMXTEAM (modified).\n\n%(prog)s <arguments>\n\nRequired arguments:\n    -i, --interface=<wlan0>  : Name of the interface to use\n\nOptional arguments:\n    -b, --bssid=<mac>        : BSSID of the target AP\n    -p, --pin=<wps pin>      : Use the specified pin (arbitrary string or 4/8 digit pin)\n    -K, --pixie-dust         : Run Pixie Dust attack\n    -B, --bruteforce         : Run online bruteforce attack\n\nAdvanced arguments:\n    -d, --delay=<n>          : Set the delay between pin attempts [0]\n    -w, --write              : Write AP credentials to the file on success\n    -F, --pixie-force        : Run Pixiewps with --force option (bruteforce full range)\n    -X, --show-pixie-cmd     : Always print Pixiewps command\n    --vuln-list=<filename>   : Use custom file with vulnerable devices list ['vulnwsc.txt']\n    --iface-down             : Down network interface when the work is finished\n    -l, --loop               : Run in a loop\n    -r, --reverse-scan       : Reverse order of networks in the list of networks. Useful on small displays\n    -v, --verbose            : Verbose output\n\nExample:\n    %(prog)s -i wlan0 -b 00:90:4C:C1:AC:21 -K\n")
 
 if __name__ == '__main__':
     import argparse
-    parser = argparse.ArgumentParser(description='WiFuX-Wifi Hacker By GSMXTEAM (modified).', epilog='Example: %(prog)s -i wlan0 -b 00:90:4C:C1:AC:21 -K')
-    parser.add_argument('-i', '--interface', type=str, required=True, help='Name of the interface to use')
-    parser.add_argument('-b', '--bssid', type=str, help='BSSID of the target AP')
-    parser.add_argument('-p', '--pin', type=str, help='Use the specified pin (arbitrary string or 4/8 digit pin)')
-    parser.add_argument('-K', '--pixie-dust', action='store_true', help='Run Pixie Dust attack')
-    parser.add_argument('-F', '--pixie-force', action='store_true', help='Run Pixiewps with --force option (bruteforce full range)')
-    parser.add_argument('-X', '--show-pixie-cmd', action='store_true', help='Always print Pixiewps command')
-    parser.add_argument('-B', '--bruteforce', action='store_true', help='Run online bruteforce attack')
-    parser.add_argument('-d', '--delay', type=float, help='Set the delay between pin attempts')
-    parser.add_argument('-w', '--write', action='store_true', help='Write credentials to the file on success')
-    parser.add_argument('--iface-down', action='store_true', help='Down network interface when the work is finished')
-    parser.add_argument('--vuln-list', type=str, default=os.path.dirname(os.path.realpath(__file__)) + '/vulnwsc.txt', help='Use custom file with vulnerable devices list')
-    parser.add_argument('-l', '--loop', action='store_true', help='Run in a loop')
-    parser.add_argument('-r', '--reverse-scan', action='store_true', help='Reverse order of networks in the list of networks. Useful on small displays')
-    parser.add_argument('-v', '--verbose', action='store_true', help='Verbose output')
+    _pre = sys.argv[1:]
+    for _i, _a in enumerate(_pre):
+        if _a == '--lang' and _i + 1 < len(_pre) and _pre[_i + 1] in ('id', 'en'):
+            set_lang(_pre[_i + 1])
+        elif _a.startswith('--lang=') and _a.split('=', 1)[1] in ('id', 'en'):
+            set_lang(_a.split('=', 1)[1])
+    parser = argparse.ArgumentParser(description=tr('WiFuX - Alat Audit WPS oleh GSMXTEAM (engine lama).', 'WiFuX-Wifi Hacker By GSMXTEAM (modified).'), epilog=tr('Contoh: %(prog)s -i wlan0 -b 00:90:4C:C1:AC:21 -K', 'Example: %(prog)s -i wlan0 -b 00:90:4C:C1:AC:21 -K'))
+    parser.add_argument('--lang', type=str, choices=['id', 'en'], default=None, help='Bahasa / Language: id atau en')
+    parser.add_argument('-i', '--interface', type=str, required=True, help=tr('Nama interface yang dipakai', 'Name of the interface to use'))
+    parser.add_argument('-b', '--bssid', type=str, help=tr('BSSID AP target', 'BSSID of the target AP'))
+    parser.add_argument('-p', '--pin', type=str, help=tr('Pakai PIN tertentu (string bebas atau PIN 4/8 digit)', 'Use the specified pin (arbitrary string or 4/8 digit pin)'))
+    parser.add_argument('-K', '--pixie-dust', action='store_true', help=tr('Jalankan serangan Pixie Dust', 'Run Pixie Dust attack'))
+    parser.add_argument('-F', '--pixie-force', action='store_true', help=tr('Jalankan Pixiewps dengan --force (bruteforce rentang penuh)', 'Run Pixiewps with --force option (bruteforce full range)'))
+    parser.add_argument('-X', '--show-pixie-cmd', action='store_true', help=tr('Selalu tampilkan perintah Pixiewps', 'Always print Pixiewps command'))
+    parser.add_argument('-B', '--bruteforce', action='store_true', help=tr('Jalankan serangan bruteforce online', 'Run online bruteforce attack'))
+    parser.add_argument('-d', '--delay', type=float, help=tr('Atur jeda antar percobaan PIN', 'Set the delay between pin attempts'))
+    parser.add_argument('-w', '--write', action='store_true', help=tr('Tulis kredensial ke file saat berhasil', 'Write credentials to the file on success'))
+    parser.add_argument('--iface-down', action='store_true', help=tr('Matikan interface jaringan setelah selesai', 'Down network interface when the work is finished'))
+    parser.add_argument('--vuln-list', type=str, default=os.path.dirname(os.path.realpath(__file__)) + '/vulnwsc.txt', help=tr('Pakai file daftar perangkat rentan sendiri', 'Use custom file with vulnerable devices list'))
+    parser.add_argument('-l', '--loop', action='store_true', help=tr('Jalankan berulang (loop)', 'Run in a loop'))
+    parser.add_argument('-r', '--reverse-scan', action='store_true', help=tr('Balik urutan jaringan di daftar. Berguna di layar kecil', 'Reverse order of networks in the list of networks. Useful on small displays'))
+    parser.add_argument('-v', '--verbose', action='store_true', help=tr('Output detail (verbose)', 'Verbose output'))
     args = parser.parse_args()
     if sys.hexversion < 3170544:
         die('The program requires Python 3.6 and above')
@@ -951,14 +1049,14 @@ if __name__ == '__main__':
         except KeyboardInterrupt:
             if args.loop:
                 if input('\n[?] Exit the script (otherwise continue to AP scan)? [N/y] ').lower() == 'y':
-                    print('Aborting…\nStay With\nMSR')
+                    print(tr('Dibatalkan. Stay With GSMXTEAM!', 'Aborted. Stay With GSMXTEAM!'))
             break
         try:
             args.bssid = None
         except KeyboardInterrupt:
             if args.loop:
                 if input('\n[?] Exit the script (otherwise continue to AP scan)? [N/y] ').lower() == 'y':
-                    print('Aborting…\nStay With\nMSR')
+                    print(tr('Dibatalkan. Stay With GSMXTEAM!', 'Aborted. Stay With GSMXTEAM!'))
             break
     if args.iface_down:
         ifaceUp(args.interface, down=True)
