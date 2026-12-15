@@ -1125,14 +1125,14 @@ class WiFuXMenu:
         while True:
             self._clear(); self._header()
             subnet = _subnet_info()
-            print(f'{cyan}┌─[ WiFuX Premium ]─•─[ ' + tr('Perangkat Aktif di Router', 'Active Devices on Router') + f' ]──────────────────┐{reset}')
+            print(f'{cyan}┌─[ WiFuX Premium ]─•─[ ' + tr('Perangkat Aktif di Router', 'Active Devices on Router') + f' ]────────┐{reset}')
             print(f"{cyan}│{reset}  Subnet  : {subnet['network']}")
             print(f"{cyan}│{reset}  Gateway : {subnet['gateway']}")
             print(f"{cyan}│{reset}  " + tr('IP lokal', 'Local IP') + f" : {subnet['local_ip']}")
             print(f'{cyan}│{reset}  {green}[1]{reset} ' + tr('Pindai perangkat aktif', 'Scan active devices'))
             print(f'{cyan}│{reset}  {green}[2]{reset} ' + tr('Tampilkan hasil terakhir', 'Show last result'))
             print(f'{cyan}│{reset}  {red}[0]{reset} ' + tr('Kembali', 'Back'))
-            print(f'{cyan}└──────────────────────────────────────────────┘{reset}')
+            print(f'{cyan}└──────────────────────────────────────────────────┘{reset}')
             try:
                 choice = input(f'[{yellow}?{reset}] ' + tr('Pilih tindakan: ', 'Choose action: ')).strip()
             except (KeyboardInterrupt, EOFError):
