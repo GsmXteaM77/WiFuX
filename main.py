@@ -33,17 +33,23 @@ info = f'{blue}[{white}*{blue}]{reset}'
 ask = f'{cyan}[{white}?{cyan}]{reset}'
 iinfo = f'{blue}[{white}i{blue}]{reset}'
 p_ok = f'{green}[{white}P{green}]{reset}'
-# Tema Premium: aksen warna dari ~/.WiFuX/theme
+# Tema Premium: 30 warna aksen dari ~/.WiFuX/theme
+_PREMIUM_THEMES = {
+    'hijau': 46, 'emas': 220, 'ungu': 141, 'merah': 196, 'cyan': 51,
+    'biru': 33, 'pink': 213, 'oranye': 208, 'kuning': 226, 'magenta': 201,
+    'toska': 43, 'lime': 118, 'violet': 99, 'salmon': 209, 'turkis': 80,
+    'lavender': 183, 'mint': 121, 'peach': 216, 'sky': 117, 'rose': 211,
+    'amber': 214, 'jade': 35, 'indigo': 63, 'fuchsia': 165, 'coral': 203,
+    'olive': 142, 'teal': 37, 'plum': 134, 'gold': 178, 'silver': 250,
+}
 try:
     _theme = (Path.home() / '.WiFuX' / 'theme').read_text(encoding='utf-8').strip()
 except Exception:
     _theme = 'hijau'
-if _theme == 'emas':
-    green = '\x1b[1;33m'; cyan = '\x1b[38;5;220m'
-elif _theme == 'ungu':
-    green = '\x1b[38;5;141m'; cyan = '\x1b[38;5;99m'
-elif _theme == 'merah':
-    green = '\x1b[1;31m'; cyan = '\x1b[38;5;160m'
+if _theme in _PREMIUM_THEMES and _theme != 'hijau':
+    _code = _PREMIUM_THEMES[_theme]
+    green = f'\x1b[38;5;{_code}m'
+    cyan = f'\x1b[38;5;{_code}m'
 ok = f'{green}[{white}+{green}]{reset}'
 
 
@@ -936,7 +942,8 @@ class WiFuXMenu:
 
     def _opt_theme(self):
         '''T — Tema Premium / Premium Theme'''
-        themes = {'1': ('hijau', tr('Hijau (bawaan)', 'Green (default)')), '2': ('emas', tr('Emas', 'Gold')), '3': ('ungu', tr('Ungu Neon', 'Neon Purple')), '4': ('merah', tr('Merah Hitam', 'Red Black'))}
+        _names = list(_PREMIUM_THEMES.keys())
+        themes = {str(i + 1): (name, name.capitalize()) for i, name in enumerate(_names)}
         try:
             current = (_wifux_dir() / 'theme').read_text(encoding='utf-8').strip()
         except Exception:
