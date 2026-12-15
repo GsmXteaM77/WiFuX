@@ -1268,8 +1268,9 @@ class WiFuXMenu:
         _creds = DEFAULT_ROUTER_CREDS.get(_vendor.split()[0], []) if _vendor not in ('-', tr('Tidak dikenal', 'Unknown')) else []
         if _creds:
             print(f'{cyan}│{reset}  ' + tr('User/Pass default:', 'Default user/pass:'))
+            print(f'{cyan}│{reset}    {white}{"User":<16}{"Password"}{reset}')
             for _u, _pw in _creds:
-                print(f'{cyan}│{reset}    {green}{_u:<14}{reset} {yellow}{_pw or tr("(kosong)", "(empty)")}{reset}')
+                print(f'{cyan}│{reset}    {green}{_u:<16}{reset}{yellow}{_pw or tr("(kosong)", "(empty)")}{reset}')
         print(f'{cyan}└──────────────────────────────────────────────┘{reset}')
         print()
         try:
