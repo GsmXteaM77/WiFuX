@@ -478,6 +478,15 @@ def _ping_sweep(hosts, workers=50):
                 continue
     print()
     return sorted(live, key=lambda ip: int(_ipa.ip_address(ip)))
+
+def _local_mac(interface='wlan0'):
+    import re as _re
+    for text in (_root_cmd_out(['ip', 'link', 'show', 'dev', interface]), _cmd_out(['ip', 'link', 'show', 'dev', interface])):
+        m = _re.search(r'link/ether\s+([0-9A-Fa-f:]{17})', text or '')
+        if m:
+            return m.group(1).lower()
+    return '-'
+
 def _subnet_info():
     import ipaddress as _ipa, re as _re
     gateway = local_ip = ''
@@ -1171,6 +1180,8 @@ class WiFuXMenu:
             devices = []
             for ip in real:
                 mac = arp.get(ip, '-')
+                if ip == local and mac == '-':
+                    mac = _local_mac()
                 vendor, _src = _vendor_lookup(mac)
                 role = tr('Gateway (router/AP)', 'Gateway (router/AP)') if ip == gateway else (tr('Perangkat ini', 'This device') if ip == local else tr('Perangkat lain', 'Other device'))
                 devices.append({'ip': ip, 'mac': mac, 'vendor': vendor, 'role': role, 'ping_ok': ip in live})
