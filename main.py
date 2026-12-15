@@ -4508,9 +4508,9 @@ if __name__ == '__main__':
         print(f'\n{cyan}┌─[ WiFuX ]─•─[ Router Database ]────────────────────┐{reset}')
         for i, (vendor, vinfo) in enumerate(db.MODELS.items(), 1):
             px = f'{green}Pixie✔{reset}' if vinfo.get('pixie_dust') else f'{red}Pixie✗{reset}'
-            wk = f'{yellow}WeakWPS{reset}' if vinfo.get('weak_wps') else '      '
+            wk = f'{yellow}WeakWPS{reset}' if vinfo.get('weak_wps') else '       '
             cnt = len(vinfo.get('models', []))
-            print(f'{cyan}│{reset}  {str(i):<3} {yellow}{vendor:<25}{reset} {px}  {wk}  ({cnt} models)')
+            print(f'{cyan}│{reset}  {str(i):<3} {yellow}{vendor:<25}{reset} {px}  {wk}  ({cnt:>2} models)')
         print(f'{cyan}└─[ Stay With GSMXTEAM ]──────────────────────────────────┘{reset}')
         print(f'{iinfo} Total: {len(db.MODELS)} vendors in database\n')
         sys.exit(0)
