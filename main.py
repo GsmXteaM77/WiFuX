@@ -1226,7 +1226,12 @@ class WiFuXMenu:
             gateway = '192.168.1.1'
         url = f'http://{gateway}'
         print(f'{cyan}┌─[ WiFuX Premium ]─•─[ ' + tr('Halaman Router', 'Router Page') + f' ]────────┐{reset}')
+        _arp = _read_arp_table()
+        _mac = _arp.get(gateway, '-')
+        _vendor, _ = _vendor_lookup(_mac)
         print(f'{cyan}│{reset}  Gateway : {green}{gateway}{reset}')
+        print(f'{cyan}│{reset}  MAC     : {yellow}{_mac}{reset}')
+        print(f'{cyan}│{reset}  ' + tr('Model   : ', 'Model   : ') + f'{white}{_vendor}{reset}')
         print(f'{cyan}│{reset}  URL     : {white}{url}{reset}')
         print(f'{cyan}└──────────────────────────────────────────────┘{reset}')
         print()
