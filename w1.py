@@ -76,7 +76,7 @@ def _wifux_dir():
         pass
     return d
 
-# ── Lisensi offline per perangkat / Offline per-device license (v3.3) ──
+# ── Lisensi offline per perangkat / Offline per-device license (v3.4) ──
 _LICENSE_N = 16517214480402052456674370263535900255504924749837358809032606960990818281875688553083229960173317921911137155235138822404317448089352799649056081094020578226317981886410982110154688415861338778829749905988936340587261206731732252276401323877797658104364337898271640470743090124890471456180672531261441313642573662127148739414600536954837209200573705773046252105399113833168234631307740500815713514668100135263884517460384631572893100935772864240391321876003698335267155473473729978595464234727855630239473688020525502274969711069053071566995927372075585935705864443937123928671947097587972383932892110122904795756327
 _LICENSE_E = 65537
 def _device_id():
@@ -111,6 +111,46 @@ def _license_valid(key, device_id):
         return m[:2] == b'\x00\x01' and m.endswith(digest_info) and set(m[2:-len(digest_info)-1]) == {255} and m[-len(digest_info)-1] == 0
     except Exception:
         return False
+def _license_info(key, device_id):
+    """Kembalikan dict {owner, expiry} bila kunci valid & belum kedaluwarsa, else None.
+    Format lama: tanda tangan device saja (selamanya). Format v2: SIG.PAYLOAD
+    PAYLOAD base32 dari 'device|expiryYYYY-MM-DD/FOREVER|owner'."""
+    try:
+        import base64 as _b64, hashlib as _h, datetime as _dt
+        key = (key or '').strip()
+        if '.' in key:
+            sig_part, payload_part = key.rsplit('.', 1)
+            clean = ''.join(payload_part.split()).replace('-', '').upper()
+            payload = _b64.b32decode(clean + '=' * ((8 - len(clean) % 8) % 8)).decode('utf-8')
+            dev, expiry, owner = (payload.split('|', 2) + ['', ''])[:3]
+            if dev != device_id:
+                return None
+            if expiry != 'FOREVER':
+                if _dt.date.today() > _dt.date.fromisoformat(expiry):
+                    return None
+            msg = 'WiFuX-LICENSE2|' + payload
+            info = {'owner': owner, 'expiry': expiry}
+        else:
+            sig_part = key
+            msg = 'WiFuX-LICENSE|' + device_id
+            info = {'owner': '', 'expiry': 'FOREVER'}
+        clean = ''.join(sig_part.split()).replace('-', '').upper()
+        sig = _b64.b32decode(clean + '=' * ((8 - len(clean) % 8) % 8))
+        if len(sig) != 256:
+            return None
+        m = pow(int.from_bytes(sig, 'big'), _LICENSE_E, _LICENSE_N).to_bytes(256, 'big')
+        digest_info = bytes.fromhex('3031300d060960864801650304020105000420') + _h.sha256(msg.encode()).digest()
+        if m[:2] == b'\x00\x01' and m.endswith(digest_info) and set(m[2:-len(digest_info)-1]) == {255} and m[-len(digest_info)-1] == 0:
+            return info
+        return None
+    except Exception:
+        return None
+def _saved_license_info():
+    try:
+        saved = (_wifux_dir() / 'license').read_text(encoding='utf-8').strip()
+    except Exception:
+        return None
+    return _license_info(saved, _device_id()) if saved else None
 def _require_license():
     device_id = _device_id()
     lic_path = _wifux_dir() / 'license'
@@ -118,7 +158,7 @@ def _require_license():
         saved = lic_path.read_text(encoding='utf-8').strip()
     except Exception:
         saved = ''
-    if saved and _license_valid(saved, device_id):
+    if saved and _license_info(saved, device_id):
         return True
     import subprocess as _sp, urllib.parse as _up
     red, green, yellow, cyan, white, reset = '\x1b[1;31m', '\x1b[1;32m', '\x1b[1;33m', '\x1b[1;36m', '\x1b[1;97m', '\x1b[0m'
@@ -167,7 +207,7 @@ def _require_license():
             return False
         if not key:
             return False
-        if not _license_valid(key, device_id):
+        if not _license_info(key, device_id):
             print(tr('Kunci izin tidak valid untuk perangkat ini.', 'Permission key is not valid for this device.'))
             continue
         break
@@ -273,7 +313,7 @@ def print(*args, **kwargs):
 def input(prompt=''):
     return _orig_input(_localize(prompt))
 
-print('\n\x1b[1;32m\n██╗    ██╗██╗███████╗██╗   ██╗██╗  ██╗\n██║    ██║██║██╔════╝██║   ██║╚██╗██╔╝\n██║ █╗ ██║██║█████╗  ██║   ██║ ╚███╔╝ \n██║███╗██║██║██╔══╝  ██║   ██║ ██╔██╗ \n╚███╔███╔╝██║██║     ╚██████╔╝██╔╝ ██╗\n ╚══╝╚══╝ ╚═╝╚═╝      ╚═════╝ ╚═╝  ╚═╝ \n\x1b[1;37m\n[\x1b[1;32m+\x1b[1;37m] Modified By: GsmXteaM (CrackMe)\n[\x1b[1;32m+\x1b[1;37m] GitHub     : GsmXteaM77\n[\x1b[1;32m+\x1b[1;37m] Facebook   : Ojo.Dumeh.Gan\n[\x1b[1;32m+\x1b[1;37m] Website    : https://github.com/GsmXteaM77 \n\x1b[1;32m\n\t\t\tVersion: WiFuX v3.3\n\x1b[1;37m\n')
+print('\n\x1b[1;32m\n██╗    ██╗██╗███████╗██╗   ██╗██╗  ██╗\n██║    ██║██║██╔════╝██║   ██║╚██╗██╔╝\n██║ █╗ ██║██║█████╗  ██║   ██║ ╚███╔╝ \n██║███╗██║██║██╔══╝  ██║   ██║ ██╔██╗ \n╚███╔███╔╝██║██║     ╚██████╔╝██╔╝ ██╗\n ╚══╝╚══╝ ╚═╝╚═╝      ╚═════╝ ╚═╝  ╚═╝ \n\x1b[1;37m\n[\x1b[1;32m+\x1b[1;37m] Modified By: GsmXteaM (CrackMe)\n[\x1b[1;32m+\x1b[1;37m] GitHub     : GsmXteaM77\n[\x1b[1;32m+\x1b[1;37m] Facebook   : Ojo.Dumeh.Gan\n[\x1b[1;32m+\x1b[1;37m] Website    : https://github.com/GsmXteaM77 \n\x1b[1;32m\n\t\t\tVersion: WiFuX v3.4\n\x1b[1;37m\n')
 
 class NetworkAddress:
     def __init__(self, mac):
@@ -1123,7 +1163,7 @@ class WiFiScanner:
 
     def prompt_network(self) -> str:
         os.system('clear')
-        print('\n\x1b[1;32m\n██╗    ██╗██╗███████╗██╗   ██╗██╗  ██╗\n██║    ██║██║██╔════╝██║   ██║╚██╗██╔╝\n██║ █╗ ██║██║█████╗  ██║   ██║ ╚███╔╝ \n██║███╗██║██║██╔══╝  ██║   ██║ ██╔██╗ \n╚███╔███╔╝██║██║     ╚██████╔╝██╔╝ ██╗\n ╚══╝╚══╝ ╚═╝╚═╝      ╚═════╝ ╚═╝  ╚═╝ \n\x1b[1;37m\n[\x1b[1;32m+\x1b[1;37m] Modified By: GsmXteaM (CrackMe)\n[\x1b[1;32m+\x1b[1;37m] GitHub     : GsmXteaM77\n[\x1b[1;32m+\x1b[1;37m] Facebook   : Ojo.Dumeh.Gan\n[\x1b[1;32m+\x1b[1;37m] Website    : https://github.com/GsmXteaM77 \n\x1b[1;32m\n\t\t\tVersion: WiFuX v3.3\n\x1b━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n')
+        print('\n\x1b[1;32m\n██╗    ██╗██╗███████╗██╗   ██╗██╗  ██╗\n██║    ██║██║██╔════╝██║   ██║╚██╗██╔╝\n██║ █╗ ██║██║█████╗  ██║   ██║ ╚███╔╝ \n██║███╗██║██║██╔══╝  ██║   ██║ ██╔██╗ \n╚███╔███╔╝██║██║     ╚██████╔╝██╔╝ ██╗\n ╚══╝╚══╝ ╚═╝╚═╝      ╚═════╝ ╚═╝  ╚═╝ \n\x1b[1;37m\n[\x1b[1;32m+\x1b[1;37m] Modified By: GsmXteaM (CrackMe)\n[\x1b[1;32m+\x1b[1;37m] GitHub     : GsmXteaM77\n[\x1b[1;32m+\x1b[1;37m] Facebook   : Ojo.Dumeh.Gan\n[\x1b[1;32m+\x1b[1;37m] Website    : https://github.com/GsmXteaM77 \n\x1b[1;32m\n\t\t\tVersion: WiFuX v3.4\n\x1b━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n')
         networks = self.iw_scanner()
         if not networks:
             print('[\x1b[1;31mi\x1b[1;37m] No WPS networks found!')

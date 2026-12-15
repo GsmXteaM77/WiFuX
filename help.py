@@ -59,7 +59,7 @@ def tr(id_text, en_text):
     return id_text if LANG == 'id' else en_text
 
 _PHRASES = [
-    ('Help Guide — v3.3', 'Panduan Bantuan — v3.3'),
+    ('Help Guide — v3.4', 'Panduan Bantuan — v3.4'),
     ('Press Enter to go back to menu...', 'Tekan Enter untuk kembali ke menu...'),
     ('What do you want to know? Pick a number:', 'Mau tahu apa? Pilih nomor:'),
     ('What is WiFuX? Introduction', 'Apa itu WiFuX? Pengenalan'),
@@ -292,7 +292,7 @@ def banner():
 ██║███╗██║██║██╔══╝  ██║   ██║ ██╔██╗
 ╚███╔███╔╝██║██║     ╚██████╔╝██╔╝ ██╗
  ╚══╝╚══╝ ╚═╝╚═╝      ╚═════╝ ╚═╝  ╚═╝\033[0m
-{C}         Help Guide — v3.3{RS}
+{C}         Help Guide — v3.4{RS}
 {M}         ★ Stay With Reverse{RS}
 ''')
 
