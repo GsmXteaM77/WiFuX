@@ -819,7 +819,7 @@ def section_warnings():
 {LINE2}
 
   {W}Reverse Engineering (GsmXteaM){RS}
-  GitHub  : {C}GSMXTEAM{RS}
+  GitHub  : {C}https://github.com/GsmXteaM77{RS}
   WhatsApp : {C}https://wa.me/6285926412675{RS}
 
 {TIP} {M}Stay With GsmXteaM — Stay safe, stay ethical.{RS}
