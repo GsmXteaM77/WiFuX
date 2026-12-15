@@ -62,24 +62,19 @@ def show_menu():
     print()
 
 def open_url(url):
-    try:
-        result = subprocess.run(
-            ['termux-open-url', url],
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL
-        )
-        if result.returncode != 0:
-            raise Exception()
-    except Exception:
+    # Di mode root termux-open-url sering gagal, jadi coba intent Android dulu
+    for cmd in (['am', 'start', '-a', 'android.intent.action.VIEW', '-d', url],
+                ['termux-open-url', url],
+                ['xdg-open', url]):
         try:
-            subprocess.run(
-                ['xdg-open', url],
-                stdout=subprocess.DEVNULL,
-                stderr=subprocess.DEVNULL
-            )
+            result = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=10)
+            if result.returncode == 0:
+                return True
         except Exception:
-            print(f"\033[1;33m[i]\033[0m \033[1;37m{tr('Tidak bisa membuka browser. Kunjungi manual:', 'Could not open browser. Visit manually:')}\033[0m")
-            print(f"    \033[1;32m{url}\033[0m")
+            continue
+    print(f"\033[1;33m[i]\033[0m \033[1;37m{tr('Tidak bisa membuka aplikasi. Kunjungi manual:', 'Could not open app. Visit manually:')}\033[0m")
+    print(f"    \033[1;32m{url}\033[0m")
+    return False
 
 def goodbye():
     print()
