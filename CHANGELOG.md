@@ -6,7 +6,7 @@ All notable changes to WiFuX are documented in this file.
 
 ## v3.4 — 2026-12-15
 
-- WiFuX Premium lengkap: kunci dengan masa berlaku (30/90/365 hari/selamanya) dan nama pemilik, menu [S] Status Lisensi, sapaan pemilik di header, menu [T] Tema Premium 30 warna dwibahasa, banner WIFUX ikut warna tema, laporan HTML Premium, notifikasi update Premium, menu [R] Halaman Router otomatis membuka admin router dari gateway terdeteksi, menu [M] Monitor Live WiFi memantau perangkat terhubung (IP/MAC/status) dengan refresh. Kunci lama tetap berlaku selamanya. (uji notifikasi update Premium)
+- WiFuX Premium lengkap: kunci dengan masa berlaku (30/90/365 hari/selamanya) dan nama pemilik, menu [S] Status Lisensi, sapaan pemilik di header, menu [T] Tema Premium 30 warna dwibahasa, banner WIFUX ikut warna tema, laporan HTML Premium, notifikasi update Premium, menu [R] Halaman Router otomatis membuka admin router dari gateway terdeteksi, menu [M] Monitor Live WiFi memantau perangkat terhubung (IP/MAC/status) dengan refresh. Kunci lama tetap berlaku selamanya., status Monitor Live dwibahasa AKTIF/LAMA.
 
 ## v3.3 — 2026-12-15
 

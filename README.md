@@ -54,7 +54,11 @@ Versi **3.4** adalah rilis source bersih oleh **GsmXteaM (CrackMe)**: `main.py` 
 | Riwayat & Laporan (menu H) | Daftar jaringan terbuka tersimpan + ekspor laporan HTML/TXT/JSON dari menu |
 | Profil Target (menu P) | Simpan BSSID + mode favorit (`~/.WiFuX/profiles.json`), jalankan/hapus dari menu |
 | Audit Pasif (menu A / `--passive-audit`) | Scan saja tanpa serangan, skor kerentanan WPS 0-100 per jaringan |
-| Cek update otomatis | Menu memberi tahu bila ada update (cek maks 1x/6 jam, diam saat offline) |
+| Notifikasi update Premium | Menu mengecek segera setiap dibuka dan memberi tahu bila ada update, diam saat offline |
+| Monitor Live WiFi (menu M) | Pantau perangkat terhubung di router (IP/MAC/status AKTIF/LAMA dwibahasa) dengan refresh |
+| Halaman Router (menu R) | Membuka admin router otomatis dari gateway terdeteksi |
+| Status Lisensi (menu S) | Kartu Premium: pemilik, ID perangkat, masa berlaku kunci |
+| Tema Premium (menu T) | 30 warna dwibahasa, banner WIFUX ikut warna tema |
 | Perintah global | Sekali install, perintah `wifux` bisa dipanggil dari folder mana pun |
 
 ---
