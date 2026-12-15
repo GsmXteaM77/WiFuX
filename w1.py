@@ -124,15 +124,15 @@ def _require_license():
                 continue
         print(url)
     while True:
-        print(tr('WiFuX memerlukan kunci izin dari GsmXteaM.', 'WiFuX requires a permission key from GsmXteaM.'))
-        print(tr('ID perangkat Anda:', 'Your device ID:') + ' ' + device_id)
-        print(tr('Minta kunci izin dengan mengirim ID perangkat ke:', 'Request a permission key by sending your device ID to:'))
-        print('  [1] WhatsApp: https://wa.me/6285926412675')
-        print('  [2] Telegram: https://t.me/crv9x')
-        print('  [3] ' + tr('Masukkan kunci izin', 'Enter permission key'))
-        print('  [0] ' + tr('Keluar', 'Exit'))
+        print(f'{yellow}🔐 ' + tr('WiFuX memerlukan kunci izin dari GsmXteaM.', 'WiFuX requires a permission key from GsmXteaM.') + reset)
+        print(f'{cyan}' + tr('ID perangkat Anda:', 'Your device ID:') + f'{reset} {green}{device_id}{reset}')
+        print(f'{white}' + tr('Minta kunci izin dengan mengirim ID perangkat ke:', 'Request a permission key by sending your device ID to:') + reset)
+        print(f'  {green}[1]{reset} {green}WhatsApp{reset}')
+        print(f'  {cyan}[2]{reset} {cyan}Telegram{reset}')
+        print(f'  {yellow}[3]{reset} {yellow}' + tr('Masukkan kunci izin', 'Enter permission key') + reset)
+        print(f'  {red}[0]{reset} {red}' + tr('Keluar', 'Exit') + reset)
         try:
-            choice = input(tr('Pilih menu: ', 'Select option: ')).strip()
+            choice = input(f'{cyan}' + tr('Pilih menu: ', 'Select option: ') + reset).strip()
         except (KeyboardInterrupt, EOFError):
             print()
             return False
