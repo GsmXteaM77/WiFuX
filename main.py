@@ -1062,6 +1062,7 @@ class WiFuXMenu:
                         pass
                 with _TPE(max_workers=50) as _pool:
                     list(_pool.map(_ping_one, range(1, 255)))
+            import time as _time; _time.sleep(1)
             arp_texts = []
             for _cmd in (['ip', 'neigh', 'show'], ['su', '-c', 'ip neigh show'], ['su', '-c', 'cat /proc/net/arp']):
                 try:
@@ -1076,7 +1077,7 @@ class WiFuXMenu:
                 for _line in _text.splitlines():
                     _parts = _line.split()
                     _ip = _mac = _state = None
-                    if 'lladdr' in _parts and 'FAILED' not in _parts and 'INCOMPLETE' not in _parts and 'PROBE' not in _parts and not _parts[0].startswith('fe80'):
+                    if 'lladdr' in _parts and 'FAILED' not in _parts and 'INCOMPLETE' not in _parts and not _parts[0].startswith('fe80'):
                         _ip, _mac, _state = _parts[0], _parts[_parts.index('lladdr') + 1], _parts[-1]
                     elif len(_parts) >= 4 and _parts[3] != '00:00:00:00:00:00' and ':' in _parts[3]:
                         _ip, _mac, _state = _parts[0], _parts[3], 'ARP'
