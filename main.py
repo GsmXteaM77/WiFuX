@@ -519,6 +519,38 @@ def _subnet_info():
                 pass
     return {'gateway': gateway, 'local_ip': local_ip, 'network': str(network) if network else '-', 'network_obj': network}
 
+
+DEFAULT_ROUTER_CREDS = {
+    'ZTE': [('admin', 'admin'), ('user', 'user'), ('admin', 'zte'), ('support', 'support')],
+    'Huawei': [('admin', 'admin'), ('root', 'admin'), ('telecomadmin', 'admintelecom')],
+    'TP-Link': [('admin', 'admin'), ('admin', '1234')],
+    'D-Link': [('admin', ''), ('admin', 'admin')],
+    'Netgear': [('admin', 'password'), ('admin', '1234'), ('admin', 'admin')],
+    'Asus': [('admin', 'admin')],
+    'Xiaomi': [('admin', 'admin'), ('admin', 'password')],
+    'Tenda': [('admin', 'admin')],
+    'Totolink': [('admin', 'admin')],
+    'Mercusys': [('admin', 'admin')],
+    'Fiberhome': [('admin', 'admin'), ('user', 'user')],
+    'Nokia': [('admin', 'admin')],
+    'Alcatel': [('admin', 'admin')],
+    'Linksys': [('admin', 'admin')],
+    'Belkin': [('admin', ''), ('admin', 'admin')],
+    'Buffalo': [('root', ''), ('admin', 'password')],
+    'MikroTik': [('admin', '')],
+    'Ubiquiti': [('ubnt', 'ubnt')],
+    'Cisco': [('admin', 'admin'), ('cisco', 'cisco')],
+    'Arris': [('admin', 'password'), ('admin', 'admin')],
+    'Technicolor': [('admin', 'admin')],
+    'Sagemcom': [('admin', 'admin')],
+    'Edimax': [('admin', '1234')],
+    'Zyxel': [('admin', '1234'), ('admin', 'admin')],
+    'DrayTek': [('admin', 'admin')],
+    'Trendnet': [('admin', 'admin')],
+    'Hikvision': [('admin', '12345')],
+    'Dahua': [('admin', 'admin')],
+}
+
 def _check_update_notice():
     """Cek update Premium segera setiap menu dibuka; diam saja kalau offline/gagal."""
     if os.environ.get('WIFUX_NO_UPDATE_CHECK'):
@@ -1233,6 +1265,11 @@ class WiFuXMenu:
         print(f'{cyan}│{reset}  MAC     : {yellow}{_mac}{reset}')
         print(f'{cyan}│{reset}  ' + tr('Model   : ', 'Model   : ') + f'{white}{_vendor}{reset}')
         print(f'{cyan}│{reset}  URL     : {white}{url}{reset}')
+        _creds = DEFAULT_ROUTER_CREDS.get(_vendor.split()[0], []) if _vendor not in ('-', tr('Tidak dikenal', 'Unknown')) else []
+        if _creds:
+            print(f'{cyan}│{reset}  ' + tr('User/Pass default:', 'Default user/pass:'))
+            for _u, _pw in _creds:
+                print(f'{cyan}│{reset}    {green}{_u}{reset} / {yellow}{_pw or tr("(kosong)", "(empty)")}{reset}')
         print(f'{cyan}└──────────────────────────────────────────────┘{reset}')
         print()
         try:
