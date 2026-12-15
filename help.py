@@ -902,11 +902,11 @@ def main():
         try:
             choice = show_menu()
         except (KeyboardInterrupt, EOFError):
-            print(f'\n{M}  ★ Stay With Reverse Engineering — Thanks for using WiFuX!{RS}\n')
+            print(f'\n{M}  ★ Stay With Reverse Engineering{RS}'); print(f'{M}  ' + tr('Terima kasih sudah memakai WiFuX!', 'Thanks for using WiFuX!') + f'{RS}\n')
             sys.exit(0)
         if choice == '0':
             clear()
-            print(f'\n{M}  ★ Stay With Reverse Engineering — Thanks for using WiFuX!{RS}\n')
+            print(f'\n{M}  ★ Stay With Reverse Engineering{RS}'); print(f'{M}  ' + tr('Terima kasih sudah memakai WiFuX!', 'Thanks for using WiFuX!') + f'{RS}\n')
             sys.exit(0)
         elif choice in handlers:
             handlers[choice]()
