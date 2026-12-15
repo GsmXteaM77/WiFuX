@@ -1129,7 +1129,7 @@ class WiFuXMenu:
             print(f"{cyan}│{reset}  Subnet  : {subnet['network']}")
             print(f"{cyan}│{reset}  Gateway : {subnet['gateway']}")
             print(f"{cyan}│{reset}  " + tr('IP lokal', 'Local IP') + f" : {subnet['local_ip']}")
-            print(f'{cyan}│{reset}  {green}[1]{reset} ' + tr('Pindai Aktif', 'Scan Active'))
+            print(f'{cyan}│{reset}  {green}[1]{reset} ' + tr('Pindai perangkat aktif', 'Scan active devices'))
             print(f'{cyan}│{reset}  {green}[2]{reset} ' + tr('Tampilkan hasil terakhir', 'Show last result'))
             print(f'{cyan}│{reset}  {red}[0]{reset} ' + tr('Kembali', 'Back'))
             print(f'{cyan}└──────────────────────────────────────────────┘{reset}')
