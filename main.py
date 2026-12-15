@@ -553,7 +553,7 @@ class WiFuXMenu:
 
     @property
     def MENU_ITEMS(self):
-        return [('1', tr('Scan Otomatis Pintar', 'Smart Auto Scan')), ('2', tr('Scan & Pixie Dust', 'Scan & Pixie Dust')), ('3', tr('Scan & Bruteforce', 'Scan & Bruteforce')), ('4', tr('Target BSSID Tertentu', 'Target Specific BSSID')), ('5', tr('Daftar Sesi Tersimpan', 'List Saved Sessions')), ('6', tr('Analisis Sinyal', 'Signal Analysis')), ('7', tr('Daftar Rentan Pixie Dust', 'Pixie Dust Vuln List')), ('8', tr('Database Router', 'Router Database')), ('9', tr('Lihat Jaringan Terbuka', 'View Cracked Networks')), ('H', tr('Riwayat & Laporan', 'History & Reports')), ('P', tr('Profil Target', 'Target Profiles')), ('A', tr('Audit Pasif (Scan Saja)', 'Passive Audit (Scan Only)')), ('M', tr('Monitor Live WiFi', 'Live WiFi Monitor')), ('N', tr('Ping Jaringan', 'Network Ping')), ('R', tr('Halaman Router', 'Router Page')), ('S', tr('Status Lisensi', 'License Status')), ('T', tr('Tema Premium', 'Premium Theme')), ('L', tr('Pilih Bahasa', 'Language')), ('0', tr('Kontak GSMXTEAM', 'Contact GSMXTEAM')), ('q', tr('Keluar', 'Exit'))]
+        return [('1', tr('Scan Otomatis Pintar', 'Smart Auto Scan')), ('2', tr('Scan & Pixie Dust', 'Scan & Pixie Dust')), ('3', tr('Scan & Bruteforce', 'Scan & Bruteforce')), ('4', tr('Target BSSID Tertentu', 'Target Specific BSSID')), ('5', tr('Daftar Sesi Tersimpan', 'List Saved Sessions')), ('6', tr('Analisis Sinyal', 'Signal Analysis')), ('7', tr('Daftar Rentan Pixie Dust', 'Pixie Dust Vuln List')), ('8', tr('Database Router', 'Router Database')), ('9', tr('Lihat Jaringan Terbuka', 'View Cracked Networks')), ('H', tr('Riwayat & Laporan', 'History & Reports')), ('P', tr('Profil Target', 'Target Profiles')), ('A', tr('Audit Pasif (Scan Saja)', 'Passive Audit (Scan Only)')), ('M', tr('Monitor Live WiFi', 'Live WiFi Monitor')), ('R', tr('Halaman Router', 'Router Page')), ('S', tr('Status Lisensi', 'License Status')), ('T', tr('Tema Premium', 'Premium Theme')), ('L', tr('Pilih Bahasa', 'Language')), ('0', tr('Kontak GSMXTEAM', 'Contact GSMXTEAM')), ('q', tr('Keluar', 'Exit'))]
     def __init__(self, interface='wlan0'):
         self.interface = interface
 
@@ -996,7 +996,6 @@ class WiFuXMenu:
             else:
                 print(f'{cyan}│{reset}  ' + tr('Belum ada perangkat terdeteksi.', 'No devices detected yet.'))
             print(f'{cyan}└──────────────────────────────────────────────┘{reset}')
-            print(f'{yellow}' + tr('Ping memancing perangkat aktif agar tercatat dan tampil di daftar.', 'Ping wakes active devices so they get recorded and shown.') + f'{reset}')
             print()
             try:
                 choice = input(f'[{yellow}?{reset}] ' + tr('Enter = refresh, p = ping semua perangkat, q = kembali: ', 'Enter = refresh, p = ping all devices, q = back: ')).strip().lower()
@@ -1025,63 +1024,6 @@ class WiFuXMenu:
                 except Exception:
                     pass
 
-
-    def _opt_ping(self):
-        '''N — Ping Jaringan / Network Ping (Premium)'''
-        import subprocess as _sp
-        self._clear()
-        self._header()
-        print(f'{cyan}┌─[ WiFuX Premium ]─•─[ ' + tr('Ping Jaringan', 'Network Ping') + f' ]──────────────────┐{reset}')
-        print(f'{cyan}│{reset}  ' + tr('Ping memancing perangkat aktif di router agar tercatat,', 'Ping wakes active devices on the router so they get recorded,'))
-        print(f'{cyan}│{reset}  ' + tr('lalu tampil lengkap di menu [M] Monitor Live WiFi.', 'then show up fully in menu [M] Live WiFi Monitor.'))
-        print(f'{cyan}└──────────────────────────────────────────────┘{reset}')
-        print()
-        try:
-            target = input(f'[{yellow}?{reset}] ' + tr('Enter = ping semua perangkat, atau ketik IP tujuan: ', 'Enter = ping all devices, or type a target IP: ')).strip()
-        except (KeyboardInterrupt, EOFError):
-            return
-        if target:
-            print(f'{cyan}' + tr('Ping loop ke ', 'Loop pinging ') + f'{target} — ' + tr('tekan Ctrl+C untuk stop', 'press Ctrl+C to stop') + f'{reset}')
-            try:
-                proc = _sp.Popen(['ping', target], stdout=_sp.PIPE, stderr=_sp.STDOUT, text=True)
-                try:
-                    for line in proc.stdout:
-                        print(line, end='')
-                except KeyboardInterrupt:
-                    proc.terminate()
-                    print(f'\n{ok} ' + tr('Ping dihentikan.', 'Ping stopped.'))
-            except Exception as e:
-                print(f'{red}{e}{reset}')
-        else:
-            gw = ''
-            try:
-                out = _sp.run(['ip', 'route'], capture_output=True, text=True, timeout=5).stdout
-                for line in out.splitlines():
-                    parts = line.split()
-                    if parts[:1] == ['default'] and 'via' in parts:
-                        gw = parts[parts.index('via') + 1]
-                        break
-            except Exception:
-                pass
-            if gw and gw.count('.') == 3:
-                base = gw.rsplit('.', 1)[0]
-                print(f'{cyan}' + tr('Ping loop semua perangkat di ', 'Loop pinging all devices on ') + f'{base}.0/24 — ' + tr('tekan Ctrl+C untuk stop', 'press Ctrl+C to stop') + f'{reset}')
-                putaran = 0
-                try:
-                    while True:
-                        putaran += 1
-                        procs = [_sp.Popen(['ping', '-c', '1', '-w', '1', f'{base}.{i}'], stdout=_sp.DEVNULL, stderr=_sp.DEVNULL) for i in range(1, 255)]
-                        for proc in procs:
-                            try:
-                                proc.wait(timeout=3)
-                            except Exception:
-                                proc.kill()
-                        print(f'{ok} ' + tr('Putaran ping ke-', 'Ping round ') + f'{putaran} ' + tr('selesai, lanjut terus...', 'done, continuing...'))
-                except KeyboardInterrupt:
-                    print(f'\n{ok} ' + tr('Ping loop dihentikan. Buka menu [M] untuk melihat perangkatnya.', 'Loop ping stopped. Open menu [M] to see the devices.'))
-            else:
-                print(f'{warn} ' + tr('Gateway tidak terdeteksi.', 'Gateway not detected.'))
-        self._pause(tr('Tekan Enter untuk kembali ke menu...', 'Press Enter to return to menu...'))
 
     def _opt_router(self):
         '''R — Halaman Router / Router Page (Premium)'''
@@ -1184,7 +1126,7 @@ class WiFuXMenu:
 
     def run(self):
         self._update_notice = _check_update_notice()
-        ACTIONS = {'1': self._opt_auto, '2': self._opt_pixie, '3': self._opt_bruteforce, '4': self._opt_target, '5': self._opt_sessions, '6': self._opt_signal, '7': self._opt_pixie_list, '8': self._opt_db, '9': self._opt_cracked, 'h': self._opt_history, 'p': self._opt_profiles, 'a': self._opt_passive, 'm': self._opt_monitor, 'n': self._opt_ping, 'r': self._opt_router, 's': self._opt_license, 't': self._opt_theme, 'l': self._opt_language, '0': self._opt_contact}
+        ACTIONS = {'1': self._opt_auto, '2': self._opt_pixie, '3': self._opt_bruteforce, '4': self._opt_target, '5': self._opt_sessions, '6': self._opt_signal, '7': self._opt_pixie_list, '8': self._opt_db, '9': self._opt_cracked, 'h': self._opt_history, 'p': self._opt_profiles, 'a': self._opt_passive, 'm': self._opt_monitor, 'r': self._opt_router, 's': self._opt_license, 't': self._opt_theme, 'l': self._opt_language, '0': self._opt_contact}
         while True:
             self._clear()
             self._header()
