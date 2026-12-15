@@ -43,6 +43,15 @@ def set_lang(lang):
 
 def tr(id_text, en_text):
     return id_text if LANG == 'id' else en_text
+import re as _re
+def _valid_bssid(v):
+    if not _re.fullmatch(r'([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}', v or ''):
+        raise __import__('argparse').ArgumentTypeError(tr('Format BSSID tidak valid (AA:BB:CC:DD:EE:FF)', 'Invalid BSSID format (AA:BB:CC:DD:EE:FF)'))
+    return v.upper()
+def _valid_iface(v):
+    if not _re.fullmatch(r'[A-Za-z0-9_.-]{1,16}', v or ''):
+        raise __import__('argparse').ArgumentTypeError(tr('Nama interface tidak valid', 'Invalid interface name'))
+    return v
 
 _PHRASES = [
     ('Select target (press Enter to refresh):', 'Pilih target (Enter untuk refresh):'),
@@ -684,7 +693,7 @@ class Companion:
         if store_pin_on_fail:
             try:
                 self.__wps_connection(bssid, pin, pixiemode)
-            except KeyboardInterrupt:
+            except (KeyboardInterrupt, EOFError):
                 print('\nAborting…')
                 self.__savePin(bssid, pin)
                 return False
@@ -783,7 +792,7 @@ class Companion:
                 s_half = mask[4:]
                 self.__second_half_bruteforce(bssid, f_half, s_half, delay)
             raise KeyboardInterrupt
-        except KeyboardInterrupt:
+        except (KeyboardInterrupt, EOFError):
             print('\nAborting…\nStay With\nTHBD')
             filename = self.sessions_dir + '{}.run'.format(bssid.replace(':', '').upper())
             with open(filename, 'w') as file:
@@ -1003,8 +1012,8 @@ if __name__ == '__main__':
             set_lang(_a.split('=', 1)[1])
     parser = argparse.ArgumentParser(description=tr('WiFuX - Alat Audit WPS oleh GSMXTEAM (engine lama).', 'WiFuX-Wifi Hacker By GSMXTEAM (modified).'), epilog=tr('Contoh: %(prog)s -i wlan0 -b 00:90:4C:C1:AC:21 -K', 'Example: %(prog)s -i wlan0 -b 00:90:4C:C1:AC:21 -K'))
     parser.add_argument('--lang', type=str, choices=['id', 'en'], default=None, help='Bahasa / Language: id atau en')
-    parser.add_argument('-i', '--interface', type=str, required=True, help=tr('Nama interface yang dipakai', 'Name of the interface to use'))
-    parser.add_argument('-b', '--bssid', type=str, help=tr('BSSID AP target', 'BSSID of the target AP'))
+    parser.add_argument('-i', '--interface', type=_valid_iface, required=True, help=tr('Nama interface yang dipakai', 'Name of the interface to use'))
+    parser.add_argument('-b', '--bssid', type=_valid_bssid, help=tr('BSSID AP target', 'BSSID of the target AP'))
     parser.add_argument('-p', '--pin', type=str, help=tr('Pakai PIN tertentu (string bebas atau PIN 4/8 digit)', 'Use the specified pin (arbitrary string or 4/8 digit pin)'))
     parser.add_argument('-K', '--pixie-dust', action='store_true', help=tr('Jalankan serangan Pixie Dust', 'Run Pixie Dust attack'))
     parser.add_argument('-F', '--pixie-force', action='store_true', help=tr('Jalankan Pixiewps dengan --force (bruteforce rentang penuh)', 'Run Pixiewps with --force option (bruteforce full range)'))
@@ -1046,14 +1055,14 @@ if __name__ == '__main__':
                         companion.single_connection(args.bssid, args.pin, args.pixie_dust, args.show_pixie_cmd, args.pixie_force)
                 if not args.loop:
                     pass
-        except KeyboardInterrupt:
+        except (KeyboardInterrupt, EOFError):
             if args.loop:
                 if input('\n[?] Exit the script (otherwise continue to AP scan)? [N/y] ').lower() == 'y':
                     print(tr('Dibatalkan. Stay With GSMXTEAM!', 'Aborted. Stay With GSMXTEAM!'))
             break
         try:
             args.bssid = None
-        except KeyboardInterrupt:
+        except (KeyboardInterrupt, EOFError):
             if args.loop:
                 if input('\n[?] Exit the script (otherwise continue to AP scan)? [N/y] ').lower() == 'y':
                     print(tr('Dibatalkan. Stay With GSMXTEAM!', 'Aborted. Stay With GSMXTEAM!'))

@@ -28,7 +28,7 @@ chmod +x main.py
 
 echo -e "${GREEN}[+] Setting up 'wifux' command...${RESET}"
 
-BIN_DIR="$PREFIX/bin"
+BIN_DIR="${PREFIX:-/data/data/com.termux/files/usr}/bin"
 WIFUX_BIN="$BIN_DIR/wifux"
 SCRIPT_DIR="$(pwd)"
 

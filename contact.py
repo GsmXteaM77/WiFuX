@@ -134,7 +134,7 @@ def main():
 
         except ValueError:
             print(f"\n\033[1;31m[!]\033[0m \033[1;37m{tr('Hanya angka. Masukkan antara 1 dan', 'Numbers only. Enter between 1 and')} {len(CONTACTS)}.\033[0m\n")
-        except KeyboardInterrupt:
+        except (KeyboardInterrupt, EOFError):
             print()
             goodbye()
             sys.exit(0)

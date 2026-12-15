@@ -266,7 +266,10 @@ def clear():
     os.system('clear' if os.name != 'nt' else 'cls')
 
 def pause():
-    input(f'\n{INFO} {W}Press Enter to go back to menu...{RS}')
+    try:
+        input(f'\n{INFO} {W}Press Enter to go back to menu...{RS}')
+    except (KeyboardInterrupt, EOFError):
+        pass
 
 def banner():
     print(f'''\033[1;32m
@@ -883,7 +886,11 @@ def main():
     }
 
     while True:
-        choice = show_menu()
+        try:
+            choice = show_menu()
+        except (KeyboardInterrupt, EOFError):
+            print(f'\n{M}  ★ Stay With Reverse Engineering — Thanks for using WiFuX!{RS}\n')
+            sys.exit(0)
         if choice == '0':
             clear()
             print(f'\n{M}  ★ Stay With Reverse Engineering — Thanks for using WiFuX!{RS}\n')

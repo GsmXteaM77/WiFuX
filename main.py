@@ -64,6 +64,15 @@ def set_lang(lang):
 
 def tr(id_text, en_text):
     return id_text if LANG == 'id' else en_text
+import re as _re
+def _valid_bssid(v):
+    if not _re.fullmatch(r'([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}', v or ''):
+        raise __import__('argparse').ArgumentTypeError(tr('Format BSSID tidak valid (AA:BB:CC:DD:EE:FF)', 'Invalid BSSID format (AA:BB:CC:DD:EE:FF)'))
+    return v.upper()
+def _valid_iface(v):
+    if not _re.fullmatch(r'[A-Za-z0-9_.-]{1,16}', v or ''):
+        raise __import__('argparse').ArgumentTypeError(tr('Nama interface tidak valid', 'Invalid interface name'))
+    return v
 
 _PHRASES = [
     ('No WPS networks found!', 'Tidak ada jaringan WPS ditemukan!'),
@@ -252,7 +261,7 @@ class WiFuXMenu:
         print(f"\n{info} " + tr('Menjalankan: ', 'Running: ') + f'{cyan}{cmd}{reset}\n')
         try:
             os.system(cmd)
-        except KeyboardInterrupt:
+        except (KeyboardInterrupt, EOFError):
             pass
         print()
         input(f'[{yellow}?{reset}] ' + tr('Tekan Enter untuk kembali ke menu...', 'Press Enter to return to menu...'))
@@ -262,7 +271,7 @@ class WiFuXMenu:
             msg = tr('Tekan Enter untuk lanjut...', 'Press Enter to continue...')
         try:
             input(f'[{yellow}?{reset}] {msg}')
-        except KeyboardInterrupt:
+        except (KeyboardInterrupt, EOFError):
             pass
 
     def _opt_pixie(self):
@@ -282,7 +291,7 @@ class WiFuXMenu:
             delay = input(f'  [{yellow}?{reset}] ' + tr('Jeda antar percobaan (detik) [0]: ', 'Delay between attempts (sec) [0]: ')).strip()
             max_att = input(f'  [{yellow}?{reset}] ' + tr('Maks percobaan [0=tanpa batas]: ', 'Max attempts [0=unlimited]: ')).strip()
             mac_ch = input(f'  [{yellow}?{reset}] ' + tr('Ganti MAC tiap percobaan? [y/N]: ', 'Change MAC each attempt? [y/N]: ')).strip().lower()
-        except KeyboardInterrupt:
+        except (KeyboardInterrupt, EOFError):
             pass
         else:
             extra = '-B'
@@ -305,7 +314,7 @@ class WiFuXMenu:
             pin_timeout = input(f'  [{yellow}?{reset}] ' + tr('Timeout percobaan PIN [15s]: ', 'PIN attempt timeout [15s]: ')).strip()
             sig_thr = input(f'  [{yellow}?{reset}] ' + tr('Ambang sinyal minimum dBm [-85]: ', 'Min signal threshold dBm [-85]: ')).strip()
             reset_h = input(f'  [{yellow}?{reset}] ' + tr('Hapus riwayat serangan sebelumnya? [y/N]: ', 'Clear previous attack history? [y/N]: ')).strip().lower()
-        except KeyboardInterrupt:
+        except (KeyboardInterrupt, EOFError):
             pass
         else:
             extra = '--auto'
@@ -326,9 +335,9 @@ class WiFuXMenu:
             return
         try:
             bssid = input(f'\n  [{yellow}?{reset}] ' + tr('Masukkan BSSID target (AA:BB:CC:DD:EE:FF): ', 'Enter target BSSID (AA:BB:CC:DD:EE:FF): ')).strip().upper()
-        except KeyboardInterrupt:
+        except (KeyboardInterrupt, EOFError):
             return
-        if len(bssid) != 17:
+        if not _re.fullmatch(r'([0-9A-F]{2}:){5}[0-9A-F]{2}', bssid):
             print(f"{err} " + tr('Format BSSID tidak valid.', 'Invalid BSSID format.'))
             self._pause()
             return
@@ -342,7 +351,7 @@ class WiFuXMenu:
         print()
         try:
             mode = input(f'  [{yellow}?{reset}] ' + tr('Pilih [1-6]: ', 'Select [1-6]: ')).strip()
-        except KeyboardInterrupt:
+        except (KeyboardInterrupt, EOFError):
             return
         if mode == '1':
             extra = f'-b {bssid} -K'
@@ -355,7 +364,11 @@ class WiFuXMenu:
         elif mode == '5':
             try:
                 pin = input(f'  [{yellow}?{reset}] ' + tr('Masukkan PIN: ', 'Enter PIN: ')).strip()
-            except KeyboardInterrupt:
+            except (KeyboardInterrupt, EOFError):
+                return
+            if not pin.isdigit() or len(pin) not in (4, 8):
+                print(f"{err} " + tr('PIN harus 4 atau 8 digit angka.', 'PIN must be 4 or 8 digits.'))
+                self._pause()
                 return
             extra = f'-b {bssid} -p {pin}'
         elif mode == '6':
@@ -440,7 +453,7 @@ class WiFuXMenu:
             return
         try:
             os.system(f'WIFUX_LANG={LANG} python {contact_path}')
-        except KeyboardInterrupt:
+        except (KeyboardInterrupt, EOFError):
             pass
 
 
@@ -458,7 +471,7 @@ class WiFuXMenu:
             print()
             try:
                 choice = input(f'[{yellow}?{reset}] ' + tr('Pilih bahasa: ', 'Select language: ')).strip().lower()
-            except KeyboardInterrupt:
+            except (KeyboardInterrupt, EOFError):
                 return
             if choice in ('0', 'q', ''):
                 return
@@ -484,7 +497,7 @@ class WiFuXMenu:
             self._show_menu()
             try:
                 choice = input(f'[{yellow}?{reset}] ' + tr('Pilih opsi: ', 'Select option: ')).strip().lower()
-            except KeyboardInterrupt:
+            except (KeyboardInterrupt, EOFError):
                 print(f"\n\n{ok} " + tr('Sampai jumpa! Stay With GSMXTEAM', 'Goodbye! Stay With GSMXTEAM') + '\n')
                 return
             if choice in ('q', 'exit', ''):
@@ -2541,7 +2554,7 @@ class Companion:
         elif store_pin_on_fail:
             try:
                 self.__wps_connection(bssid, pin, pixiemode)
-            except KeyboardInterrupt:
+            except (KeyboardInterrupt, EOFError):
                 print(f'\n{warn} {tr('Dibatalkan. Stay With GSMXTEAM!', 'Aborted. Stay With GSMXTEAM!')}\n')
                 self.__savePin(bssid, pin)
                 return False
@@ -2729,7 +2742,7 @@ class Companion:
                 raise KeyboardInterrupt
             self.storage.delete_bruteforce_session(bssid)
             full_session_path = os.path.join(self.sessions_dir, bssid.replace(':', '').upper() + '.session.json')
-        except KeyboardInterrupt:
+        except (KeyboardInterrupt, EOFError):
             print(f'\n{warn} {tr('Dibatalkan. Stay With GSMXTEAM!', 'Aborted. Stay With GSMXTEAM!')}\n')
             self._print_bruteforce_summary(bssid)
             self.storage.save_bruteforce_session(bssid, self.bruteforce.mask)
@@ -2749,7 +2762,7 @@ class Companion:
                     return
             except Exception:
                 return
-        except KeyboardInterrupt:
+        except (KeyboardInterrupt, EOFError):
             print(f'\n{warn} {tr('Dibatalkan. Stay With GSMXTEAM!', 'Aborted. Stay With GSMXTEAM!')}\n')
             self._print_bruteforce_summary(bssid)
             self.storage.save_bruteforce_session(bssid, self.bruteforce.mask)
@@ -3798,8 +3811,8 @@ if __name__ == '__main__':
             set_lang(_a.split('=', 1)[1])
     parser = WiFuXParser(description=tr('WiFuX - Alat Audit WPS oleh GSMXTEAM (v3.0).', 'WiFuX-Wifi Hacker By GSMXTEAM (Updated v3.0).'), epilog=tr('Contoh: %(prog)s -i wlan0 -b 00:90:4C:C1:AC:21 -K', 'Example: %(prog)s -i wlan0 -b 00:90:4C:C1:AC:21 -K'))
     parser.add_argument('--lang', type=str, choices=['id', 'en'], default=None, help=tr('Bahasa / Language: id atau en', 'Bahasa / Language: id atau en'))
-    parser.add_argument('-i', '--interface', type=str, required=True, help=tr('Nama interface yang dipakai', 'Name of the interface to use'))
-    parser.add_argument('-b', '--bssid', type=str, help=tr('BSSID AP target', 'BSSID of the target AP'))
+    parser.add_argument('-i', '--interface', type=_valid_iface, required=True, help=tr('Nama interface yang dipakai', 'Name of the interface to use'))
+    parser.add_argument('-b', '--bssid', type=_valid_bssid, help=tr('BSSID AP target', 'BSSID of the target AP'))
     parser.add_argument('-p', '--pin', type=str, help=tr('Pakai PIN tertentu (string bebas atau PIN 4/8 digit)', 'Use the specified pin (arbitrary string or 4/8 digit pin)'))
     parser.add_argument('-K', '--pixie-dust', action='store_true', help=tr('Jalankan serangan Pixie Dust', 'Run Pixie Dust attack'))
     parser.add_argument('-F', '--pixie-force', action='store_true', help=tr('Jalankan Pixiewps dengan --force (bruteforce rentang penuh)', 'Run Pixiewps with --force option (bruteforce full range)'))
@@ -3905,7 +3918,7 @@ if __name__ == '__main__':
                 sys.exit(0)
         try:
             scanner.run()
-        except KeyboardInterrupt:
+        except (KeyboardInterrupt, EOFError):
             print(f'\n{warn} {tr('Dibatalkan. Stay With GSMXTEAM!', 'Aborted. Stay With GSMXTEAM!')}\n')
         if args.iface_down:
             ifaceUp(args.interface, down=True)
@@ -3995,7 +4008,7 @@ if __name__ == '__main__':
                         companion.single_connection(args.bssid, pin=args.pin, pixiemode=False)
                     else:
                         companion.single_connection(args.bssid, pin=None, pixiemode=True, showpixiecmd=args.show_pixie_cmd, pixieforce=args.pixie_force)
-        except KeyboardInterrupt:
+        except (KeyboardInterrupt, EOFError):
             print(f'\n{warn} {tr('Dibatalkan. Stay With GSMXTEAM!', 'Aborted. Stay With GSMXTEAM!')}\n')
             break
         except Exception:
@@ -4012,15 +4025,15 @@ if __name__ == '__main__':
             try:
                 try:
                     args.bssid = None
-                except KeyboardInterrupt:
+                except (KeyboardInterrupt, EOFError):
                     if args.loop:
                         if input('\n[\x1b[1;33m?\x1b[1;37m] Exit the script (otherwise continue to AP scan)? [N/y] ').lower() == 'y':
                             print(f'\n{warn} {tr('Dibatalkan. Stay With GSMXTEAM!', 'Aborted. Stay With GSMXTEAM!')}\n')
-            except KeyboardInterrupt:
+            except (KeyboardInterrupt, EOFError):
                 if args.loop:
                     if input('\n[\x1b[1;33m?\x1b[1;37m] Exit the script (otherwise continue to AP scan)? [N/y] ').lower() == 'y':
                         print(f'\n{warn} {tr('Dibatalkan. Stay With GSMXTEAM!', 'Aborted. Stay With GSMXTEAM!')}\n')
-        except KeyboardInterrupt:
+        except (KeyboardInterrupt, EOFError):
             print(f'\n{warn} {tr('Dibatalkan. Stay With GSMXTEAM!', 'Aborted. Stay With GSMXTEAM!')}\n')
             break
         except Exception:
