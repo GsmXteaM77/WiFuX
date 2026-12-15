@@ -7,6 +7,7 @@ All notable changes to WiFuX are documented in this file.
 ## v3.2 — 2026-12-15
 
 - Kunci izin offline per perangkat: WiFuX menampilkan ID perangkat dan hanya berjalan setelah kunci izin dari GsmXteaM dimasukkan; kunci tersimpan di `~/.WiFuX/license` dan tidak bisa dipakai di perangkat lain.
+- Layar kunci izin berbentuk menu kontak berwarna: [1] WhatsApp (hijau) dan [2] Telegram (cyan) membuka kontak dengan ID perangkat terisi otomatis, [3] Masukkan kunci izin, [0] Keluar; URL disembunyikan, cukup tulisan WhatsApp dan Telegram, tersinkron di `main.py` dan `w1.py`.
 
 ## v3.1 — 2026-12-15
 
