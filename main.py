@@ -1269,7 +1269,7 @@ class WiFuXMenu:
         if _creds:
             print(f'{cyan}│{reset}  ' + tr('User/Pass default:', 'Default user/pass:'))
             for _u, _pw in _creds:
-                print(f'{cyan}│{reset}    {green}{_u}{reset} / {yellow}{_pw or tr("(kosong)", "(empty)")}{reset}')
+                print(f'{cyan}│{reset}    {green}{_u:<14}{reset} {yellow}{_pw or tr("(kosong)", "(empty)")}{reset}')
         print(f'{cyan}└──────────────────────────────────────────────┘{reset}')
         print()
         try:
