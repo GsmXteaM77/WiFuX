@@ -736,7 +736,7 @@ class WiFuXMenu:
 
     @property
     def MENU_ITEMS(self):
-        return [('1', tr('Scan Otomatis Pintar', 'Smart Auto Scan')), ('2', tr('Scan & Pixie Dust', 'Scan & Pixie Dust')), ('3', tr('Scan & Bruteforce', 'Scan & Bruteforce')), ('4', tr('Target BSSID Tertentu', 'Target Specific BSSID')), ('5', tr('Daftar Sesi Tersimpan', 'List Saved Sessions')), ('6', tr('Analisis Sinyal', 'Signal Analysis')), ('7', tr('Daftar Rentan Pixie Dust', 'Pixie Dust Vuln List')), ('8', tr('Database Router', 'Router Database')), ('9', tr('Lihat Jaringan Terbuka', 'View Cracked Networks')), ('H', tr('Riwayat & Laporan', 'History & Reports')), ('P', tr('Profil Target', 'Target Profiles')), ('A', tr('Audit Pasif (Scan Saja)', 'Passive Audit (Scan Only)')), ('M', tr('Peta Perangkat', 'Device Map')), ('R', tr('Halaman Router', 'Router Page')), ('S', tr('Status Lisensi', 'License Status')), ('T', tr('Tema Premium', 'Premium Theme')), ('L', tr('Pilih Bahasa', 'Language')), ('0', tr('Kontak GSMXTEAM', 'Contact GSMXTEAM')), ('q', tr('Keluar', 'Exit'))]
+        return [('1', tr('Scan Otomatis Pintar', 'Smart Auto Scan')), ('2', tr('Scan & Pixie Dust', 'Scan & Pixie Dust')), ('3', tr('Scan & Bruteforce', 'Scan & Bruteforce')), ('4', tr('Target BSSID Tertentu', 'Target Specific BSSID')), ('5', tr('Daftar Sesi Tersimpan', 'List Saved Sessions')), ('6', tr('Analisis Sinyal', 'Signal Analysis')), ('7', tr('Daftar Rentan Pixie Dust', 'Pixie Dust Vuln List')), ('8', tr('Database Router', 'Router Database')), ('9', tr('Lihat Jaringan Terbuka', 'View Cracked Networks')), ('H', tr('Riwayat & Laporan', 'History & Reports')), ('P', tr('Profil Target', 'Target Profiles')), ('A', tr('Audit Pasif (Scan Saja)', 'Passive Audit (Scan Only)')), ('M', tr('Perangkat Aktif di Router', 'Active Devices on Router')), ('R', tr('Halaman Router', 'Router Page')), ('S', tr('Status Lisensi', 'License Status')), ('T', tr('Tema Premium', 'Premium Theme')), ('L', tr('Pilih Bahasa', 'Language')), ('0', tr('Kontak GSMXTEAM', 'Contact GSMXTEAM')), ('q', tr('Keluar', 'Exit'))]
     def __init__(self, interface='wlan0'):
         self.interface = interface
 
@@ -1125,12 +1125,12 @@ class WiFuXMenu:
         while True:
             self._clear(); self._header()
             subnet = _subnet_info()
-            print(f'{cyan}┌─[ WiFuX Premium ]─•─[ ' + tr('Peta Perangkat', 'Device Map') + f' ]──────────────────┐{reset}')
+            print(f'{cyan}┌─[ WiFuX Premium ]─•─[ ' + tr('Perangkat Aktif di Router', 'Active Devices on Router') + f' ]──────────────────┐{reset}')
             print(f"{cyan}│{reset}  Subnet  : {subnet['network']}")
             print(f"{cyan}│{reset}  Gateway : {subnet['gateway']}")
             print(f"{cyan}│{reset}  " + tr('IP lokal', 'Local IP') + f" : {subnet['local_ip']}")
-            print(f'{cyan}│{reset}  {green}[1]{reset} ' + tr('Pindai peta perangkat', 'Scan device map'))
-            print(f'{cyan}│{reset}  {green}[2]{reset} ' + tr('Tampilkan peta terakhir', 'Show last map'))
+            print(f'{cyan}│{reset}  {green}[1]{reset} ' + tr('Pindai perangkat aktif', 'Scan active devices'))
+            print(f'{cyan}│{reset}  {green}[2]{reset} ' + tr('Tampilkan hasil terakhir', 'Show last result'))
             print(f'{cyan}│{reset}  {red}[0]{reset} ' + tr('Kembali', 'Back'))
             print(f'{cyan}└──────────────────────────────────────────────┘{reset}')
             try:
@@ -1174,7 +1174,7 @@ class WiFuXMenu:
                 vendor, _src = _vendor_lookup(mac)
                 role = tr('Gateway (router/AP)', 'Gateway (router/AP)') if ip == gateway else (tr('Perangkat ini', 'This device') if ip == local else tr('Perangkat lain', 'Other device'))
                 devices.append({'ip': ip, 'mac': mac, 'vendor': vendor, 'role': role, 'ping_ok': ip in live})
-            print(f"\n{cyan}┌─[ WiFuX Premium ]─•─[ " + tr('Peta Perangkat', 'Device Map') + f" ]─[ {len(devices)} " + tr('perangkat aktif', 'active devices') + f" ]┐{reset}")
+            print(f"\n{cyan}┌─[ WiFuX Premium ]─•─[ " + tr('Perangkat Aktif di Router', 'Active Devices on Router') + f" ]─[ {len(devices)} " + tr('perangkat aktif', 'active devices') + f" ]┐{reset}")
             for i, d in enumerate(devices, 1):
                 print(f"{cyan}│{reset}  {green}[{i:02d}]{reset} {white}{d['ip']}{reset} — {d['role']}")
                 print(f"{cyan}│{reset}       MAC {yellow}{d['mac']}{reset} | {d['vendor']}")
