@@ -6,7 +6,7 @@ All notable changes to WiFuX are documented in this file.
 
 ## v3.4 — 2026-12-15
 
-- WiFuX Premium lengkap: kunci dengan masa berlaku (30/90/365 hari/selamanya) dan nama pemilik, menu [S] Status Lisensi, sapaan pemilik di header, menu [T] Tema Premium (emas/ungu neon/merah hitam/hijau), laporan HTML Premium, notifikasi update Premium. Kunci lama tetap berlaku selamanya.
+- WiFuX Premium lengkap: kunci dengan masa berlaku (30/90/365 hari/selamanya) dan nama pemilik, menu [S] Status Lisensi, sapaan pemilik di header, menu [T] Tema Premium 30 warna dwibahasa, banner WIFUX ikut warna tema, laporan HTML Premium, notifikasi update Premium. Kunci lama tetap berlaku selamanya.
 
 ## v3.3 — 2026-12-15
 
