@@ -819,7 +819,8 @@ class WiFuXMenu:
         return f'WIFUX_LANG={LANG} python {script} -i {self.interface} {extra_args}'.strip()
 
     def _run_cmd(self, cmd):
-        print(f"\n{info} " + tr('Menjalankan: ', 'Running: ') + f'{cyan}{cmd}{reset}\n')
+        self._clear()
+        self._header()
         try:
             os.system(cmd)
         except (KeyboardInterrupt, EOFError):
