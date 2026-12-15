@@ -66,7 +66,7 @@ def open_url(url):
     if os.getuid() == 0:
         # Dari menu WiFuX contact berjalan sebagai root; termux-open-url gagal
         # sebagai root, jadi buka lewat intent Android untuk user 0
-        cmds.append(['am', 'start', '--user', '0', '-a', 'android.intent.action.VIEW', '-d', url])
+        cmds.append(['su', '-c', f'am start --user 0 -a android.intent.action.VIEW -d "{url}"'])
     cmds += [['termux-open-url', url],
              ['am', 'start', '-a', 'android.intent.action.VIEW', '-d', url],
              ['xdg-open', url]]
