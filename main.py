@@ -1129,7 +1129,7 @@ class WiFuXMenu:
             print(f"{cyan}│{reset}  Subnet  : {subnet['network']}")
             print(f"{cyan}│{reset}  Gateway : {subnet['gateway']}")
             print(f"{cyan}│{reset}  " + tr('IP lokal', 'Local IP') + f" : {subnet['local_ip']}")
-            print(f'{cyan}│{reset}  {green}[1]{reset} ' + tr('Pindai perangkat aktif', 'Scan active devices'))
+            print(f'{cyan}│{reset}  {green}[1]{reset} ' + tr('Pindai Aktif', 'Scan Active'))
             print(f'{cyan}│{reset}  {green}[2]{reset} ' + tr('Tampilkan hasil terakhir', 'Show last result'))
             print(f'{cyan}│{reset}  {red}[0]{reset} ' + tr('Kembali', 'Back'))
             print(f'{cyan}└──────────────────────────────────────────────┘{reset}')
@@ -1174,7 +1174,7 @@ class WiFuXMenu:
                 vendor, _src = _vendor_lookup(mac)
                 role = tr('Gateway (router/AP)', 'Gateway (router/AP)') if ip == gateway else (tr('Perangkat ini', 'This device') if ip == local else tr('Perangkat lain', 'Other device'))
                 devices.append({'ip': ip, 'mac': mac, 'vendor': vendor, 'role': role, 'ping_ok': ip in live})
-            print(f"\n{cyan}┌─[ WiFuX Premium ]─•─[ " + tr('Perangkat Aktif di Router', 'Active Devices on Router') + f" ]─[ {len(devices)} " + tr('perangkat aktif', 'active devices') + f" ]┐{reset}")
+            print(f"\n{cyan}┌─[ WiFuX Premium ]─•─[ " + tr('Perangkat Aktif di Router', 'Active Devices on Router') + f" ]─[ {len(devices)} " + tr('Aktif', 'Active') + f" ]┐{reset}")
             for i, d in enumerate(devices, 1):
                 print(f"{cyan}│{reset}  {green}[{i:02d}]{reset} {white}{d['ip']}{reset} — {d['role']}")
                 print(f"{cyan}│{reset}       MAC {yellow}{d['mac']}{reset} | {d['vendor']}")
