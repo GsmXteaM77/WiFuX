@@ -328,23 +328,12 @@ def delete_profile(index):
     return None
 
 def _check_update_notice():
-    """Cek update maks 1x/6 jam; diam saja kalau offline/gagal."""
+    """Cek update Premium segera setiap menu dibuka; diam saja kalau offline/gagal."""
     if os.environ.get('WIFUX_NO_UPDATE_CHECK'):
         return None
     script_dir = os.path.dirname(os.path.abspath(sys.argv[0])) or '.'
     cache = _wifux_dir() / 'last_update_check'
     now = time.time()
-    try:
-        parts = cache.read_text(encoding='utf-8').split()
-        ts = float(parts[0]); remote = parts[1] if len(parts) > 1 else ''
-        local = parts[2] if len(parts) > 2 else ''
-        if now - ts < 6 * 3600:
-            if remote and local and remote != local:
-                return tr('★ Premium: update WiFuX tersedia lebih dulu — jalankan: wifux update',
-                          '★ Premium: WiFuX update available early — run: wifux update')
-            return None
-    except Exception:
-        pass
     local = remote = ''
     try:
         local = subprocess.run(['git', '-C', script_dir, 'rev-parse', 'HEAD'],
