@@ -32,7 +32,7 @@ Versi **3.0** adalah rilis source bersih oleh **GsmXteaM (CrackMe)**: `main.py` 
 > Gunakan hanya pada jaringan milik sendiri atau yang kamu punya izin tertulis untuk menguji. Be ethical hacking, not a criminal.
 
 <div align="center">
-  <img src="public/Screenshot_20260303-093705.jpg" alt="WiFuX screenshot" width="420">
+  <img src="public/Screenshot_WiFuX_v3.png" alt="WiFuX screenshot" width="420">
 </div>
 
 ---
