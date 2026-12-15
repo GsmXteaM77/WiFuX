@@ -3778,8 +3778,11 @@ if __name__ == '__main__':
                         companion.single_connection(args.bssid, pin=args.pin, pixiemode=False)
                     else:
                         companion.single_connection(args.bssid, pin=None, pixiemode=True, showpixiecmd=args.show_pixie_cmd, pixieforce=args.pixie_force)
-        except:
-            if isAndroid():
+        except KeyboardInterrupt:
+            print(f'\n{warn} Aborted. Stay With GSMXTEAM!\n')
+            break
+        except Exception:
+            if android_network and isAndroid():
                 if not args.dont_touch_settings:
                     android_network.enableWifi()
         if not args.loop:
@@ -3800,8 +3803,11 @@ if __name__ == '__main__':
                 if args.loop:
                     if input('\n[\x1b[1;33m?\x1b[1;37m] Exit the script (otherwise continue to AP scan)? [N/y] ').lower() == 'y':
                         print(f'\n{warn} Aborted. Stay With GSMXTEAM!\n')
-        except:
-            if isAndroid():
+        except KeyboardInterrupt:
+            print(f'\n{warn} Aborted. Stay With GSMXTEAM!\n')
+            break
+        except Exception:
+            if android_network and isAndroid():
                 if not args.dont_touch_settings:
                     android_network.enableWifi()
         finally:
