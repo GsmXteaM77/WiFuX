@@ -626,7 +626,7 @@ class WiFuXMenu:
 
     @property
     def MENU_ITEMS(self):
-        return [('1', tr('Scan Otomatis Pintar', 'Smart Auto Scan')), ('2', tr('Scan & Pixie Dust', 'Scan & Pixie Dust')), ('3', tr('Scan & Bruteforce', 'Scan & Bruteforce')), ('4', tr('Target BSSID Tertentu', 'Target Specific BSSID')), ('5', tr('Daftar Sesi Tersimpan', 'List Saved Sessions')), ('6', tr('Analisis Sinyal', 'Signal Analysis')), ('7', tr('Daftar Rentan Pixie Dust', 'Pixie Dust Vuln List')), ('8', tr('Database Router', 'Router Database')), ('9', tr('Lihat Jaringan Terbuka', 'View Cracked Networks')), ('H', tr('Riwayat & Laporan', 'History & Reports')), ('P', tr('Profil Target', 'Target Profiles')), ('A', tr('Audit Pasif (Scan Saja)', 'Passive Audit (Scan Only)')), ('M', tr('Monitor Live WiFi', 'Live WiFi Monitor')), ('R', tr('Halaman Router', 'Router Page')), ('S', tr('Status Lisensi', 'License Status')), ('T', tr('Tema Premium', 'Premium Theme')), ('L', tr('Pilih Bahasa', 'Language')), ('0', tr('Kontak GSMXTEAM', 'Contact GSMXTEAM')), ('q', tr('Keluar', 'Exit'))]
+        return [('1', tr('Scan Otomatis Pintar', 'Smart Auto Scan')), ('2', tr('Scan & Pixie Dust', 'Scan & Pixie Dust')), ('3', tr('Scan & Bruteforce', 'Scan & Bruteforce')), ('4', tr('Target BSSID Tertentu', 'Target Specific BSSID')), ('5', tr('Daftar Sesi Tersimpan', 'List Saved Sessions')), ('6', tr('Analisis Sinyal', 'Signal Analysis')), ('7', tr('Daftar Rentan Pixie Dust', 'Pixie Dust Vuln List')), ('8', tr('Database Router', 'Router Database')), ('9', tr('Lihat Jaringan Terbuka', 'View Cracked Networks')), ('H', tr('Riwayat & Laporan', 'History & Reports')), ('P', tr('Profil Target', 'Target Profiles')), ('A', tr('Audit Pasif (Scan Saja)', 'Passive Audit (Scan Only)')), ('M', tr('Peta Perangkat', 'Device Map')), ('R', tr('Halaman Router', 'Router Page')), ('S', tr('Status Lisensi', 'License Status')), ('T', tr('Tema Premium', 'Premium Theme')), ('L', tr('Pilih Bahasa', 'Language')), ('0', tr('Kontak GSMXTEAM', 'Contact GSMXTEAM')), ('q', tr('Keluar', 'Exit'))]
     def __init__(self, interface='wlan0'):
         self.interface = interface
 
@@ -1010,92 +1010,93 @@ class WiFuXMenu:
 
 
     def _opt_monitor(self):
-        '''M — Monitor Live WiFi / Live WiFi Monitor (Premium)'''
-        import subprocess as _sp
+        '''M — Peta Perangkat / Device Map (Premium, seperti menu 11) '''
+        import subprocess as _sp, json as _json, datetime as _dt
         while True:
             self._clear()
             self._header()
-            devices = []
-            seen = set()
-            try:
-                out = _sp.run(['ip', 'neigh'], capture_output=True, text=True, timeout=5).stdout
-                for line in out.splitlines():
-                    parts = line.split()
-                    if 'lladdr' in parts and 'FAILED' not in parts and 'INCOMPLETE' not in parts and 'PROBE' not in parts and not parts[0].startswith('fe80'):
-                        mac = parts[parts.index('lladdr') + 1]
-                        if mac not in seen:
-                            seen.add(mac)
-                            devices.append((parts[0], mac, parts[-1]))
-            except Exception:
-                pass
-            for _cmd in (['su', '-c', 'ip neigh show'], ['su', '-c', 'cat /proc/net/arp']):
-                try:
-                    _out = _sp.run(_cmd, capture_output=True, text=True, timeout=5).stdout
-                    for _line in _out.splitlines():
-                        _parts = _line.split()
-                        if 'lladdr' in _parts and 'FAILED' not in _parts and 'INCOMPLETE' not in _parts and 'PROBE' not in _parts and not _parts[0].startswith('fe80'):
-                            _mac = _parts[_parts.index('lladdr') + 1]
-                            if _mac not in seen:
-                                seen.add(_mac)
-                                devices.append((_parts[0], _mac, _parts[-1]))
-                        elif len(_parts) >= 4 and _parts[3] != '00:00:00:00:00:00' and ':' in _parts[3] and _parts[3] not in seen:
-                            seen.add(_parts[3])
-                            devices.append((_parts[0], _parts[3], 'ARP'))
-                except Exception:
-                    pass
-            try:
-                for line in Path('/proc/net/arp').read_text(encoding='utf-8').splitlines()[1:]:
-                    parts = line.split()
-                    if len(parts) >= 4 and parts[3] != '00:00:00:00:00:00' and parts[3] not in seen:
-                        seen.add(parts[3])
-                        devices.append((parts[0], parts[3], 'ARP'))
-            except Exception:
-                pass
-            if len(devices) <= 2:
-                try:
-                    gw = ''
-                    out = _sp.run(['ip', 'route'], capture_output=True, text=True, timeout=5).stdout
-                    for line in out.splitlines():
-                        parts = line.split()
-                        if parts[:1] == ['default'] and 'via' in parts:
-                            gw = parts[parts.index('via') + 1]
-                            break
-                    if gw and gw.count('.') == 3:
-                        base = gw.rsplit('.', 1)[0]
-                        print(f'{cyan}' + tr('Memindai perangkat di jaringan...', 'Scanning devices on the network...') + f'{reset}')
-                        from concurrent.futures import ThreadPoolExecutor as _TPE
-                        def _ping_one(_i):
-                            try:
-                                _sp.run(['ping', '-c', '1', '-w', '1', f'{base}.{_i}'], stdout=_sp.DEVNULL, stderr=_sp.DEVNULL, timeout=3)
-                            except Exception:
-                                pass
-                        with _TPE(max_workers=50) as _pool:
-                            list(_pool.map(_ping_one, range(1, 255)))
-                        for line in Path('/proc/net/arp').read_text(encoding='utf-8').splitlines()[1:]:
-                            parts = line.split()
-                            if len(parts) >= 4 and parts[3] != '00:00:00:00:00:00' and parts[3] not in seen:
-                                seen.add(parts[3])
-                                devices.append((parts[0], parts[3], 'ARP'))
-                except Exception:
-                    pass
-            print(f'{cyan}┌─[ WiFuX Premium ]─•─[ ' + tr('Monitor Live WiFi', 'Live WiFi Monitor') + f' ]─[ {len(devices)} ' + tr('perangkat', 'devices') + f' ]┐{reset}')
-            if devices:
-                for i, (ip, mac, state) in enumerate(devices, 1):
-                    _st = {'REACHABLE': tr('AKTIF', 'REACHABLE'), 'STALE': tr('LAMA', 'STALE'), 'DELAY': tr('TUNDA', 'DELAY'), 'PROBE': tr('CEK', 'PROBE'), 'ARP': 'ARP'}.get(state, state)
-                    _vendor = _vendor_from_mac(mac)
-                    _role = tr('Gateway (router)', 'Gateway (router)') if ip.endswith('.1') else tr('Perangkat lain', 'Other device')
-                    print(f'{cyan}│{reset}  {green}[{i}]{reset}  {white}{ip:<15}{reset}  {yellow}{mac}{reset}  {cyan}{_st}{reset}')
-                    print(f'{cyan}│{reset}       {_vendor} — {_role}')
-            else:
-                print(f'{cyan}│{reset}  ' + tr('Belum ada perangkat terdeteksi.', 'No devices detected yet.'))
+            print(f'{cyan}┌─[ WiFuX Premium ]─•─[ ' + tr('Peta Perangkat', 'Device Map') + f' ]──────────────────┐{reset}')
+            print(f'{cyan}│{reset}  {green}[1]{reset} ' + tr('Pindai peta perangkat', 'Scan device map'))
+            print(f'{cyan}│{reset}  {green}[2]{reset} ' + tr('Tampilkan peta terakhir', 'Show last map'))
+            print(f'{cyan}│{reset}  {red}[0]{reset} ' + tr('Kembali', 'Back'))
             print(f'{cyan}└──────────────────────────────────────────────┘{reset}')
-            print()
             try:
-                choice = input(f'[{yellow}?{reset}] ' + tr('Enter = refresh, q = kembali: ', 'Enter = refresh, q = back: ')).strip().lower()
+                choice = input(f'[{yellow}?{reset}] ' + tr('Pilih tindakan: ', 'Choose action: ')).strip()
             except (KeyboardInterrupt, EOFError):
                 return
-            if choice in ('q', '0'):
+            if choice in ('0', 'q'):
                 return
+            if choice == '2':
+                try:
+                    data = _json.loads((Path.home() / '.WiFuX' / 'lan_map.json').read_text(encoding='utf-8'))
+                    for i, d in enumerate(data.get('devices', []), 1):
+                        print(f"{green}[{i:02d}]{reset} {white}{d['ip']}{reset} — {d['role']}")
+                        print(f"     MAC {yellow}{d['mac']}{reset} | {d['vendor']}")
+                except Exception:
+                    print(f'{warn} ' + tr('Belum ada peta. Pindai dulu dengan [1].', 'No map yet. Scan first with [1].'))
+                self._pause(tr('Tekan Enter untuk kembali...', 'Press Enter to return...'))
+                continue
+            if choice != '1':
+                continue
+            # Pindai: ping sweep paralel 50 pekerja + ARP empat jalur + vendor/peran
+            devices, seen, gw = [], set(), ''
+            try:
+                out = _sp.run(['ip', 'route'], capture_output=True, text=True, timeout=5).stdout
+                for line in out.splitlines():
+                    parts = line.split()
+                    if parts[:1] == ['default'] and 'via' in parts:
+                        gw = parts[parts.index('via') + 1]
+                        break
+            except Exception:
+                pass
+            if gw and gw.count('.') == 3:
+                base = gw.rsplit('.', 1)[0]
+                print(f'{cyan}' + tr('Memindai perangkat di jaringan...', 'Scanning devices on the network...') + f'{reset}')
+                from concurrent.futures import ThreadPoolExecutor as _TPE
+                def _ping_one(_i):
+                    try:
+                        _sp.run(['ping', '-c', '1', '-w', '1', f'{base}.{_i}'], stdout=_sp.DEVNULL, stderr=_sp.DEVNULL, timeout=3)
+                    except Exception:
+                        pass
+                with _TPE(max_workers=50) as _pool:
+                    list(_pool.map(_ping_one, range(1, 255)))
+            arp_texts = []
+            for _cmd in (['ip', 'neigh', 'show'], ['su', '-c', 'ip neigh show'], ['su', '-c', 'cat /proc/net/arp']):
+                try:
+                    arp_texts.append(_sp.run(_cmd, capture_output=True, text=True, timeout=5).stdout)
+                except Exception:
+                    pass
+            try:
+                arp_texts.append(Path('/proc/net/arp').read_text(encoding='utf-8'))
+            except Exception:
+                pass
+            for _text in arp_texts:
+                for _line in _text.splitlines():
+                    _parts = _line.split()
+                    _ip = _mac = _state = None
+                    if 'lladdr' in _parts and 'FAILED' not in _parts and 'INCOMPLETE' not in _parts and 'PROBE' not in _parts and not _parts[0].startswith('fe80'):
+                        _ip, _mac, _state = _parts[0], _parts[_parts.index('lladdr') + 1], _parts[-1]
+                    elif len(_parts) >= 4 and _parts[3] != '00:00:00:00:00:00' and ':' in _parts[3]:
+                        _ip, _mac, _state = _parts[0], _parts[3], 'ARP'
+                    if _mac and _mac not in seen:
+                        seen.add(_mac)
+                        _role = tr('Gateway (router)', 'Gateway (router)') if _ip == gw else tr('Perangkat lain', 'Other device')
+                        devices.append({'ip': _ip, 'mac': _mac, 'vendor': _vendor_from_mac(_mac), 'role': _role, 'state': _state})
+            print(f'\n{cyan}┌─[ WiFuX Premium ]─•─[ ' + tr('Peta Perangkat', 'Device Map') + f' ]─[ {len(devices)} ' + tr('perangkat', 'devices') + f' ]┐{reset}')
+            for i, d in enumerate(devices, 1):
+                _st = {'REACHABLE': tr('AKTIF', 'REACHABLE'), 'STALE': tr('LAMA', 'STALE')}.get(d['state'], d['state'])
+                print(f"{cyan}│{reset}  {green}[{i:02d}]{reset} {white}{d['ip']:<15}{reset} {yellow}{d['mac']}{reset} {cyan}{_st}{reset}")
+                print(f"{cyan}│{reset}       {d['vendor']} — {d['role']}")
+            print(f'{cyan}└──────────────────────────────────────────────┘{reset}')
+            try:
+                _dir = Path.home() / '.WiFuX'
+                _dir.mkdir(parents=True, exist_ok=True)
+                (_dir / 'lan_map.json').write_text(_json.dumps({'generated_at': _dt.datetime.now().astimezone().isoformat(timespec='seconds'), 'gateway': gw, 'devices': devices}, indent=2, ensure_ascii=False), encoding='utf-8')
+                print(f'{ok} ' + tr('Peta tersimpan: ~/.WiFuX/lan_map.json', 'Map saved: ~/.WiFuX/lan_map.json'))
+            except Exception:
+                pass
+            self._pause(tr('Tekan Enter untuk kembali...', 'Press Enter to return...'))
+
     def _opt_router(self):
         '''R — Halaman Router / Router Page (Premium)'''
         import subprocess as _sp
