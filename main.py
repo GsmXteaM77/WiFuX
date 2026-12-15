@@ -765,7 +765,7 @@ def input(prompt=''):
 
 
 def _print_banner():
-    print(green + '\n██╗    ██╗██╗███████╗██╗   ██╗██╗  ██╗\n██║    ██║██║██╔════╝██║   ██║╚██╗██╔╝\n██║ █╗ ██║██║█████╗  ██║   ██║ ╚███╔╝ \n██║███╗██║██║██╔══╝  ██║   ██║ ██╔██╗ \n╚███╔███╔╝██║██║     ╚██████╔╝██╔╝ ██╗\n ╚══╝╚══╝ ╚═╝╚═╝      ╚═════╝ ╚═╝  ╚═╝\x1b[0m\n\n\x1b[1;36m╭──────────────────────────────────────────╮\n\x1b[1;36m│ \x1b[1;33m✦ \x1b[1;32mAuthor  \x1b[1;37m: GsmXteaM (CrackMe)           \x1b[1;36m│\n\x1b[1;36m│ \x1b[1;33m✦ \x1b[1;32mGitHub  \x1b[1;37m: GsmXteaM77                   \x1b[1;36m│\n\x1b[1;36m│ \x1b[1;33m✦ \x1b[1;32mFacebook\x1b[1;37m: Ojo.Dumeh.Gan                \x1b[1;36m│\n\x1b[1;36m│ \x1b[1;33m✦ \x1b[1;32mWebsite \x1b[1;37m: https://github.com/GsmXteaM77\x1b[1;36m│\n\x1b[1;36m╰──────────────────────────────────────────╯\x1b[0m\n       \x1b[1;35m★ \x1b[1;32mVersion \x1b[1;37m: \x1b[1;32mv3.5 \x1b[1;31m(' + tr('Rilis Terbaru', 'Latest Release') + ')\x1b[0m\n\n\x1b[1;37m[\x1b[1;31m!\x1b[1;37m] \x1b[1;33mUpdate: Type \x1b[1;32mwifux update\x1b[1;33m in terminal\x1b[0m\n\x1b[1;37m[\x1b[1;34m✦\x1b[1;37m] \x1b[1;33mContact: \x1b[1;32mwifux contact \x1b[1;37m|\x1b[1;33m Help: \x1b[1;32mwifux help\x1b[0m\n')
+    print(green + '\n██╗    ██╗██╗███████╗██╗   ██╗██╗  ██╗\n██║    ██║██║██╔════╝██║   ██║╚██╗██╔╝\n██║ █╗ ██║██║█████╗  ██║   ██║ ╚███╔╝ \n██║███╗██║██║██╔══╝  ██║   ██║ ██╔██╗ \n╚███╔███╔╝██║██║     ╚██████╔╝██╔╝ ██╗\n ╚══╝╚══╝ ╚═╝╚═╝      ╚═════╝ ╚═╝  ╚═╝\x1b[0m\n\n\x1b[1;36m╭──────────────────────────────────────────╮\n\x1b[1;36m│ \x1b[1;33m✦ \x1b[1;32m' + tr('Penulis ', 'Author  ') + '\x1b[1;37m: GsmXteaM (CrackMe)           \x1b[1;36m│\n\x1b[1;36m│ \x1b[1;33m✦ \x1b[1;32mGitHub  \x1b[1;37m: GsmXteaM77                   \x1b[1;36m│\n\x1b[1;36m│ \x1b[1;33m✦ \x1b[1;32mFacebook\x1b[1;37m: Ojo.Dumeh.Gan                \x1b[1;36m│\n\x1b[1;36m│ \x1b[1;33m✦ \x1b[1;32mWebsite \x1b[1;37m: https://github.com/GsmXteaM77\x1b[1;36m│\n\x1b[1;36m╰──────────────────────────────────────────╯\x1b[0m\n       \x1b[1;35m★ \x1b[1;32m' + tr('Versi   ', 'Version ') + '\x1b[1;37m: \x1b[1;32mv3.5 \x1b[1;31m(' + tr('Rilis Terbaru', 'Latest Release') + ')\x1b[0m\n\n\x1b[1;37m[\x1b[1;31m!\x1b[1;37m] \x1b[1;33m' + tr('Update: Ketik ', 'Update: Type ') + '\x1b[1;32mwifux update\x1b[1;33m' + tr(' di terminal', ' in terminal') + '\x1b[0m\n\x1b[1;37m[\x1b[1;34m✦\x1b[1;37m] \x1b[1;33m' + tr('Kontak: ', 'Contact: ') + '\x1b[1;32mwifux contact \x1b[1;37m|\x1b[1;33m' + tr(' Bantuan: ', ' Help: ') + '\x1b[1;32mwifux help\x1b[0m\n')
 
 
 class WiFuXMenu:
@@ -4618,7 +4618,7 @@ def log_result(result, log_file='crack_results.log'):
 
 def print_result(result, verbose=False):
     print(f'\n{green}{'============================================================'}{reset}')
-    print(f'{green}[SUCCESS]{reset} WPS PIN Found! — WiFuX by GSMXTEAM')
+    print(f"{green}[" + tr('BERHASIL', 'SUCCESS') + f"]{reset} " + tr('PIN WPS Ditemukan!', 'WPS PIN Found!') + ' — WiFuX by GSMXTEAM')
     print(f'{green}{'============================================================'}{reset}')
     print(f'  SSID  : {cyan}{result.get('ssid', 'N/A')}{reset}')
     print(f'  BSSID : {cyan}{result.get('bssid', 'N/A')}{reset}')
