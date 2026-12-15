@@ -43,19 +43,22 @@ CONTACTS = {
     2: {"name": "Instagram",  "url": "https://www.instagram.com/_syaiful_arif"},
     3: {"name": "Telegram",   "url": "https://t.me/crv9x"},
     4: {"name": "GitHub",     "url": "https://github.com/GsmXteaM77"},
-    5: {"name": "Whatsapp",   "url": "https://wa.me/6285926412675"},
+    5: {"name": "WhatsApp",   "url": "https://wa.me/6285926412675"},
 }
 
 # ─────────────────────────────────────────────
 
 def banner():
+    # Bersihkan layar dan riwayat biar tidak ada jejak
+    sys.stdout.write('\033[2J\033[3J\033[H')
     print('''\033[1;32m
-███╗   ███╗███████╗██████╗ 
-████╗ ████║██╔════╝██╔══██╗
-██╔████╔██║███████╗██████╔╝
-██║╚██╔╝██║╚════██║██╔══██╗
-██║ ╚═╝ ██║███████║██║  ██║
-╚═╝     ╚═╝╚══════╝╚═╝  ╚═╝\033[0m
+ ██████╗ ███████╗███╗   ███╗
+██╔════╝ ██╔════╝████╗ ████║
+██║  ███╗███████╗██╔████╔██║
+██║   ██║╚════██║██║╚██╔╝██║
+╚██████╔╝███████║██║ ╚═╝ ██║
+ ╚═════╝ ╚══════╝╚═╝     ╚═╝\033[0m
+  \033[1;33mGSMXTEAM\033[0m \033[0;32m| Author: GsmXteaM (CrackMe)\033[0m
 ''')
 
 def show_menu():
