@@ -28,7 +28,7 @@ def tr(id_text, en_text):
 CONTACTS = {
     1: {"name": "Facebook",   "url": "https://m.facebook.com/Ojo.Dumeh.Gan"},
     2: {"name": "Instagram",  "url": "https://www.instagram.com/_syaiful_arif"},
-    3: {"name": "Telegram",   "url": "t.me/crv9x"},
+    3: {"name": "Telegram",   "url": "https://t.me/crv9x"},
     4: {"name": "GitHub",     "url": "https://github.com/GsmXteaM77"},
     5: {"name": "Whatsapp",   "url": "https://wa.me/6285926412675"},
 }
