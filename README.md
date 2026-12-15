@@ -127,12 +127,7 @@ Run the built-in fix first:
 wifux fix
 ```
 
-If the issue persists, use the dedicated fix script:
-```bash
-curl -sO https://raw.githubusercontent.com/msrofficial/fix-termux-root/main/fix.sh && chmod +x fix.sh && ./fix.sh
-```
-
-Manual solutions: [github.com/msrofficial/fix-termux-root](https://github.com/msrofficial/fix-termux-root)
+If the issue persists, make sure root is active (KernelSU/Magisk/APatch), Termux has root permission granted in your root manager, and `sudo`/`tsu` works in Termux, then run `wifux fix` again.
 
 ---
 
@@ -170,7 +165,7 @@ This project is licensed under the MIT License. See [LICENSE](LICENSE) for detai
 
 ## Author
 
-**MD Sakibur Rahman (MSR)**
+**GsmXteaM (CrackMe)**
 
 | Platform | Link |
 |---|---|
@@ -180,7 +175,7 @@ This project is licensed under the MIT License. See [LICENSE](LICENSE) for detai
 | Telegram | [@crv9x](https://t.me/crv9x) |
 | WhatsApp | [GsmXteaM](https://wa.me/6285926412675) |
 
-Honorable mentions include: rofl0r, Rayhan, Alamin, Sojib, Sanji, Mustakin, Sakib, rizzi
+Be Ethical Hacking — Reverse Engineering
 
 ---
 

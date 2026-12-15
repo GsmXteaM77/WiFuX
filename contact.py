@@ -29,7 +29,7 @@ def banner():
 
 def show_menu():
     print('\033[1;34m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\033[0m')
-    print('\033[1;33m  Contact MSR GSMXTEAM — Choose a Platform\033[0m')
+    print('\033[1;33m  Contact GSMXTEAM — Choose a Platform\033[0m')
     print('\033[1;34m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\033[0m')
     print()
     for num, info in CONTACTS.items():
@@ -66,7 +66,7 @@ def open_url(url):
 def goodbye():
     print()
     print('\033[1;36m╭──────────────────────────────────────────╮\033[0m')
-    print('\033[1;36m│\033[0m        \033[1;32mSee you! — Stay With MSR\033[0m          \033[1;36m│\033[0m')
+    print('\033[1;36m│\033[0m        \033[1;32mSee you! — Stay With GSMXTEAM\033[0m          \033[1;36m│\033[0m')
     print('\033[1;36m╰──────────────────────────────────────────╯\033[0m')
     print()
 

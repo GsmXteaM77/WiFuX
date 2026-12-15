@@ -38,7 +38,7 @@ cd "$SCRIPT_DIR" || exit
 
 # Update Logic
 if [ "\$1" == "update" ]; then
-    echo -e "\033[1;32m[+] Fetching latest updates from MSR's GitHub...\033[0m"
+    echo -e "\033[1;32m[+] Fetching latest updates from GsmXteaM77 GitHub...\033[0m"
     git reset --hard HEAD > /dev/null 2>&1
     git pull origin main
 
@@ -119,7 +119,7 @@ echo -e "\n\033[1;31m  ⚡ IMPORTANT — If 'wifux' shows:\033[0m"
 echo -e "\033[1;37m     \"no superuser binary detected\"\033[0m"
 echo -e "\033[1;33m  → First try:   \033[1;37mwifux fix\033[0m"
 echo -e "\033[1;33m  → Still broken? Visit this link for 3 fix methods:\033[0m"
-echo -e "\033[1;36m     https://github.com/msrofficial/fix-termux-root\033[0m"
+echo -e "\033[1;36m     https://github.com/GsmXteaM77/WiFuX\033[0m"
 echo -e "\033[1;33m  → Copy or screenshot that link right now!\033[0m"
 
 echo -e "\n\033[1;36m══════════════════════════════════════════════\033[0m"
