@@ -9,7 +9,7 @@
  ╚══╝╚══╝ ╚═╝╚═╝      ╚═════╝ ╚═╝  ╚═╝
 ```
 
-**WiFuX Premium v3.5** — WPS Security Auditing Tool for Android / Termux
+**WiFuX Premium v3.6** — WPS Security Auditing Tool for Android / Termux
 
 👾 **GSMXTEAM — Reverse Engineer**
 
@@ -27,7 +27,7 @@
 
 WiFuX adalah tool audit keamanan WPS (Wi-Fi Protected Setup) untuk Android yang berjalan di Termux. Tool ini mengotomatiskan pengujian Pixie Dust dan Bruteforce PIN terhadap router yang mengaktifkan WPS, supaya pemilik jaringan bisa mengevaluasi kekuatan routernya sendiri.
 
-Versi **3.5** adalah rilis source bersih oleh **GsmXteaM (CrackMe)**: `main.py` dan `w1.py` yang sebelumnya ter-obfuscation (marshal bytecode) sudah di-decompile kembali menjadi source Python yang terbaca, tanpa obfuscation lagi, sehingga bisa dijalankan di Python modern dan diedit bebas.
+Versi **3.6** adalah rilis source bersih oleh **GsmXteaM (CrackMe)**: `main.py` dan `w1.py` yang sebelumnya ter-obfuscation (marshal bytecode) sudah di-decompile kembali menjadi source Python yang terbaca, tanpa obfuscation lagi, sehingga bisa dijalankan di Python modern dan diedit bebas.
 
 > Gunakan hanya pada jaringan milik sendiri atau yang kamu punya izin tertulis untuk menguji. Be ethical hacking, not a criminal.
 
@@ -218,4 +218,4 @@ Itu membantu proyek ini berkembang.
 
 ## Kunci Izin
 
-WiFuX v3.5 memerlukan kunci izin offline per perangkat dari GsmXteaM. Saat pertama dibuka, WiFuX menampilkan ID perangkat; kirim ID tersebut lewat WhatsApp/Telegram untuk meminta kunci. Kunci tersimpan di perangkat dan tidak bisa dipakai di perangkat lain.
+WiFuX v3.6 memerlukan kunci izin offline per perangkat dari GsmXteaM. Saat pertama dibuka, WiFuX menampilkan ID perangkat; kirim ID tersebut lewat WhatsApp/Telegram untuk meminta kunci. Kunci tersimpan di perangkat dan tidak bisa dipakai di perangkat lain.

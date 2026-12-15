@@ -4,6 +4,10 @@ All notable changes to WiFuX are documented in this file.
 
 ---
 
+## v3.6 — 2026-12-15
+
+- Versi Final: teks bantuan dirapikan tidak keluar layar, link GitHub GsmXteaM77 di help, footer Stay With Reverse Engineering dwibahasa dua baris.
+
 ## v3.5 — 2026-12-15
 
 - Menu [M] Perangkat Aktif di Router (kode menu 11 Reverse_Wifi: ping sweep paralel 50 pekerja, ARP empat jalur, penyaring host hantu, vendor MAC, peran Gateway/Perangkat ini/Perangkat lain, hasil terakhir tersimpan), menu [R] menampilkan MAC/model router dan bantuan user/pass default 28 merek, legenda tanda jaringan dwibahasa, banner sekali saja tanpa jejak, daftar rentan Pixie Dust ditambah AirLive/Alfa/Arris dan vulnwsc.txt digabung dari OneShot-Extended menjadi 689 entri, menu [7] menampilkan semua model.
