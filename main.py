@@ -75,7 +75,7 @@ def _valid_iface(v):
     return v
 
 
-# ── Fitur v3.1: lockout, profil, cek update, audit pasif ──
+# ── Fitur v3.2: lockout, profil, cek update, audit pasif ──
 def _wifux_dir():
     d = pathlib.Path.home() / '.WiFuX'
     try:
@@ -83,6 +83,73 @@ def _wifux_dir():
     except Exception:
         pass
     return d
+
+# ── Lisensi offline per perangkat / Offline per-device license (v3.2) ──
+_LICENSE_N = 16517214480402052456674370263535900255504924749837358809032606960990818281875688553083229960173317921911137155235138822404317448089352799649056081094020578226317981886410982110154688415861338778829749905988936340587261206731732252276401323877797658104364337898271640470743090124890471456180672531261441313642573662127148739414600536954837209200573705773046252105399113833168234631307740500815713514668100135263884517460384631572893100935772864240391321876003698335267155473473729978595464234727855630239473688020525502274969711069053071566995927372075585935705864443937123928671947097587972383932892110122904795756327
+_LICENSE_E = 65537
+def _device_id():
+    raw = ''
+    try:
+        out = subprocess.run(['settings', 'get', 'secure', 'android_id'], capture_output=True, text=True, timeout=5).stdout.strip()
+        if out and out.lower() not in ('null', 'unknown'):
+            raw = 'android:' + out
+    except Exception:
+        pass
+    if not raw:
+        try:
+            raw = 'machine:' + pathlib.Path('/etc/machine-id').read_text(encoding='utf-8').strip()
+        except Exception:
+            raw = ''
+    if not raw or raw.endswith(':'):
+        import uuid as _uuid
+        raw = 'host:' + socket.gethostname() + ':' + format(_uuid.getnode(), '012x')
+    import hashlib as _hashlib, base64 as _base64
+    digest = _hashlib.sha256(('WiFuX|' + raw).encode()).digest()
+    code = _base64.b32encode(digest[:9]).decode().rstrip('=')
+    return 'WFX-' + '-'.join(code[i:i+4] for i in range(0, 12, 4))
+def _license_valid(key, device_id):
+    try:
+        import base64 as _base64, hashlib as _hashlib
+        clean = ''.join((key or '').split()).replace('-', '').upper()
+        sig = _base64.b32decode(clean + '=' * ((8 - len(clean) % 8) % 8))
+        if len(sig) != 256:
+            return False
+        m = pow(int.from_bytes(sig, 'big'), _LICENSE_E, _LICENSE_N).to_bytes(256, 'big')
+        digest_info = bytes.fromhex('3031300d060960864801650304020105000420') + _hashlib.sha256(('WiFuX-LICENSE|' + device_id).encode()).digest()
+        return m[:2] == b'\x00\x01' and m.endswith(digest_info) and set(m[2:-len(digest_info)-1]) == {255} and m[-len(digest_info)-1] == 0
+    except Exception:
+        return False
+def _require_license():
+    device_id = _device_id()
+    lic_path = _wifux_dir() / 'license'
+    try:
+        saved = lic_path.read_text(encoding='utf-8').strip()
+    except Exception:
+        saved = ''
+    if saved and _license_valid(saved, device_id):
+        return True
+    print(tr('WiFuX memerlukan kunci izin dari GsmXteaM.', 'WiFuX requires a permission key from GsmXteaM.'))
+    print(tr('ID perangkat Anda:', 'Your device ID:') + ' ' + device_id)
+    print(tr('Minta kunci izin dengan mengirim ID perangkat ke:', 'Request a permission key by sending your device ID to:'))
+    print('  WhatsApp: https://wa.me/6285926412675')
+    print('  Telegram: https://t.me/crv9x')
+    try:
+        key = input(tr('Masukkan kunci izin (kosong untuk keluar): ', 'Enter permission key (empty to exit): ')).strip()
+    except (KeyboardInterrupt, EOFError):
+        print()
+        return False
+    if not key:
+        return False
+    if not _license_valid(key, device_id):
+        print(tr('Kunci izin tidak valid untuk perangkat ini.', 'Permission key is not valid for this device.'))
+        return False
+    try:
+        lic_path.write_text(key + '\n', encoding='utf-8')
+    except Exception:
+        pass
+    print(tr('Kunci izin diterima. Selamat menggunakan WiFuX!', 'Permission key accepted. Enjoy WiFuX!'))
+    return True
+
 
 def _load_json_file(path, default):
     try:
@@ -355,7 +422,7 @@ def input(prompt=''):
 
 
 def _print_banner():
-    print('\x1b[1;32m\n██╗    ██╗██╗███████╗██╗   ██╗██╗  ██╗\n██║    ██║██║██╔════╝██║   ██║╚██╗██╔╝\n██║ █╗ ██║██║█████╗  ██║   ██║ ╚███╔╝ \n██║███╗██║██║██╔══╝  ██║   ██║ ██╔██╗ \n╚███╔███╔╝██║██║     ╚██████╔╝██╔╝ ██╗\n ╚══╝╚══╝ ╚═╝╚═╝      ╚═════╝ ╚═╝  ╚═╝\x1b[0m\n\n\x1b[1;36m╭──────────────────────────────────────────╮\n\x1b[1;36m│ \x1b[1;33m✦ \x1b[1;32mAuthor  \x1b[1;37m: GsmXteaM (CrackMe)           \x1b[1;36m│\n\x1b[1;36m│ \x1b[1;33m✦ \x1b[1;32mGitHub  \x1b[1;37m: GsmXteaM77                   \x1b[1;36m│\n\x1b[1;36m│ \x1b[1;33m✦ \x1b[1;32mFacebook\x1b[1;37m: Ojo.Dumeh.Gan                \x1b[1;36m│\n\x1b[1;36m│ \x1b[1;33m✦ \x1b[1;32mWebsite \x1b[1;37m: https://github.com/GsmXteaM77\x1b[1;36m│\n\x1b[1;36m╰──────────────────────────────────────────╯\x1b[0m\n       \x1b[1;35m★ \x1b[1;32mVersion \x1b[1;37m: \x1b[1;32mv3.1 \x1b[1;31m(Latest Release)\x1b[0m\n\n\x1b[1;37m[\x1b[1;31m!\x1b[1;37m] \x1b[1;33mUpdate: Type \x1b[1;32mwifux update\x1b[1;33m in terminal\x1b[0m\n\x1b[1;37m[\x1b[1;34m✦\x1b[1;37m] \x1b[1;33mContact: \x1b[1;32mwifux contact \x1b[1;37m|\x1b[1;33m Help: \x1b[1;32mwifux help\x1b[0m\n')
+    print('\x1b[1;32m\n██╗    ██╗██╗███████╗██╗   ██╗██╗  ██╗\n██║    ██║██║██╔════╝██║   ██║╚██╗██╔╝\n██║ █╗ ██║██║█████╗  ██║   ██║ ╚███╔╝ \n██║███╗██║██║██╔══╝  ██║   ██║ ██╔██╗ \n╚███╔███╔╝██║██║     ╚██████╔╝██╔╝ ██╗\n ╚══╝╚══╝ ╚═╝╚═╝      ╚═════╝ ╚═╝  ╚═╝\x1b[0m\n\n\x1b[1;36m╭──────────────────────────────────────────╮\n\x1b[1;36m│ \x1b[1;33m✦ \x1b[1;32mAuthor  \x1b[1;37m: GsmXteaM (CrackMe)           \x1b[1;36m│\n\x1b[1;36m│ \x1b[1;33m✦ \x1b[1;32mGitHub  \x1b[1;37m: GsmXteaM77                   \x1b[1;36m│\n\x1b[1;36m│ \x1b[1;33m✦ \x1b[1;32mFacebook\x1b[1;37m: Ojo.Dumeh.Gan                \x1b[1;36m│\n\x1b[1;36m│ \x1b[1;33m✦ \x1b[1;32mWebsite \x1b[1;37m: https://github.com/GsmXteaM77\x1b[1;36m│\n\x1b[1;36m╰──────────────────────────────────────────╯\x1b[0m\n       \x1b[1;35m★ \x1b[1;32mVersion \x1b[1;37m: \x1b[1;32mv3.2 \x1b[1;31m(Latest Release)\x1b[0m\n\n\x1b[1;37m[\x1b[1;31m!\x1b[1;37m] \x1b[1;33mUpdate: Type \x1b[1;32mwifux update\x1b[1;33m in terminal\x1b[0m\n\x1b[1;37m[\x1b[1;34m✦\x1b[1;37m] \x1b[1;33mContact: \x1b[1;32mwifux contact \x1b[1;37m|\x1b[1;33m Help: \x1b[1;32mwifux help\x1b[0m\n')
 
 
 class WiFuXMenu:
@@ -2132,7 +2199,7 @@ cracked_list: list of dicts with keys:
         rows_html = ''
         for entry in cracked_list:
             rows_html += '\n            <tr>\n                <td>{bssid}</td>\n                <td>{essid}</td>\n                <td class="pin">{pin}</td>\n                <td class="psk">{psk}</td>\n                <td>{date}</td>\n            </tr>'.format(bssid=entry.get('bssid', 'N/A'), essid=entry.get('essid', 'N/A'), pin=entry.get('pin', 'N/A'), psk=entry.get('psk', 'N/A'), date=entry.get('date', 'N/A'))
-        html = '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n<title>WiFuX Report</title>\n<style>\n  body {{ font-family: monospace; background: #0d0d0d; color: #e0e0e0; margin: 0; padding: 20px; }}\n  h1 {{ color: #00ff88; text-align: center; letter-spacing: 3px; }}\n  .subtitle {{ text-align: center; color: #888; margin-bottom: 30px; font-size: 13px; }}\n  .summary {{ display: flex; gap: 20px; justify-content: center; margin-bottom: 30px; }}\n  .card {{ background: #1a1a1a; border: 1px solid #333; border-radius: 8px;\n           padding: 15px 30px; text-align: center; }}\n  .card .num {{ font-size: 2em; color: #00ff88; font-weight: bold; }}\n  .card .label {{ color: #888; font-size: 12px; }}\n  table {{ width: 100%; border-collapse: collapse; background: #1a1a1a; border-radius: 8px; overflow: hidden; }}\n  th {{ background: #00ff88; color: #000; padding: 10px 14px; text-align: left; font-size: 13px; }}\n  td {{ padding: 9px 14px; border-bottom: 1px solid #2a2a2a; font-size: 13px; }}\n  tr:hover td {{ background: #222; }}\n  .pin {{ color: #ffcc00; font-weight: bold; }}\n  .psk {{ color: #88aaff; }}\n  .footer {{ text-align: center; color: #555; margin-top: 30px; font-size: 12px; }}\n</style>\n</head>\n<body>\n<h1>&#9889; WiFuX Report</h1>\n<p class="subtitle">Generated: {generated} &nbsp;|&nbsp; Stay With GSMXTEAM</p>\n<div class="summary">\n  <div class="card"><div class="num">{total}</div><div class="label">Networks Cracked</div></div>\n</div>\n<table>\n  <thead>\n    <tr>\n      <th>BSSID</th><th>ESSID</th><th>WPS PIN</th><th>WPA PSK</th><th>Date</th>\n    </tr>\n  </thead>\n  <tbody>\n    {rows}\n  </tbody>\n</table>\n<p class="footer">WiFuX v3.1 &mdash; GsmXteaM77 &mdash; https://github.com/GsmXteaM77</p>\n</body>\n</html>'.format(generated=generated, total=total, rows=rows_html)
+        html = '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n<title>WiFuX Report</title>\n<style>\n  body {{ font-family: monospace; background: #0d0d0d; color: #e0e0e0; margin: 0; padding: 20px; }}\n  h1 {{ color: #00ff88; text-align: center; letter-spacing: 3px; }}\n  .subtitle {{ text-align: center; color: #888; margin-bottom: 30px; font-size: 13px; }}\n  .summary {{ display: flex; gap: 20px; justify-content: center; margin-bottom: 30px; }}\n  .card {{ background: #1a1a1a; border: 1px solid #333; border-radius: 8px;\n           padding: 15px 30px; text-align: center; }}\n  .card .num {{ font-size: 2em; color: #00ff88; font-weight: bold; }}\n  .card .label {{ color: #888; font-size: 12px; }}\n  table {{ width: 100%; border-collapse: collapse; background: #1a1a1a; border-radius: 8px; overflow: hidden; }}\n  th {{ background: #00ff88; color: #000; padding: 10px 14px; text-align: left; font-size: 13px; }}\n  td {{ padding: 9px 14px; border-bottom: 1px solid #2a2a2a; font-size: 13px; }}\n  tr:hover td {{ background: #222; }}\n  .pin {{ color: #ffcc00; font-weight: bold; }}\n  .psk {{ color: #88aaff; }}\n  .footer {{ text-align: center; color: #555; margin-top: 30px; font-size: 12px; }}\n</style>\n</head>\n<body>\n<h1>&#9889; WiFuX Report</h1>\n<p class="subtitle">Generated: {generated} &nbsp;|&nbsp; Stay With GSMXTEAM</p>\n<div class="summary">\n  <div class="card"><div class="num">{total}</div><div class="label">Networks Cracked</div></div>\n</div>\n<table>\n  <thead>\n    <tr>\n      <th>BSSID</th><th>ESSID</th><th>WPS PIN</th><th>WPA PSK</th><th>Date</th>\n    </tr>\n  </thead>\n  <tbody>\n    {rows}\n  </tbody>\n</table>\n<p class="footer">WiFuX v3.2 &mdash; GsmXteaM77 &mdash; https://github.com/GsmXteaM77</p>\n</body>\n</html>'.format(generated=generated, total=total, rows=rows_html)
         try:
             with open(fpath, 'w', encoding='utf-8') as f:
                 f.write(_localize(html))
@@ -2177,7 +2244,7 @@ cracked_list: list of dicts with keys:
                     f.write('\n')
                     continue
                 f.write('=======================================================\n')
-                f.write('WiFuX v3.1 — GsmXteaM77 — github.com/GsmXteaM77\n')
+                f.write('WiFuX v3.2 — GsmXteaM77 — github.com/GsmXteaM77\n')
             print(f'{ok} TXT report saved: {fpath}')
         except Exception as e:
             print(f'{err} TXT report error: {e}')
@@ -2218,7 +2285,7 @@ cracked_list: list of dicts with keys:
         except Exception as e:
             print(f'{err} JSON report error: {e}')
             return
-        report = {'generated': datetime.now().isoformat(), 'tool': 'WiFuX v3.1 — GsmXteaM77', 'total': len(data), 'networks': data}
+        report = {'generated': datetime.now().isoformat(), 'tool': 'WiFuX v3.2 — GsmXteaM77', 'total': len(data), 'networks': data}
         with open(fpath, 'w', encoding='utf-8') as f:
             json.dump(report, f, indent=2, ensure_ascii=False, default=str)
         print(f'{ok} JSON report saved: {fpath}')
@@ -4052,7 +4119,7 @@ def die(msg):
     sys.exit(1)
 
 def usage():
-    return _localize("\nWiFuX-Wifi Hacker By GSMXTEAM (Updated v3.1).\n\n%(prog)s <arguments>\n\nRequired arguments:\n    -i, --interface=<wlan0>  : Name of the interface to use\n\nOptional arguments:\n    -b, --bssid=<mac>        : BSSID of the target AP\n    -p, --pin=<wps pin>      : Use the specified pin (arbitrary string or 4/8 digit pin)\n    -K, --pixie-dust         : Run Pixie Dust attack\n    -B, --bruteforce         : Run online bruteforce attack\n    --pbc, --push-button-connect : Run WPS push button connection\n\nAdvanced arguments:\n    -d, --delay=<n>          : Set the delay between pin attempts [0]\n    -t, --timeout=<n>        : WPS response timeout in seconds [10]\n    --lock-delay=<n>         : Wait time after AP locks WPS [60]\n    -g, --max-attempts=<n>   : Max PIN attempts before stopping [0 = unlimited]\n    -L, --ignore-locks       : Ignore AP WPS lock announcements\n    -M, --mac-changer        : Change MAC address on each bruteforce attempt\n    -F, --pixie-force        : Run Pixiewps with --force option (bruteforce full range)\n    -X, --show-pixie-cmd     : Always print Pixiewps command\n    --vuln-list=<filename>   : Use custom file with vulnerable devices list ['vulnwsc.txt']\n    --iface-down             : Down network interface when the work is finished\n    -l, --loop               : Run in a loop\n    -r, --reverse-scan       : Reverse order of networks in the list of networks\n    --mtk-wifi               : Activate MediaTek Wi-Fi interface driver on startup\n    -v, --verbose            : Verbose output\n    --html-report            : Generate HTML report in reports/ after successful crack\n    --handle-rfkill          : Automatically unblock WiFi rfkill on startup\n    --fail-wait=<n>          : Sleep N seconds after 10 consecutive failures [0]\n    --recurring-delay=<x:y> : Sleep Y seconds every X attempts (e.g. 10:5)\n    --no-colors              : Disable colored terminal output\n    --dts, --dont-touch-settings : Do not modify Android WiFi settings (Termux safe)\n    -T, --m57-timeout=<sec>  : M5/M7 response timeout in seconds [0.40]\n    --json-output=<file>     : Append cracked credentials to JSON file\n    --csv-output=<file>      : Append cracked credentials to CSV file\n    --log-file=<file>        : Log all activity to file\n    --list-sessions          : List all saved bruteforce sessions\n    --resume-session=<bssid> : Resume bruteforce for specific BSSID\n    --auto-vuln-list         : Auto-add cracked APs to vuln list (vulnwsc.txt)\n\nNote: Credentials are saved automatically on success (no flag needed).\n\nExample:\n    %(prog)s -i wlan0 -b 00:90:4C:C1:AC:21 -K\n    %(prog)s -i wlan0 -B -M --lock-delay 90\n    %(prog)s -i wlan0 -B -g 500 --timeout 15\n    %(prog)s -i wlan0 -b AA:BB:CC:DD:EE:FF -K -w\n    %(prog)s --pixie-list\n    %(prog)s --list-all-models\n    %(prog)s -i wlan0 -B --pin-algo pin_generation\n    %(prog)s -i wlan0 -b AA:BB:CC:DD:EE:FF -K --check-vuln\n    %(prog)s -i wlan0 --signal-analysis -B\n    %(prog)s -i wlan0 -B --detect-weak-algo\n    %(prog)s -i wlan0 -K --html-report --report-format json --detailed-report\n")
+    return _localize("\nWiFuX-Wifi Hacker By GSMXTEAM (Updated v3.2).\n\n%(prog)s <arguments>\n\nRequired arguments:\n    -i, --interface=<wlan0>  : Name of the interface to use\n\nOptional arguments:\n    -b, --bssid=<mac>        : BSSID of the target AP\n    -p, --pin=<wps pin>      : Use the specified pin (arbitrary string or 4/8 digit pin)\n    -K, --pixie-dust         : Run Pixie Dust attack\n    -B, --bruteforce         : Run online bruteforce attack\n    --pbc, --push-button-connect : Run WPS push button connection\n\nAdvanced arguments:\n    -d, --delay=<n>          : Set the delay between pin attempts [0]\n    -t, --timeout=<n>        : WPS response timeout in seconds [10]\n    --lock-delay=<n>         : Wait time after AP locks WPS [60]\n    -g, --max-attempts=<n>   : Max PIN attempts before stopping [0 = unlimited]\n    -L, --ignore-locks       : Ignore AP WPS lock announcements\n    -M, --mac-changer        : Change MAC address on each bruteforce attempt\n    -F, --pixie-force        : Run Pixiewps with --force option (bruteforce full range)\n    -X, --show-pixie-cmd     : Always print Pixiewps command\n    --vuln-list=<filename>   : Use custom file with vulnerable devices list ['vulnwsc.txt']\n    --iface-down             : Down network interface when the work is finished\n    -l, --loop               : Run in a loop\n    -r, --reverse-scan       : Reverse order of networks in the list of networks\n    --mtk-wifi               : Activate MediaTek Wi-Fi interface driver on startup\n    -v, --verbose            : Verbose output\n    --html-report            : Generate HTML report in reports/ after successful crack\n    --handle-rfkill          : Automatically unblock WiFi rfkill on startup\n    --fail-wait=<n>          : Sleep N seconds after 10 consecutive failures [0]\n    --recurring-delay=<x:y> : Sleep Y seconds every X attempts (e.g. 10:5)\n    --no-colors              : Disable colored terminal output\n    --dts, --dont-touch-settings : Do not modify Android WiFi settings (Termux safe)\n    -T, --m57-timeout=<sec>  : M5/M7 response timeout in seconds [0.40]\n    --json-output=<file>     : Append cracked credentials to JSON file\n    --csv-output=<file>      : Append cracked credentials to CSV file\n    --log-file=<file>        : Log all activity to file\n    --list-sessions          : List all saved bruteforce sessions\n    --resume-session=<bssid> : Resume bruteforce for specific BSSID\n    --auto-vuln-list         : Auto-add cracked APs to vuln list (vulnwsc.txt)\n\nNote: Credentials are saved automatically on success (no flag needed).\n\nExample:\n    %(prog)s -i wlan0 -b 00:90:4C:C1:AC:21 -K\n    %(prog)s -i wlan0 -B -M --lock-delay 90\n    %(prog)s -i wlan0 -B -g 500 --timeout 15\n    %(prog)s -i wlan0 -b AA:BB:CC:DD:EE:FF -K -w\n    %(prog)s --pixie-list\n    %(prog)s --list-all-models\n    %(prog)s -i wlan0 -B --pin-algo pin_generation\n    %(prog)s -i wlan0 -b AA:BB:CC:DD:EE:FF -K --check-vuln\n    %(prog)s -i wlan0 --signal-analysis -B\n    %(prog)s -i wlan0 -B --detect-weak-algo\n    %(prog)s -i wlan0 -K --html-report --report-format json --detailed-report\n")
 
 if __name__ == '__main__':
     import argparse
@@ -4070,7 +4137,7 @@ if __name__ == '__main__':
             set_lang(_pre[_i + 1])
         elif _a.startswith('--lang=') and _a.split('=', 1)[1] in ('id', 'en'):
             set_lang(_a.split('=', 1)[1])
-    parser = WiFuXParser(description=tr('WiFuX - Alat Audit WPS oleh GSMXTEAM (v3.1).', 'WiFuX-Wifi Hacker By GSMXTEAM (Updated v3.1).'), epilog=tr('Contoh: %(prog)s -i wlan0 -b 00:90:4C:C1:AC:21 -K', 'Example: %(prog)s -i wlan0 -b 00:90:4C:C1:AC:21 -K'))
+    parser = WiFuXParser(description=tr('WiFuX - Alat Audit WPS oleh GSMXTEAM (v3.2).', 'WiFuX-Wifi Hacker By GSMXTEAM (Updated v3.2).'), epilog=tr('Contoh: %(prog)s -i wlan0 -b 00:90:4C:C1:AC:21 -K', 'Example: %(prog)s -i wlan0 -b 00:90:4C:C1:AC:21 -K'))
     parser.add_argument('--lang', type=str, choices=['id', 'en'], default=None, help=tr('Bahasa / Language: id atau en', 'Bahasa / Language: id atau en'))
     parser.add_argument('-i', '--interface', type=_valid_iface, required=True, help=tr('Nama interface yang dipakai', 'Name of the interface to use'))
     parser.add_argument('-b', '--bssid', type=_valid_bssid, help=tr('BSSID AP target', 'BSSID of the target AP'))
@@ -4126,10 +4193,14 @@ if __name__ == '__main__':
         if _i + 1 < len(_argv) and _argv[_i + 1] in ('id', 'en'):
             set_lang(_argv[_i + 1])
     if len(sys.argv) == 1 or (len(_argv) == 2 and _argv[0] == '--lang'):
+        if not _require_license():
+            sys.exit(0)
         menu = WiFuXMenu()
         menu.run()
         sys.exit(0)
     args = parser.parse_args()
+    if not _require_license():
+        sys.exit(0)
     if getattr(args, 'lang', None):
         set_lang(args.lang)
     if args.list_sessions:

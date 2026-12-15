@@ -9,11 +9,11 @@
  ╚══╝╚══╝ ╚═╝╚═╝      ╚═════╝ ╚═╝  ╚═╝
 ```
 
-**WiFuX v3.1** — WPS Security Auditing Tool for Android / Termux
+**WiFuX v3.2** — WPS Security Auditing Tool for Android / Termux
 
 👾 **GSMXTEAM — Reverse Engineer**
 
-[![Version](https://img.shields.io/badge/version-3.1-brightgreen)](https://github.com/GsmXteaM77/WiFuX)
+[![Version](https://img.shields.io/badge/version-3.2-brightgreen)](https://github.com/GsmXteaM77/WiFuX)
 [![Platform](https://img.shields.io/badge/platform-Android%20%2F%20Termux-blue)](https://termux.dev)
 [![Python](https://img.shields.io/badge/python-3.x-yellow)](https://www.python.org)
 [![License](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
@@ -27,7 +27,7 @@
 
 WiFuX adalah tool audit keamanan WPS (Wi-Fi Protected Setup) untuk Android yang berjalan di Termux. Tool ini mengotomatiskan pengujian Pixie Dust dan Bruteforce PIN terhadap router yang mengaktifkan WPS, supaya pemilik jaringan bisa mengevaluasi kekuatan routernya sendiri.
 
-Versi **3.1** adalah rilis source bersih oleh **GsmXteaM (CrackMe)**: `main.py` dan `w1.py` yang sebelumnya ter-obfuscation (marshal bytecode) sudah di-decompile kembali menjadi source Python yang terbaca, tanpa obfuscation lagi, sehingga bisa dijalankan di Python modern dan diedit bebas.
+Versi **3.2** adalah rilis source bersih oleh **GsmXteaM (CrackMe)**: `main.py` dan `w1.py` yang sebelumnya ter-obfuscation (marshal bytecode) sudah di-decompile kembali menjadi source Python yang terbaca, tanpa obfuscation lagi, sehingga bisa dijalankan di Python modern dan diedit bebas.
 
 > Gunakan hanya pada jaringan milik sendiri atau yang kamu punya izin tertulis untuk menguji. Be ethical hacking, not a criminal.
 
@@ -211,3 +211,7 @@ Be Ethical Hacking — Reverse Engineering
 Kalau WiFuX bermanfaat, pertimbangkan memberi star di GitHub.<br>
 Itu membantu proyek ini berkembang.
 </div>
+
+## Kunci Izin
+
+WiFuX v3.2 memerlukan kunci izin offline per perangkat dari GsmXteaM. Saat pertama dibuka, WiFuX menampilkan ID perangkat; kirim ID tersebut lewat WhatsApp/Telegram untuk meminta kunci. Kunci tersimpan di perangkat dan tidak bisa dipakai di perangkat lain.

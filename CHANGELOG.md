@@ -4,6 +4,10 @@ All notable changes to WiFuX are documented in this file.
 
 ---
 
+## v3.2 — 2026-12-15
+
+- Kunci izin offline per perangkat: WiFuX menampilkan ID perangkat dan hanya berjalan setelah kunci izin dari GsmXteaM dimasukkan; kunci tersimpan di `~/.WiFuX/license` dan tidak bisa dipakai di perangkat lain.
+
 ## v3.1 — 2026-12-15
 
 - Menu Pilih Bahasa Indonesia/English (menu L), tersimpan di `~/.WiFuX/lang`, tersinkron di menu, scan, help, contact, laporan, `--help`, dan engine lama `w1.py`.
