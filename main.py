@@ -128,21 +128,56 @@ def _require_license():
         saved = ''
     if saved and _license_valid(saved, device_id):
         return True
-    print(tr('WiFuX memerlukan kunci izin dari GsmXteaM.', 'WiFuX requires a permission key from GsmXteaM.'))
-    print(tr('ID perangkat Anda:', 'Your device ID:') + ' ' + device_id)
-    print(tr('Minta kunci izin dengan mengirim ID perangkat ke:', 'Request a permission key by sending your device ID to:'))
-    print('  WhatsApp: https://wa.me/6285926412675')
-    print('  Telegram: https://t.me/crv9x')
-    try:
-        key = input(tr('Masukkan kunci izin (kosong untuk keluar): ', 'Enter permission key (empty to exit): ')).strip()
-    except (KeyboardInterrupt, EOFError):
-        print()
-        return False
-    if not key:
-        return False
-    if not _license_valid(key, device_id):
-        print(tr('Kunci izin tidak valid untuk perangkat ini.', 'Permission key is not valid for this device.'))
-        return False
+    import subprocess as _sp, urllib.parse as _up
+    def _open_contact(url):
+        cmds = []
+        try:
+            if os.getuid() == 0:
+                cmds.append(['su', '-c', f'am start --user 0 -a android.intent.action.VIEW -d "{url}"'])
+        except Exception:
+            pass
+        cmds += [['termux-open-url', url], ['xdg-open', url]]
+        for cmd in cmds:
+            try:
+                if _sp.run(cmd, stdout=_sp.DEVNULL, stderr=_sp.DEVNULL, timeout=10).returncode == 0:
+                    return
+            except Exception:
+                continue
+        print(url)
+    while True:
+        print(tr('WiFuX memerlukan kunci izin dari GsmXteaM.', 'WiFuX requires a permission key from GsmXteaM.'))
+        print(tr('ID perangkat Anda:', 'Your device ID:') + ' ' + device_id)
+        print(tr('Minta kunci izin dengan mengirim ID perangkat ke:', 'Request a permission key by sending your device ID to:'))
+        print('  [1] WhatsApp: https://wa.me/6285926412675')
+        print('  [2] Telegram: https://t.me/crv9x')
+        print('  [3] ' + tr('Masukkan kunci izin', 'Enter permission key'))
+        print('  [0] ' + tr('Keluar', 'Exit'))
+        try:
+            choice = input(tr('Pilih menu: ', 'Select option: ')).strip()
+        except (KeyboardInterrupt, EOFError):
+            print()
+            return False
+        if choice == '1':
+            _open_contact('https://wa.me/6285926412675?text=' + _up.quote(tr('Halo GsmXteaM, saya minta kunci izin WiFuX. ID perangkat: ', 'Hello GsmXteaM, I request a WiFuX permission key. Device ID: ') + device_id))
+            continue
+        if choice == '2':
+            _open_contact('https://t.me/crv9x')
+            continue
+        if choice in ('0', 'q', ''):
+            return False
+        if choice != '3':
+            continue
+        try:
+            key = input(tr('Masukkan kunci izin (kosong untuk keluar): ', 'Enter permission key (empty to exit): ')).strip()
+        except (KeyboardInterrupt, EOFError):
+            print()
+            return False
+        if not key:
+            return False
+        if not _license_valid(key, device_id):
+            print(tr('Kunci izin tidak valid untuk perangkat ini.', 'Permission key is not valid for this device.'))
+            continue
+        break
     try:
         lic_path.write_text(key + '\n', encoding='utf-8')
     except Exception:
