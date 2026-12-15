@@ -998,33 +998,11 @@ class WiFuXMenu:
             print(f'{cyan}└──────────────────────────────────────────────┘{reset}')
             print()
             try:
-                choice = input(f'[{yellow}?{reset}] ' + tr('Enter = refresh, p = ping semua perangkat, q = kembali: ', 'Enter = refresh, p = ping all devices, q = back: ')).strip().lower()
+                choice = input(f'[{yellow}?{reset}] ' + tr('Enter = refresh, q = kembali: ', 'Enter = refresh, q = back: ')).strip().lower()
             except (KeyboardInterrupt, EOFError):
                 return
             if choice in ('q', '0'):
                 return
-            if choice == 'p':
-                try:
-                    gw = ''
-                    out = _sp.run(['ip', 'route'], capture_output=True, text=True, timeout=5).stdout
-                    for line in out.splitlines():
-                        parts = line.split()
-                        if parts[:1] == ['default'] and 'via' in parts:
-                            gw = parts[parts.index('via') + 1]
-                            break
-                    if gw and gw.count('.') == 3:
-                        base = gw.rsplit('.', 1)[0]
-                        print(f'{cyan}' + tr('Ping semua perangkat di jaringan...', 'Pinging all devices on the network...') + f'{reset}')
-                        procs = [_sp.Popen(['ping', '-c', '1', '-w', '1', f'{base}.{i}'], stdout=_sp.DEVNULL, stderr=_sp.DEVNULL) for i in range(1, 255)]
-                        for proc in procs:
-                            try:
-                                proc.wait(timeout=3)
-                            except Exception:
-                                proc.kill()
-                except Exception:
-                    pass
-
-
     def _opt_router(self):
         '''R — Halaman Router / Router Page (Premium)'''
         import subprocess as _sp
