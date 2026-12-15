@@ -131,7 +131,7 @@ _PHRASES = [
     ('Required', 'Wajib'), ('WiFi interface name (e.g. wlan0)', 'Nama interface WiFi (mis. wlan0)'),
     ('Target', 'Target'), ('Router MAC address', 'Alamat MAC router'), ('Try a specific PIN', 'Coba PIN tertentu'),
     ('Attack Mode', 'Mode Serangan'), ('Run Pixie Dust attack', 'Jalankan serangan Pixie Dust'),
-    ('Pixie Dust full range (slower but stronger)', 'Pixie Dust rentang penuh (lebih lambat tapi kuat)'),
+    ('Pixie Dust full range', 'Pixie Dust rentang penuh'),
     ('Run Bruteforce attack', 'Jalankan serangan Bruteforce'),
     ('Timing', 'Waktu'), ('Delay between attempts (seconds)', 'Jeda antar percobaan (detik)'),
     ('WPS response wait time', 'Waktu tunggu respons WPS'), ('M5/M7 message timeout', 'Timeout pesan M5/M7'),
@@ -139,7 +139,7 @@ _PHRASES = [
     ('Pause after 10 failures (seconds)', 'Jeda setelah 10 kegagalan (detik)'),
     ('Pause Y seconds every X attempts', 'Jeda Y detik tiap X percobaan'),
     ('Bruteforce Control', 'Kontrol Bruteforce'),
-    ('Max number of attempts [0=unlimited]', 'Maks jumlah percobaan [0=tanpa batas]'),
+    ('Max number of attempts [0=unlimited]', 'Maks percobaan [0=bebas]'),
     ('Ignore router lock and keep going', 'Abaikan kunci router dan lanjut'),
     ('Change MAC address on each attempt', 'Ganti alamat MAC tiap percobaan'),
     ('Session', 'Sesi'), ('Show saved sessions', 'Tampilkan sesi tersimpan'),
@@ -520,7 +520,7 @@ def section_commands():
 
 {Y}  ─── Attack Mode ───{RS}
   {G}-K{RS}, {G}--pixie-dust{RS}  Run Pixie Dust attack
-  {G}-F{RS}, {G}--pixie-force{RS} Pixie Dust full range (slower but stronger)
+  {G}-F{RS}, {G}--pixie-force{RS} Pixie Dust full range
   {G}-B{RS}, {G}--bruteforce{RS}  Run Bruteforce attack
   {G}--pbc{RS}             Push Button Connect
 
