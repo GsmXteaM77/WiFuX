@@ -481,7 +481,7 @@ def _ping_sweep(hosts, workers=50):
 def _subnet_info():
     import ipaddress as _ipa, re as _re
     gateway = local_ip = ''
-    out = _cmd_out(['ip', 'route']) or _root_cmd_out(['ip', 'route'])
+    out = _cmd_out(['ip', 'route']) + _root_cmd_out(['ip', 'route']) + _cmd_out(['ip', 'route', 'show', 'table', 'all']) + _root_cmd_out(['ip', 'route', 'show', 'table', 'all'])
     for line in out.splitlines():
         parts = line.split()
         if parts[:1] == ['default'] and 'via' in parts:
@@ -494,6 +494,12 @@ def _subnet_info():
         m = _re.search(r'inet (\d+\.\d+\.\d+\.\d+)', out or '')
         if m:
             local_ip = m.group(1)
+    if not gateway:
+        for prop in ('dhcp.wlan0.gateway', 'net.gateway'):
+            val = _cmd_out(['getprop', prop]).strip()
+            if _valid_ip(val):
+                gateway = val
+                break
     network = None
     for cand in (local_ip, gateway):
         if cand:
