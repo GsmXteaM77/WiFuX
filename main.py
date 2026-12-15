@@ -943,7 +943,8 @@ class WiFuXMenu:
     def _opt_theme(self):
         '''T — Tema Premium / Premium Theme'''
         _names = list(_PREMIUM_THEMES.keys())
-        themes = {str(i + 1): (name, name.capitalize()) for i, name in enumerate(_names)}
+        _en = {'hijau': 'Green', 'emas': 'Gold', 'ungu': 'Purple', 'merah': 'Red', 'biru': 'Blue', 'oranye': 'Orange', 'kuning': 'Yellow', 'toska': 'Teal Green', 'turkis': 'Turquoise', 'perak': 'Silver'}
+        themes = {str(i + 1): (name, tr(name.capitalize(), _en.get(name, name.capitalize()))) for i, name in enumerate(_names)}
         try:
             current = (_wifux_dir() / 'theme').read_text(encoding='utf-8').strip()
         except Exception:
