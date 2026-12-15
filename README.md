@@ -11,8 +11,11 @@
 
 **WiFuX v3.0** — WPS Security Auditing Tool for Android / Termux
 
-[![Version](https://img.shields.io/badge/version-3.0-brightgreen)](https://github.com/GsmXteaM77/WiFuX/releases)
+👾 **GSMXTEAM — Reverse Engineer**
+
+[![Version](https://img.shields.io/badge/version-3.0-brightgreen)](https://github.com/GsmXteaM77/WiFuX)
 [![Platform](https://img.shields.io/badge/platform-Android%20%2F%20Termux-blue)](https://termux.dev)
+[![Python](https://img.shields.io/badge/python-3.x-yellow)](https://www.python.org)
 [![License](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 [![Visitors](https://visitor-badge.laobi.icu/badge?page_id=GsmXteaM77.wifux)](https://github.com/GsmXteaM77/WiFuX)
 
@@ -20,146 +23,166 @@
 
 ---
 
-## Overview
+## Tentang WiFuX
 
-WiFuX is a WPS (Wi-Fi Protected Setup) security auditing tool built for Android devices running Termux. It automates Pixie Dust and Bruteforce attacks against WPS-enabled routers, allowing security researchers and network administrators to evaluate the strength of their own wireless infrastructure.
+WiFuX adalah tool audit keamanan WPS (Wi-Fi Protected Setup) untuk Android yang berjalan di Termux. Tool ini mengotomatiskan pengujian Pixie Dust dan Bruteforce PIN terhadap router yang mengaktifkan WPS, supaya pemilik jaringan bisa mengevaluasi kekuatan routernya sendiri.
 
-WiFuX v3.0 is a complete rewrite of the original v1 engine, introducing a global command system, session management, reporting, improved stability, and a built-in interactive help guide — all optimized for Android / Termux.
+Versi **3.0** adalah rilis source bersih oleh **GsmXteaM (CrackMe)**: `main.py` dan `w1.py` yang sebelumnya ter-obfuscation (marshal bytecode) sudah di-decompile kembali menjadi source Python yang terbaca, tanpa obfuscation lagi, sehingga bisa dijalankan di Python modern dan diedit bebas.
 
-> This tool is intended for authorized security testing only. Only use it on networks you own or have explicit permission to test.
+> Gunakan hanya pada jaringan milik sendiri atau yang kamu punya izin tertulis untuk menguji. Be ethical hacking, not a criminal.
 
----
 <div align="center">
-  <a href="https://youtu.be/Y73jDqTqkxI">
-    <img src="https://img.shields.io/badge/wifux_full_setup_video_tutorial-2EA043?style=for-the-badge&logo=android&logoColor=white" alt="WiFuX Full Setup Video Tutorial">
-  </a><br> </div>
-
-## Requirements
-
-- Android device with root access (Magisk or KernelSU)
-- [Termux](https://termux.dev) installed
-- Root-capable WiFi adapter (internal wlan0 or external)
+  <img src="public/Screenshot_20260303-093705.jpg" alt="WiFuX screenshot" width="420">
+</div>
 
 ---
 
-## Installation
+## Fitur
 
-WiFuX v3.0 installs globally. Once set up, you can run it from any directory using the `wifux` command.
+| Fitur | Keterangan |
+|---|---|
+| Pixie Dust | Serangan offline memakai `pixiewps` dari data handshake WPS |
+| Bruteforce PIN | Serangan online PIN WPS dengan deteksi lock dan jeda otomatis |
+| Push Button (PBC) | Mode tombol WPS fisik router |
+| Scan jaringan | Daftar AP WPS di sekitar beserta model dan status rentan |
+| Generator PIN | Algoritma PIN dari MAC (pin24/pin28/pin32, D-Link, ASUS, dan lain-lain) |
+| Menu interaktif | `wifux menu` tanpa langsung menyerang |
+| Sesi & resume | Sesi bruteforce tersimpan dan bisa dilanjutkan |
+| Laporan | Laporan hasil dalam format HTML, TXT, dan JSON |
+| Engine lama | `wifux old` menjalankan engine v1 (`w1.py`) |
+| Perintah global | Sekali install, perintah `wifux` bisa dipanggil dari folder mana pun |
 
-### Method 1 — One Command (Recommended)
+---
+
+## Syarat
+
+- Perangkat Android dengan root aktif (KernelSU / Magisk / APatch), termasuk root sementara
+- [Termux](https://termux.dev) terpasang dan sudah diberi izin root di manager
+- Interface WiFi yang bisa dipakai root, umumnya `wlan0`
+- Paket: `python`, `wpa-supplicant`, `pixiewps`, `iw`, `tsu`
+
+---
+
+## Instalasi
+
+### Metode 1 — Satu Perintah (Disarankan)
 
 ```bash
 curl -sLo installer.sh https://raw.githubusercontent.com/GsmXteaM77/WiFuX/main/installer.sh && bash installer.sh
 ```
 
-This will automatically update packages, install all dependencies, clone the repository, and register the `wifux` global command.
+Installer akan memperbarui paket, memasang dependensi, clone repo ini, dan mendaftarkan perintah global `wifux`.
 
-### Method 2 — Manual
+### Metode 2 — Manual
 
 ```bash
 pkg update && pkg upgrade -y
 pkg install root-repo git tsu python wpa-supplicant pixiewps iw -y
 git clone https://github.com/GsmXteaM77/WiFuX
 cd WiFuX
-chmod +x install.sh
 bash install.sh
 ```
 
 ---
 
-## Commands
+## Perintah
 
-| Command | Description |
+| Perintah | Keterangan |
 |---|---|
-| `wifux` | Run WiFuX with default settings (wlan0 + Pixie Dust) |
-| `wifux menu` | Open WiFuX interactive menu without auto-attack |
-| `wifux old` | Run the legacy engine (w1.py) with wlan0 |
-| `wifux update` | Pull latest updates from GitHub |
-| `wifux help` | Open the built-in interactive help guide |
-| `wifux fix` | Fix root / superuser issues |
-| `wifux contact` | Contact the developer |
+| `wifux` | Jalankan WiFuX default (wlan0 + Pixie Dust) |
+| `wifux menu` | Buka menu interaktif tanpa auto-attack |
+| `wifux old` | Jalankan engine lama (`w1.py`) |
+| `wifux update` | Tarik update terbaru dari GitHub |
+| `wifux help` | Panduan bantuan interaktif bawaan |
+| `wifux fix` | Perbaiki masalah root / superuser |
+| `wifux contact` | Kontak developer |
 
 ---
 
-## Usage
+## Contoh Pemakaian
 
-**Default run — scan nearby networks and attack:**
+Scan lalu serang jaringan di sekitar:
+
 ```bash
 wifux
 ```
 
-**Pixie Dust on a specific router:**
+Pixie Dust ke router tertentu:
+
 ```bash
 wifux -i wlan0 -b <BSSID> -K
 ```
 
-**Bruteforce on a specific router:**
+Bruteforce PIN ke router tertentu:
+
 ```bash
 wifux -i wlan0 -b <BSSID> -B
 ```
 
-**Pixie Dust without touching Android WiFi settings:**
+Pixie Dust tanpa mengubah pengaturan WiFi Android:
+
 ```bash
 wifux -i wlan0 -K --dts
 ```
 
-**Resume a previous session:**
+Lihat dan lanjutkan sesi sebelumnya:
+
 ```bash
 wifux --list-sessions
 wifux -i wlan0 --resume-session <BSSID>
 ```
 
-**Generate an HTML report:**
+Buat laporan HTML setelah berhasil:
+
 ```bash
 wifux -i wlan0 -b <BSSID> -K --html-report
 ```
 
-For the full argument reference, run `wifux help` and select option 5.
+Referensi argumen lengkap: jalankan `wifux help` lalu pilih opsi 5.
 
 ---
 
-## Troubleshooting
+## Pemecahan Masalah
 
 **"No superuser binary detected"**
 
-Run the built-in fix first:
+Jalankan perbaikan bawaan dulu:
+
 ```bash
 wifux fix
 ```
 
-If the issue persists, make sure root is active (KernelSU/Magisk/APatch), Termux has root permission granted in your root manager, and `sudo`/`tsu` works in Termux, then run `wifux fix` again.
+Kalau masih gagal, pastikan root aktif (KernelSU/Magisk/APatch), Termux sudah diberi izin root di manager, dan `sudo`/`tsu` berjalan di Termux, lalu ulangi `wifux fix`.
 
----
+**Masalah umum**
 
-**Common issues and fixes**
-
-| Problem | Fix |
+| Masalah | Solusi |
 |---|---|
-| "Run it as root" error | Run `su` first, then retry |
-| "Unable to up interface" | Check interface name with `ip link show` |
-| wpa_supplicant crash | Run `pkill wpa_supplicant`, then retry |
-| No WPS networks found | Disable Location/GPS, toggle WiFi off and on |
-| Router keeps locking | Add `-d 3` delay or use `--lock-delay 120` |
-| WiFi rfkill blocked | Use `--handle-rfkill` or run `rfkill unblock wifi` |
-| Pixie Dust not working | Router may not be vulnerable — switch to Bruteforce (`-B`) |
+| Error "Run it as root" | Jalankan `su` dulu, lalu ulangi |
+| "Unable to up interface" | Cek nama interface dengan `ip link show` |
+| wpa_supplicant crash | Jalankan `pkill wpa_supplicant`, lalu ulangi |
+| Tidak ada jaringan WPS | Matikan Location/GPS, toggle WiFi off lalu on |
+| Router terus mengunci (NACK berulang) | Berhenti mencoba, reboot router, lalu coba sekali; atau tambah `-d 3` / `--lock-delay 120` |
+| WiFi terblokir rfkill | Pakai `--handle-rfkill` atau `rfkill unblock wifi` |
+| Pixie Dust tidak berhasil | Router mungkin tidak rentan, ganti ke Bruteforce (`-B`) |
 
 ---
 
 ## Changelog
 
-See [CHANGELOG.md](CHANGELOG.md) for a full list of changes between versions.
+Lihat [CHANGELOG.md](CHANGELOG.md) untuk daftar perubahan antar versi.
 
 ---
 
 ## Disclaimer
 
-WiFuX is provided for educational and authorized penetration testing purposes only. You are solely responsible for ensuring you have permission to test any network. The author is not liable for any misuse, damage, or legal consequences resulting from the use of this tool.
+WiFuX disediakan untuk edukasi dan pengujian keamanan yang sah. Kamu bertanggung jawab penuh memastikan punya izin menguji jaringan apa pun. Author tidak bertanggung jawab atas penyalahgunaan, kerusakan, atau konsekuensi hukum dari pemakaian tool ini.
 
 ---
 
-## License
+## Lisensi
 
-This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
+Proyek ini berlisensi MIT. Lihat [LICENSE](LICENSE).
 
 ---
 
@@ -180,6 +203,6 @@ Be Ethical Hacking — Reverse Engineering
 ---
 
 <div align="center">
-If WiFuX has been useful, consider leaving a star on GitHub.<br>
-It helps the project grow and encourages further development.
+Kalau WiFuX bermanfaat, pertimbangkan memberi star di GitHub.<br>
+Itu membantu proyek ini berkembang.
 </div>
