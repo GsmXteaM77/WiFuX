@@ -1021,7 +1021,7 @@ class WiFuXMenu:
                 out = _sp.run(['ip', 'neigh'], capture_output=True, text=True, timeout=5).stdout
                 for line in out.splitlines():
                     parts = line.split()
-                    if 'lladdr' in parts and 'FAILED' not in parts and 'INCOMPLETE' not in parts and not parts[0].startswith('fe80'):
+                    if 'lladdr' in parts and 'FAILED' not in parts and 'INCOMPLETE' not in parts and 'PROBE' not in parts and not parts[0].startswith('fe80'):
                         mac = parts[parts.index('lladdr') + 1]
                         if mac not in seen:
                             seen.add(mac)
