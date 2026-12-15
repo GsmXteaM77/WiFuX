@@ -541,7 +541,7 @@ class WiFuXMenu:
 
     @property
     def MENU_ITEMS(self):
-        return [('1', tr('Scan Otomatis Pintar', 'Smart Auto Scan')), ('2', tr('Scan & Pixie Dust', 'Scan & Pixie Dust')), ('3', tr('Scan & Bruteforce', 'Scan & Bruteforce')), ('4', tr('Target BSSID Tertentu', 'Target Specific BSSID')), ('5', tr('Daftar Sesi Tersimpan', 'List Saved Sessions')), ('6', tr('Analisis Sinyal', 'Signal Analysis')), ('7', tr('Daftar Rentan Pixie Dust', 'Pixie Dust Vuln List')), ('8', tr('Database Router', 'Router Database')), ('9', tr('Lihat Jaringan Terbuka', 'View Cracked Networks')), ('H', tr('Riwayat & Laporan', 'History & Reports')), ('P', tr('Profil Target', 'Target Profiles')), ('A', tr('Audit Pasif (Scan Saja)', 'Passive Audit (Scan Only)')), ('S', tr('Status Lisensi', 'License Status')), ('T', tr('Tema Premium', 'Premium Theme')), ('L', tr('Pilih Bahasa', 'Language')), ('0', tr('Kontak GSMXTEAM', 'Contact GSMXTEAM')), ('q', tr('Keluar', 'Exit'))]
+        return [('1', tr('Scan Otomatis Pintar', 'Smart Auto Scan')), ('2', tr('Scan & Pixie Dust', 'Scan & Pixie Dust')), ('3', tr('Scan & Bruteforce', 'Scan & Bruteforce')), ('4', tr('Target BSSID Tertentu', 'Target Specific BSSID')), ('5', tr('Daftar Sesi Tersimpan', 'List Saved Sessions')), ('6', tr('Analisis Sinyal', 'Signal Analysis')), ('7', tr('Daftar Rentan Pixie Dust', 'Pixie Dust Vuln List')), ('8', tr('Database Router', 'Router Database')), ('9', tr('Lihat Jaringan Terbuka', 'View Cracked Networks')), ('H', tr('Riwayat & Laporan', 'History & Reports')), ('P', tr('Profil Target', 'Target Profiles')), ('A', tr('Audit Pasif (Scan Saja)', 'Passive Audit (Scan Only)')), ('R', tr('Halaman Router', 'Router Page')), ('S', tr('Status Lisensi', 'License Status')), ('T', tr('Tema Premium', 'Premium Theme')), ('L', tr('Pilih Bahasa', 'Language')), ('0', tr('Kontak GSMXTEAM', 'Contact GSMXTEAM')), ('q', tr('Keluar', 'Exit'))]
     def __init__(self, interface='wlan0'):
         self.interface = interface
 
@@ -921,6 +921,59 @@ class WiFuXMenu:
                 time.sleep(1)
 
 
+
+    def _opt_router(self):
+        '''R — Halaman Router / Router Page (Premium)'''
+        import subprocess as _sp
+        gateway = ''
+        # Deteksi gateway dari tabel routing
+        try:
+            out = _sp.run(['ip', 'route'], capture_output=True, text=True, timeout=5).stdout
+            for line in out.splitlines():
+                parts = line.split()
+                if parts[:1] == ['default'] and 'via' in parts:
+                    gateway = parts[parts.index('via') + 1]
+                    break
+        except Exception:
+            pass
+        if not gateway:
+            try:
+                out = _sp.run(['getprop', 'dhcp.wlan0.gateway'], capture_output=True, text=True, timeout=5).stdout.strip()
+                gateway = out
+            except Exception:
+                pass
+        if not gateway:
+            gateway = '192.168.1.1'
+        url = f'http://{gateway}'
+        print(f'{cyan}┌─[ WiFuX Premium ]─•─[ ' + tr('Halaman Router', 'Router Page') + f' ]────────┐{reset}')
+        print(f'{cyan}│{reset}  Gateway : {green}{gateway}{reset}')
+        print(f'{cyan}│{reset}  URL     : {white}{url}{reset}')
+        print(f'{cyan}└──────────────────────────────────────────────┘{reset}')
+        print()
+        try:
+            choice = input(f'[{yellow}?{reset}] ' + tr('Buka halaman router sekarang? [Y/n]: ', 'Open router page now? [Y/n]: ')).strip().lower()
+        except (KeyboardInterrupt, EOFError):
+            return
+        if choice in ('n', 'no'):
+            return
+        cmds = []
+        try:
+            if os.getuid() == 0:
+                cmds.append(['su', '-c', f'am start --user 0 -a android.intent.action.VIEW -d "{url}"'])
+        except Exception:
+            pass
+        cmds += [['termux-open-url', url], ['xdg-open', url]]
+        for cmd in cmds:
+            try:
+                if _sp.run(cmd, stdout=_sp.DEVNULL, stderr=_sp.DEVNULL, timeout=10).returncode == 0:
+                    print(f'{ok} ' + tr('Membuka halaman router...', 'Opening router page...'))
+                    break
+            except Exception:
+                continue
+        else:
+            print(url)
+        self._pause(tr('Tekan Enter untuk kembali ke menu...', 'Press Enter to return to menu...'))
+
     def _opt_license(self):
         '''S — Status Lisensi / License Status'''
         import datetime as _dt
@@ -970,7 +1023,7 @@ class WiFuXMenu:
 
     def run(self):
         self._update_notice = _check_update_notice()
-        ACTIONS = {'1': self._opt_auto, '2': self._opt_pixie, '3': self._opt_bruteforce, '4': self._opt_target, '5': self._opt_sessions, '6': self._opt_signal, '7': self._opt_pixie_list, '8': self._opt_db, '9': self._opt_cracked, 'h': self._opt_history, 'p': self._opt_profiles, 'a': self._opt_passive, 's': self._opt_license, 't': self._opt_theme, 'l': self._opt_language, '0': self._opt_contact}
+        ACTIONS = {'1': self._opt_auto, '2': self._opt_pixie, '3': self._opt_bruteforce, '4': self._opt_target, '5': self._opt_sessions, '6': self._opt_signal, '7': self._opt_pixie_list, '8': self._opt_db, '9': self._opt_cracked, 'h': self._opt_history, 'p': self._opt_profiles, 'a': self._opt_passive, 'r': self._opt_router, 's': self._opt_license, 't': self._opt_theme, 'l': self._opt_language, '0': self._opt_contact}
         while True:
             self._clear()
             self._header()
