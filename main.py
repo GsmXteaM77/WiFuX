@@ -1041,10 +1041,15 @@ class WiFuXMenu:
         except (KeyboardInterrupt, EOFError):
             return
         if target:
-            print(f'{cyan}' + tr('Ping ke ', 'Pinging ') + f'{target}...{reset}')
+            print(f'{cyan}' + tr('Ping loop ke ', 'Loop pinging ') + f'{target} — ' + tr('tekan Ctrl+C untuk stop', 'press Ctrl+C to stop') + f'{reset}')
             try:
-                out = _sp.run(['ping', '-c', '4', '-w', '5', target], capture_output=True, text=True, timeout=15).stdout
-                print(out)
+                proc = _sp.Popen(['ping', target], stdout=_sp.PIPE, stderr=_sp.STDOUT, text=True)
+                try:
+                    for line in proc.stdout:
+                        print(line, end='')
+                except KeyboardInterrupt:
+                    proc.terminate()
+                    print(f'\n{ok} ' + tr('Ping dihentikan.', 'Ping stopped.'))
             except Exception as e:
                 print(f'{red}{e}{reset}')
         else:
@@ -1060,14 +1065,20 @@ class WiFuXMenu:
                 pass
             if gw and gw.count('.') == 3:
                 base = gw.rsplit('.', 1)[0]
-                print(f'{cyan}' + tr('Ping semua perangkat di ', 'Pinging all devices on ') + f'{base}.0/24...{reset}')
-                procs = [_sp.Popen(['ping', '-c', '1', '-w', '1', f'{base}.{i}'], stdout=_sp.DEVNULL, stderr=_sp.DEVNULL) for i in range(1, 255)]
-                for proc in procs:
-                    try:
-                        proc.wait(timeout=3)
-                    except Exception:
-                        proc.kill()
-                print(f'{ok} ' + tr('Selesai. Buka menu [M] untuk melihat perangkatnya.', 'Done. Open menu [M] to see the devices.'))
+                print(f'{cyan}' + tr('Ping loop semua perangkat di ', 'Loop pinging all devices on ') + f'{base}.0/24 — ' + tr('tekan Ctrl+C untuk stop', 'press Ctrl+C to stop') + f'{reset}')
+                putaran = 0
+                try:
+                    while True:
+                        putaran += 1
+                        procs = [_sp.Popen(['ping', '-c', '1', '-w', '1', f'{base}.{i}'], stdout=_sp.DEVNULL, stderr=_sp.DEVNULL) for i in range(1, 255)]
+                        for proc in procs:
+                            try:
+                                proc.wait(timeout=3)
+                            except Exception:
+                                proc.kill()
+                        print(f'{ok} ' + tr('Putaran ping ke-', 'Ping round ') + f'{putaran} ' + tr('selesai, lanjut terus...', 'done, continuing...'))
+                except KeyboardInterrupt:
+                    print(f'\n{ok} ' + tr('Ping loop dihentikan. Buka menu [M] untuk melihat perangkatnya.', 'Loop ping stopped. Open menu [M] to see the devices.'))
             else:
                 print(f'{warn} ' + tr('Gateway tidak terdeteksi.', 'Gateway not detected.'))
         self._pause(tr('Tekan Enter untuk kembali ke menu...', 'Press Enter to return to menu...'))
