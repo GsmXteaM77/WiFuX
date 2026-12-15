@@ -25,6 +25,19 @@ def _load_lang():
             return val
     except Exception:
         pass
+    # Deteksi bahasa sistem perangkat (Android locale)
+    try:
+        import subprocess as _sp
+        for _prop in ('persist.sys.locale', 'ro.product.locale', 'persist.sys.language'):
+            _loc = _sp.run(['getprop', _prop], capture_output=True, text=True, timeout=3).stdout.strip().lower()
+            if _loc:
+                return 'id' if _loc.startswith(('id', 'in')) else 'en'
+    except Exception:
+        pass
+    import locale as _locale
+    _loc = (_locale.getdefaultlocale()[0] or '').lower()
+    if _loc:
+        return 'id' if _loc.startswith(('id', 'in')) else 'en'
     return 'id'
 
 LANG = _load_lang()
