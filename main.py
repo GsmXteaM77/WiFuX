@@ -35,7 +35,17 @@ iinfo = f'{blue}[{white}i{blue}]{reset}'
 p_ok = f'{green}[{white}P{green}]{reset}'
 
 def _print_banner():
-    print('\x1b[1;32m\n██╗    ██╗██╗███████╗██╗   ██╗██╗  ██╗\n██║    ██║██║██╔════╝██║   ██║╚██╗██╔╝\n██║ █╗ ██║██║█████╗  ██║   ██║ ╚███╔╝ \n██║███╗██║██║██╔══╝  ██║   ██║ ██╔██╗ \n╚███╔███╔╝██║██║     ╚██████╔╝██╔╝ ██╗\n ╚══╝╚══╝ ╚═╝╚═╝      ╚═════╝ ╚═╝  ╚═╝\x1b[0m\n\n\x1b[1;36m╭──────────────────────────────────────────╮\n\x1b[1;36m│ \x1b[1;33m✦ \x1b[1;32mAuthor  \x1b[1;37m: GsmXteaM (CrackMe)      \x1b[1;36m│\n\x1b[1;36m│ \x1b[1;33m✦ \x1b[1;32mGitHub  \x1b[1;37m: GsmXteaM77                  \x1b[1;36m│\n\x1b[1;36m│ \x1b[1;33m✦ \x1b[1;32mFacebook\x1b[1;37m: Ojo.Dumeh.Gan                  \x1b[1;36m│\n\x1b[1;36m│ \x1b[1;33m✦ \x1b[1;32mWebsite \x1b[1;37m: https://github.com/GsmXteaM77    \x1b[1;36m│\n\x1b[1;36m╰──────────────────────────────────────────╯\x1b[0m\n       \x1b[1;35m★ \x1b[1;32mVersion \x1b[1;37m: \x1b[1;32mv3.0 \x1b[1;31m(Latest Release)\x1b[0m\n\n\x1b[1;37m[\x1b[1;31m!\x1b[1;37m] \x1b[1;33mUpdate: Type \x1b[1;32mwifux update\x1b[1;33m in terminal\x1b[0m\n\x1b[1;37m[\x1b[1;34m✦\x1b[1;37m] \x1b[1;33mContact: \x1b[1;32mwifux contact \x1b[1;37m|\x1b[1;33m Help: \x1b[1;32mwifux help\x1b[0m\n')
+    rows = [('Author', 'GsmXteaM (CrackMe)'), ('GitHub', 'GsmXteaM77'), ('Facebook', 'Ojo.Dumeh.Gan'), ('Website', 'https://github.com/GsmXteaM77')]
+    width = max(len(f' \u2726 {k:<8}: {v}') for k, v in rows) + 1
+    print('\x1b[1;32m\n\u2588\u2588\u2557    \u2588\u2588\u2557\u2588\u2588\u2557\u2588\u2588\u2588\u2588\u2588\u2588\u2557\u2588\u2588\u2557   \u2588\u2588\u2557\u2588\u2588\u2557  \u2588\u2588\u2557\n\u2588\u2588\u2551    \u2588\u2588\u2551\u2588\u2588\u2551\u2588\u2588\u2554\u2550\u2550\u2550\u2550\u255d\u2588\u2588\u2551   \u2588\u2588\u2551\u255a\u2557\u2588\u2554\u255d\n\u2588\u2588\u2551 \u2588\u2557 \u2588\u2588\u2551\u2588\u2588\u2551\u2588\u2588\u2588\u2588\u2588\u2557  \u2588\u2588\u2551   \u2588\u2588\u2551 \u255a\u2588\u2588\u2554\u255d \n\u2588\u2588\u2551\u2588\u2588\u2588\u2557\u2588\u2588\u2551\u2588\u2588\u2551\u2588\u2588\u2554\u2550\u255d  \u2588\u2588\u2551   \u2588\u2588\u2551 \u2588\u2588\u2554\u255d\u2588\u2588\u2557 \n\u255a\u2588\u2588\u2588\u2554\u255d\u2588\u2588\u2588\u2554\u255d\u2588\u2588\u2551\u2588\u2588\u2551     \u255a\u2588\u2588\u2588\u2588\u2588\u2588\u2554\u255d\u2588\u2588\u2554\u255d \u2588\u2588\u2551\n \u255a\u2550\u2550\u255d\u255a\u2550\u2550\u255d \u255a\u2550\u255d\u255a\u2550\u255d      \u255a\u2550\u2550\u2550\u2550\u2550\u255d \u255a\u2550\u255d  \u255a\u2550\u255d\x1b[0m\n')
+    print('\x1b[1;36m\u256d' + '\u2500' * width + '\u256e\x1b[0m')
+    for k, v in rows:
+        text = f' \u2726 {k:<8}: {v}'
+        print(f'\x1b[1;36m\u2502\x1b[1;33m \u2726 \x1b[1;32m{k:<8}\x1b[1;37m: {v}' + ' ' * (width - len(text)) + '\x1b[1;36m\u2502\x1b[0m')
+    print('\x1b[1;36m\u2570' + '\u2500' * width + '\u256f\x1b[0m')
+    print('       \x1b[1;35m\u2605 \x1b[1;32mVersion \x1b[1;37m: \x1b[1;32mv3.0 \x1b[1;31m(Latest Release)\x1b[0m\n')
+    print('\x1b[1;37m[\x1b[1;31m!\x1b[1;37m] \x1b[1;33mUpdate: Type \x1b[1;32mwifux update\x1b[1;33m in terminal\x1b[0m')
+    print('\x1b[1;37m[\x1b[1;34m\u2726\x1b[1;37m] \x1b[1;33mContact: \x1b[1;32mwifux contact \x1b[1;37m|\x1b[1;33m Help: \x1b[1;32mwifux help\x1b[0m\n')
 
 class WiFuXMenu:
     '''
