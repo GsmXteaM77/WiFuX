@@ -335,7 +335,7 @@ def _check_update_notice():
     local = remote = ''
     for cand in (script_dir, os.getcwd(), str(Path.home() / 'WiFuX')):
         try:
-            local = subprocess.run(['git', '-C', cand, 'rev-parse', 'HEAD'],
+            local = subprocess.run(['git', '-c', 'safe.directory=*', '-C', cand, 'rev-parse', 'HEAD'],
                                    capture_output=True, text=True, timeout=5).stdout.strip()
             if local:
                 break
@@ -359,6 +359,20 @@ def _check_update_notice():
     if remote and local and remote != local:
         return tr('★ Premium: update WiFuX tersedia lebih dulu — jalankan: wifux update',
                   '★ Premium: WiFuX update available early — run: wifux update')
+    # Cadangan: commit lokal tidak terbaca (root/git) -> bandingkan dengan sha terakhir terlihat
+    if remote and not local:
+        seen_file = _wifux_dir() / 'last_remote_sha'
+        try:
+            seen = seen_file.read_text(encoding='utf-8').strip()
+        except Exception:
+            seen = ''
+        try:
+            seen_file.write_text(remote + '\n', encoding='utf-8')
+        except Exception:
+            pass
+        if seen and seen != remote:
+            return tr('★ Premium: update WiFuX tersedia lebih dulu — jalankan: wifux update',
+                      '★ Premium: WiFuX update available early — run: wifux update')
     return None
 
 def passive_score(network, vuln_entries=()):
@@ -964,7 +978,7 @@ class WiFuXMenu:
                     if gw and gw.count('.') == 3:
                         base = gw.rsplit('.', 1)[0]
                         print(f'{cyan}' + tr('Memindai perangkat di jaringan...', 'Scanning devices on the network...') + f'{reset}')
-                        procs = [_sp.Popen(['ping', '-c', '1', '-W', '1', f'{base}.{i}'], stdout=_sp.DEVNULL, stderr=_sp.DEVNULL) for i in range(1, 255)]
+                        procs = [_sp.Popen(['ping', '-c', '1', '-w', '1', f'{base}.{i}'], stdout=_sp.DEVNULL, stderr=_sp.DEVNULL) for i in range(1, 255)]
                         for proc in procs:
                             try:
                                 proc.wait(timeout=3)
