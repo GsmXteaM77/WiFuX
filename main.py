@@ -74,6 +74,151 @@ def _valid_iface(v):
         raise __import__('argparse').ArgumentTypeError(tr('Nama interface tidak valid', 'Invalid interface name'))
     return v
 
+
+# ── Fitur v3.0: lockout, profil, cek update, audit pasif ──
+def _wifux_dir():
+    d = pathlib.Path.home() / '.WiFuX'
+    try:
+        d.mkdir(parents=True, exist_ok=True)
+    except Exception:
+        pass
+    return d
+
+def _load_json_file(path, default):
+    try:
+        data = json.loads(pathlib.Path(path).read_text(encoding='utf-8'))
+        return data if isinstance(data, type(default)) else default
+    except Exception:
+        return default
+
+def _save_json_file(path, data):
+    try:
+        p = pathlib.Path(path)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding='utf-8')
+        return True
+    except Exception:
+        return False
+
+def lockout_count(bssid):
+    data = _load_json_file(_wifux_dir() / 'lockout.json', {})
+    entry = data.get((bssid or '').upper(), {})
+    return int(entry.get('count', 0)) if isinstance(entry, dict) else 0
+
+def record_nack(bssid):
+    """Hitung WSC NACK per BSSID; peringatkan mulai NACK ke-3 (lockout)."""
+    if not bssid:
+        return 0
+    bssid = bssid.upper()
+    path = _wifux_dir() / 'lockout.json'
+    data = _load_json_file(path, {})
+    entry = data.get(bssid, {}) if isinstance(data.get(bssid), dict) else {}
+    count = int(entry.get('count', 0)) + 1
+    data[bssid] = {'count': count, 'last': datetime.now().isoformat()}
+    _save_json_file(path, data)
+    if count >= 3:
+        print(f"{warn} " + tr(
+            f'WSC NACK ke-{count} untuk {bssid} — router kemungkinan lockout. Berhenti, reboot router, lalu coba sekali saja.',
+            f'WSC NACK #{count} for {bssid} — router is likely locked out. Stop, reboot the router, then try once.'))
+    return count
+
+def clear_lockout(bssid):
+    if not bssid:
+        return
+    path = _wifux_dir() / 'lockout.json'
+    data = _load_json_file(path, {})
+    if data.pop(bssid.upper(), None) is not None:
+        _save_json_file(path, data)
+
+def load_profiles():
+    data = _load_json_file(_wifux_dir() / 'profiles.json', [])
+    return [p for p in data if isinstance(p, dict) and p.get('bssid')]
+
+def save_profiles(profiles):
+    return _save_json_file(_wifux_dir() / 'profiles.json', profiles)
+
+def add_profile(label, bssid, mode, pin=''):
+    profiles = load_profiles()
+    profile = {'label': label or bssid.upper(), 'bssid': bssid.upper(),
+               'mode': mode, 'pin': pin or '', 'created': datetime.now().isoformat()}
+    profiles.append(profile)
+    save_profiles(profiles)
+    return profile
+
+def delete_profile(index):
+    profiles = load_profiles()
+    if 0 <= index < len(profiles):
+        removed = profiles.pop(index)
+        save_profiles(profiles)
+        return removed
+    return None
+
+def _check_update_notice():
+    """Cek update maks 1x/6 jam; diam saja kalau offline/gagal."""
+    if os.environ.get('WIFUX_NO_UPDATE_CHECK'):
+        return None
+    script_dir = os.path.dirname(os.path.abspath(sys.argv[0])) or '.'
+    cache = _wifux_dir() / 'last_update_check'
+    now = time.time()
+    try:
+        parts = cache.read_text(encoding='utf-8').split()
+        ts = float(parts[0]); remote = parts[1] if len(parts) > 1 else ''
+        local = parts[2] if len(parts) > 2 else ''
+        if now - ts < 6 * 3600:
+            if remote and local and remote != local:
+                return tr('Update WiFuX tersedia — jalankan: wifux update',
+                          'WiFuX update available — run: wifux update')
+            return None
+    except Exception:
+        pass
+    local = remote = ''
+    try:
+        local = subprocess.run(['git', '-C', script_dir, 'rev-parse', 'HEAD'],
+                               capture_output=True, text=True, timeout=5).stdout.strip()
+        out = subprocess.run(['git', 'ls-remote', 'https://github.com/GsmXteaM77/WiFuX.git', 'HEAD'],
+                             capture_output=True, text=True, timeout=5).stdout.strip()
+        remote = out.split()[0] if out else ''
+    except Exception:
+        pass
+    try:
+        cache.write_text(f'{now} {remote} {local}\n', encoding='utf-8')
+    except Exception:
+        pass
+    if remote and local and remote != local:
+        return tr('Update WiFuX tersedia — jalankan: wifux update',
+                  'WiFuX update available — run: wifux update')
+    return None
+
+def passive_score(network, vuln_entries=()):
+    """Skor kerentanan WPS 0-100 dari data scan saja (tanpa serangan)."""
+    if not network.get('WPS'):
+        return 0, tr('Rendah', 'Low')
+    score = 30
+    if network.get('WPS locked'):
+        score = 10
+    else:
+        score += 20
+    level = network.get('vuln_level', 'non')
+    score += {'strong_chance': 35, 'worth_a_try': 22, 'low_chance': 10}.get(level, 0)
+    hay = ' '.join(str(network.get(k, '')) for k in ('Model', 'Device name', 'ESSID')).lower()
+    prefix = str(network.get('BSSID', '')).replace(':', '').upper()[:6]
+    for entry in vuln_entries:
+        e = str(entry).strip().lower()
+        if e and not e.startswith('#') and (e in hay or e.upper() == prefix):
+            score += 15
+            break
+    try:
+        signal = int(network.get('Level', -100))
+    except Exception:
+        signal = -100
+    if signal >= -60:
+        score += 10
+    elif signal >= -75:
+        score += 5
+    score = max(0, min(100, score))
+    label = tr('Tinggi', 'High') if score >= 70 else tr('Sedang', 'Medium') if score >= 40 else tr('Rendah', 'Low')
+    return score, label
+
 _PHRASES = [
     ('No WPS networks found!', 'Tidak ada jaringan WPS ditemukan!'),
     ('Turn on your hotspot if turned off!', 'Nyalakan hotspot jika mati!'),
@@ -222,7 +367,7 @@ class WiFuXMenu:
 
     @property
     def MENU_ITEMS(self):
-        return [('1', tr('Scan Otomatis Pintar', 'Smart Auto Scan')), ('2', tr('Scan & Pixie Dust', 'Scan & Pixie Dust')), ('3', tr('Scan & Bruteforce', 'Scan & Bruteforce')), ('4', tr('Target BSSID Tertentu', 'Target Specific BSSID')), ('5', tr('Daftar Sesi Tersimpan', 'List Saved Sessions')), ('6', tr('Analisis Sinyal', 'Signal Analysis')), ('7', tr('Daftar Rentan Pixie Dust', 'Pixie Dust Vuln List')), ('8', tr('Database Router', 'Router Database')), ('9', tr('Lihat Jaringan Terbuka', 'View Cracked Networks')), ('L', tr('Pilih Bahasa', 'Language')), ('0', tr('Kontak GSMXTEAM', 'Contact GSMXTEAM')), ('q', tr('Keluar', 'Exit'))]
+        return [('1', tr('Scan Otomatis Pintar', 'Smart Auto Scan')), ('2', tr('Scan & Pixie Dust', 'Scan & Pixie Dust')), ('3', tr('Scan & Bruteforce', 'Scan & Bruteforce')), ('4', tr('Target BSSID Tertentu', 'Target Specific BSSID')), ('5', tr('Daftar Sesi Tersimpan', 'List Saved Sessions')), ('6', tr('Analisis Sinyal', 'Signal Analysis')), ('7', tr('Daftar Rentan Pixie Dust', 'Pixie Dust Vuln List')), ('8', tr('Database Router', 'Router Database')), ('9', tr('Lihat Jaringan Terbuka', 'View Cracked Networks')), ('H', tr('Riwayat & Laporan', 'History & Reports')), ('P', tr('Profil Target', 'Target Profiles')), ('A', tr('Audit Pasif (Scan Saja)', 'Passive Audit (Scan Only)')), ('L', tr('Pilih Bahasa', 'Language')), ('0', tr('Kontak GSMXTEAM', 'Contact GSMXTEAM')), ('q', tr('Keluar', 'Exit'))]
     def __init__(self, interface='wlan0'):
         self.interface = interface
 
@@ -244,6 +389,9 @@ class WiFuXMenu:
                 num_clr = green if key not in ('0',) else yellow
                 print(f'{cyan}│{reset}  {num_clr}[{key}]{reset}  {white}{label}{reset}')
         print(f'{cyan}└{'──────────────────────────────────────────────'}┘{reset}')
+        notice = getattr(self, '_update_notice', None)
+        if notice:
+            print(f'{warn} {yellow}{notice}{reset}')
         print()
 
     def _check_root(self):
@@ -442,6 +590,112 @@ class WiFuXMenu:
         print()
         self._pause()
 
+
+    def _opt_history(self):
+        '''H — Riwayat & Laporan / History & Reports'''
+        sessions_dir = str(pathlib.Path.home()) + '/.WiFuX/sessions/'
+        storage = StorageManager(sessions_dir)
+        networks = list(storage.cracked_networks.values())
+        print(f'{cyan}┌─[ WiFuX ]─•─[ ' + tr('Riwayat & Laporan', 'History & Reports') + f' ]─[ Total: {len(networks)} ]┐{reset}')
+        if not networks:
+            print(f'{cyan}│{reset}  {warn} ' + tr('Belum ada jaringan yang terbuka.', 'No cracked networks found yet.'))
+        for i, data in enumerate(networks, 1):
+            date = str(data.get('date', data.get('timestamp', 'N/A')))[:16].replace('T', ' ')
+            print(f"{cyan}│{reset}  {yellow}#{i}{reset} {white}{data.get('essid', 'N/A')}{reset} | {cyan}{data.get('bssid', 'N/A')}{reset}")
+            print(f"{cyan}│{reset}    PIN: {green}{data.get('pin', 'N/A')}{reset} | PSK: {green}{data.get('psk', data.get('password', 'N/A'))}{reset} | {light_gray}{date}{reset}")
+        print(f'{cyan}└─[ Stay With GSMXTEAM ]──────────────────────────────────┘{reset}')
+        if not networks:
+            self._pause(); return
+        print(f"  {green}[1]{reset}  " + tr('Ekspor laporan HTML', 'Export HTML report'))
+        print(f"  {green}[2]{reset}  " + tr('Ekspor laporan TXT', 'Export TXT report'))
+        print(f"  {green}[3]{reset}  " + tr('Ekspor laporan JSON', 'Export JSON report'))
+        print(f"  {red}[0]{reset}  " + tr('Kembali', 'Back'))
+        try:
+            choice = input(f'[{yellow}?{reset}] ' + tr('Pilih ekspor: ', 'Select export: ')).strip()
+        except (KeyboardInterrupt, EOFError):
+            return
+        if choice in ('1', '2', '3'):
+            reports_dir = os.path.dirname(os.path.abspath(sys.argv[0])) + '/reports/'
+            gen = AdvancedReportGenerator(reports_dir)
+            path = {'1': gen.generate_html, '2': gen.generate_txt, '3': gen.generate_json_report}[choice](networks)
+            if path:
+                print(f'{ok} ' + tr('Laporan tersimpan: ', 'Report saved: ') + f'{green}{path}{reset}')
+        self._pause()
+
+    def _opt_profiles(self):
+        '''P — Profil Target / Target Profiles'''
+        while True:
+            profiles = load_profiles()
+            print(f'{cyan}┌─[ WiFuX ]─•─[ ' + tr('Profil Target', 'Target Profiles') + f' ]─[ Total: {len(profiles)} ]┐{reset}')
+            if not profiles:
+                print(f'{cyan}│{reset}  {info} ' + tr('Belum ada profil tersimpan.', 'No saved profiles yet.'))
+            for i, prof in enumerate(profiles, 1):
+                print(f"{cyan}│{reset}  {yellow}[{i}]{reset} {white}{prof.get('label', '')}{reset} | {cyan}{prof.get('bssid', '')}{reset} | {prof.get('mode', '')}")
+            print(f'{cyan}└─[ Stay With GSMXTEAM ]──────────────────────────────────┘{reset}')
+            print(f"  {green}[a]{reset}  " + tr('Tambah profil', 'Add profile'))
+            print(f"  {green}[d]{reset}  " + tr('Hapus profil', 'Delete profile'))
+            print(f"  {red}[0]{reset}  " + tr('Kembali', 'Back'))
+            try:
+                choice = input(f'[{yellow}?{reset}] ' + tr('Pilih profil untuk dijalankan, atau a/d/0: ', 'Select profile to run, or a/d/0: ')).strip().lower()
+            except (KeyboardInterrupt, EOFError):
+                return
+            if choice in ('0', 'q', ''):
+                return
+            if choice == 'a':
+                try:
+                    label = input(f'  [{yellow}?{reset}] ' + tr('Label profil: ', 'Profile label: ')).strip()
+                    bssid = input(f'  [{yellow}?{reset}] ' + tr('BSSID target (AA:BB:CC:DD:EE:FF): ', 'Target BSSID (AA:BB:CC:DD:EE:FF): ')).strip().upper()
+                except (KeyboardInterrupt, EOFError):
+                    continue
+                if not _re.fullmatch(r'([0-9A-F]{2}:){5}[0-9A-F]{2}', bssid):
+                    print(f"{err} " + tr('Format BSSID tidak valid.', 'Invalid BSSID format.')); continue
+                print(f"  {green}[1]{reset} Pixie Dust  {green}[2]{reset} Bruteforce  {green}[3]{reset} PBC  {green}[4]{reset} " + tr('PIN tertentu', 'Specific PIN'))
+                try:
+                    mode_no = input(f'  [{yellow}?{reset}] ' + tr('Pilih mode [1-4]: ', 'Select mode [1-4]: ')).strip()
+                    pin = ''
+                    if mode_no == '4':
+                        pin = input(f'  [{yellow}?{reset}] ' + tr('Masukkan PIN: ', 'Enter PIN: ')).strip()
+                        if not pin.isdigit() or len(pin) not in (4, 8):
+                            print(f"{err} " + tr('PIN harus 4 atau 8 digit angka.', 'PIN must be 4 or 8 digits.')); continue
+                except (KeyboardInterrupt, EOFError):
+                    continue
+                modes = {'1': 'pixie', '2': 'bruteforce', '3': 'pbc', '4': 'pin'}
+                if mode_no not in modes:
+                    print(f"{err} " + tr('Opsi tidak valid.', 'Invalid option.')); continue
+                add_profile(label, bssid, modes[mode_no], pin)
+                print(f'{ok} ' + tr('Profil tersimpan.', 'Profile saved.'))
+                continue
+            if choice == 'd':
+                try:
+                    no = input(f'  [{yellow}?{reset}] ' + tr('Nomor profil yang dihapus: ', 'Profile number to delete: ')).strip()
+                    removed = delete_profile(int(no) - 1)
+                except (KeyboardInterrupt, EOFError, ValueError):
+                    removed = None
+                print(f'{ok} ' + tr('Profil dihapus.', 'Profile deleted.') if removed else f"{err} " + tr('Opsi tidak valid.', 'Invalid option.'))
+                continue
+            if choice.isdigit() and 1 <= int(choice) <= len(profiles):
+                if not self._check_root():
+                    return
+                prof = profiles[int(choice) - 1]
+                mode = prof.get('mode', 'pixie')
+                if mode == 'pbc':
+                    extra = f"--pbc -b {prof['bssid']}"
+                elif mode == 'bruteforce':
+                    extra = f"-b {prof['bssid']} -B"
+                elif mode == 'pin':
+                    extra = f"-b {prof['bssid']} -p {prof.get('pin', '')}"
+                else:
+                    extra = f"-b {prof['bssid']} -K"
+                self._run_cmd(self._build_cmd(extra))
+                return
+            print(f"{err} " + tr('Opsi tidak valid.', 'Invalid option.'))
+
+    def _opt_passive(self):
+        '''A — Audit Pasif / Passive Audit (scan only, no attack)'''
+        if not self._check_root():
+            return
+        self._run_cmd(self._build_cmd('--passive-audit'))
+
     def _opt_contact(self):
         '''0 — Contact GSMXTEAM via contact.py'''
 
@@ -490,7 +744,8 @@ class WiFuXMenu:
                 time.sleep(1)
 
     def run(self):
-        ACTIONS = {'1': self._opt_auto, '2': self._opt_pixie, '3': self._opt_bruteforce, '4': self._opt_target, '5': self._opt_sessions, '6': self._opt_signal, '7': self._opt_pixie_list, '8': self._opt_db, '9': self._opt_cracked, 'l': self._opt_language, '0': self._opt_contact}
+        self._update_notice = _check_update_notice()
+        ACTIONS = {'1': self._opt_auto, '2': self._opt_pixie, '3': self._opt_bruteforce, '4': self._opt_target, '5': self._opt_sessions, '6': self._opt_signal, '7': self._opt_pixie_list, '8': self._opt_db, '9': self._opt_cracked, 'h': self._opt_history, 'p': self._opt_profiles, 'a': self._opt_passive, 'l': self._opt_language, '0': self._opt_contact}
         while True:
             self._clear()
             self._header()
@@ -2104,6 +2359,7 @@ class Companion:
         self.timeout = 10
         self.m57_timeout = 30.0
         self.nack_threshold = 3
+        self._current_bssid = None
         self.attack_stats = {'attempts': 0, 'start_time': None, 'consecutive_failures': 0, 'consecutive_timeouts': 0, 'consecutive_nacks': 0, 'last_pin': None, 'lock_detected': False}
         self.tempdir = tempfile.mkdtemp()
         with tempfile.NamedTemporaryFile(mode='w', suffix='.conf', delete=False) as temp:
@@ -2220,6 +2476,7 @@ class Companion:
                 return True
             if 'Received WSC_NACK' in line:
                 self.connection_status.status = 'WSC_NACK'
+                record_nack(getattr(self, '_current_bssid', None))
                 print(f'{info} Received WSC NACK')
                 print(f'{err} Error: wrong PIN code')
                 return True
@@ -2353,6 +2610,7 @@ class Companion:
         save_entry(ssid=essid, pin=wps_pin, psk=wpa_psk)
 
     def __saveResult(self, bssid, essid, wps_pin, wpa_psk):
+        clear_lockout(bssid)
         if not os.path.exists(self.reports_dir):
             os.makedirs(self.reports_dir)
         filename = self.reports_dir + 'stored'
@@ -2455,6 +2713,7 @@ class Companion:
             return pin
 
     def __wps_connection(self, bssid=None, pin=None, pixiemode=False, pbc_mode=False, verbose=None):
+        self._current_bssid = bssid
         if not verbose:
             verbose = self.print_debug
         self.pixie_creds.clear()
@@ -3156,7 +3415,7 @@ Returns (level, vendor):
             return 'low_chance', weak_vendor
         return ('non', None)
 
-    def iw_scanner(self) -> Dict[int, dict]:
+    def iw_scanner(self, print_list=True) -> Dict[int, dict]:
         def handle_network(line, result, networks):
             networks.append({'Security type': 'Unknown', 'WPS': False, 'WPS locked': False, 'Model': '', 'Model number': '', 'Device name': ''})
             networks[-1]['BSSID'] = result.group(1).upper()
@@ -3262,6 +3521,8 @@ Returns (level, vendor):
                 return text
             return text
 
+        if not print_list:
+            return network_list
         print('Network marks: {1} {0} {2} {0} {3} {0} {4} {0} {5}'.format('|', colored('Strong Chance', color='bright_green'), colored('Worth a Try', color='magenta'), colored('Low Chance', color='orange'), colored('Stored', color='yellow'), colored('WPS Locked', color='red')))
         print('Networks list:\n')
         network_list_items = list(network_list.items())
@@ -3857,6 +4118,7 @@ if __name__ == '__main__':
     parser.add_argument('--auto-pin-timeout', type=int, default=15, metavar='SEC', help=tr('Timeout per percobaan PIN mode --auto [15]', 'Timeout per PIN attempt in --auto mode [15]'))
     parser.add_argument('--auto-reset', action='store_true', help=tr('Hapus riwayat --auto supaya semua jaringan dicoba lagi', 'Clear --auto attacked history so all networks get tried again'))
     parser.add_argument('--auto-signal', type=int, default=-85, metavar='DBM', help=tr('Lewati jaringan lebih lemah dari dBm ini mode --auto [bawaan: -85]', 'Skip networks weaker than this dBm in --auto mode [default: -85]'))
+    parser.add_argument('--passive-audit', action='store_true', help=tr('Audit pasif: scan saja, skor kerentanan WPS tiap jaringan, tanpa serangan', 'Passive audit: scan only, score WPS vulnerability per network, no attack'))
     parser.add_argument('--list-all-models', action='store_true', help=tr('Tampilkan semua model/vendor router di database lalu keluar', 'List all router models/vendors in database and exit'))
     _argv = sys.argv[1:]
     if '--lang' in _argv:
@@ -3900,6 +4162,29 @@ if __name__ == '__main__':
         globals()['iinfo'] = '[i]'
         globals()['p_ok'] = '[P]'
     _print_banner()
+
+    if getattr(args, 'passive_audit', False):
+        if os.getuid() != 0:
+            die('Run it as root')
+        if not ifaceUp(args.interface):
+            die('Unable to up interface "{}"'.format(args.interface))
+        try:
+            with open(args.vuln_list, 'r', encoding='utf-8') as _f:
+                _vuln_entries = _f.read().splitlines()
+        except Exception:
+            _vuln_entries = []
+        _scanner = WiFiScanner(args.interface, _vuln_entries, reverse_scan=args.reverse_scan)
+        _networks = _scanner.iw_scanner(print_list=False)
+        print(f'{cyan}┌─[ WiFuX ]─•─[ ' + tr('Audit Pasif WPS (tanpa serangan)', 'Passive WPS Audit (no attack)') + ' ]┐' + reset)
+        if not _networks:
+            print(f'{cyan}│{reset}  {warn} ' + tr('Tidak ada jaringan WPS ditemukan!', 'No WPS networks found!'))
+        for _n, _net in sorted(_networks.items()):
+            _score, _label = passive_score(_net, _vuln_entries)
+            _locked = tr('terkunci', 'locked') if _net.get('WPS locked') else tr('tidak terkunci', 'unlocked')
+            print(f"{cyan}│{reset}  {yellow}#{_n}{reset} {white}{_net.get('ESSID', 'N/A')}{reset} | {cyan}{_net.get('BSSID', 'N/A')}{reset}")
+            print(f"{cyan}│{reset}    " + tr('Skor', 'Score') + f": {green}{_score}/100 ({_label}){reset} | WPS: {_locked} | " + tr('Sinyal', 'Signal') + f": {_net.get('Level', 'N/A')} dBm | {_net.get('Model', '')} {_net.get('Device name', '')}")
+        print(f'{cyan}└─[ Stay With GSMXTEAM ]──────────────────────────────────┘{reset}')
+        sys.exit(0)
     if args.auto or args.auto_reset:
         if sys.hexversion < 3170544:
             die('The program requires Python 3.6 and above')

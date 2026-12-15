@@ -50,6 +50,11 @@ Versi **3.0** adalah rilis source bersih oleh **GsmXteaM (CrackMe)**: `main.py` 
 | Sesi & resume | Sesi bruteforce tersimpan dan bisa dilanjutkan |
 | Laporan | Laporan hasil dalam format HTML, TXT, dan JSON |
 | Engine lama | `wifux old` menjalankan engine v1 (`w1.py`) |
+| Deteksi lockout | Hitung WSC NACK per BSSID (`~/.WiFuX/lockout.json`), peringatan berhenti/reboot router mulai NACK ke-3, bersih otomatis saat berhasil |
+| Riwayat & Laporan (menu H) | Daftar jaringan terbuka tersimpan + ekspor laporan HTML/TXT/JSON dari menu |
+| Profil Target (menu P) | Simpan BSSID + mode favorit (`~/.WiFuX/profiles.json`), jalankan/hapus dari menu |
+| Audit Pasif (menu A / `--passive-audit`) | Scan saja tanpa serangan, skor kerentanan WPS 0-100 per jaringan |
+| Cek update otomatis | Menu memberi tahu bila ada update (cek maks 1x/6 jam, diam saat offline) |
 | Perintah global | Sekali install, perintah `wifux` bisa dipanggil dari folder mana pun |
 
 ---

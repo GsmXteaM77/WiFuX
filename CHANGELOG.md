@@ -12,6 +12,12 @@ All notable changes to WiFuX are documented in this file.
 - No more marshal/obfuscation: the script runs on any modern Python version
 - Branding unified to GsmXteaM (CrackMe) / GsmXteaM77
 - Install method now points to https://github.com/GsmXteaM77/WiFuX
+- Lockout detection: counts WSC NACK per BSSID in `~/.WiFuX/lockout.json`, warns from the 3rd NACK to stop/reboot the router, cleared on success (main + w1)
+- History & Reports menu [H]: saved cracked networks with HTML/TXT/JSON export from the menu
+- Target Profiles menu [P]: save BSSID + mode in `~/.WiFuX/profiles.json`, run/delete from the menu
+- Passive Audit menu [A] / `--passive-audit`: scan-only WPS vulnerability score 0-100 per network, no attack
+- Automatic update check on menu open (throttled to once per 6 hours, silent offline)
+- Indonesian/English language menu [L], synced across menu, scan, help, contact, reports, and the legacy engine
 
 ---
 

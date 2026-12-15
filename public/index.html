@@ -42,7 +42,7 @@
         <section class="hero">
             <div class="badge">v3.0 - Clean Source by GsmXteaM</div>
             <h1>WiFuX <span class="text-gradient">v3.0</span> WPS Auditing Tool</h1>
-            <p>Tool audit keamanan WPS untuk Android yang berjalan di Termux. Versi 3.0 adalah rilis source bersih oleh GsmXteaM (CrackMe) tanpa obfuscation: scan jaringan, Pixie Dust, Bruteforce PIN, mode PBC, sesi yang bisa dilanjutkan, dan laporan HTML/TXT/JSON untuk menguji router milik sendiri.</p>
+            <p>Tool audit keamanan WPS untuk Android yang berjalan di Termux. Versi 3.0 adalah rilis source bersih oleh GsmXteaM (CrackMe) tanpa obfuscation: scan jaringan, Pixie Dust, Bruteforce PIN, mode PBC, sesi yang bisa dilanjutkan, laporan HTML/TXT/JSON, deteksi lockout NACK, riwayat &amp; laporan, profil target, audit pasif tanpa serangan, cek update otomatis, dan pilihan bahasa Indonesia/English untuk menguji router milik sendiri.</p>
             
             <div class="hero-assets">
                 <img src="Screenshot_WiFuX_v3.png" alt="WiFuX Terminal Interface" class="app-screenshot" onerror="this.style.display='none'">
@@ -180,6 +180,14 @@ echo "✅ tsu patched successfully"</code>
                 <div class="cli-item">
                     <span>Urutan Scan Terbalik</span>
                     <code>wifux -i wlan0 -r</code>
+                </div>
+                <div class="cli-item">
+                    <span>Audit Pasif (Scan Saja)</span>
+                    <code>wifux -i wlan0 --passive-audit</code>
+                </div>
+                <div class="cli-item">
+                    <span>Riwayat, Laporan &amp; Profil Target</span>
+                    <code>wifux menu</code>
                 </div>
                 <div class="cli-item">
                     <span>Update WiFuX</span>

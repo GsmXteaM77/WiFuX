@@ -12,6 +12,7 @@ from datetime import datetime
 import collections
 import statistics
 import csv
+import json
 from typing import Dict
 # ── Bahasa / Language (id|en) ─────────────────
 def _load_lang():
@@ -52,6 +53,49 @@ def _valid_iface(v):
     if not _re.fullmatch(r'[A-Za-z0-9_.-]{1,16}', v or ''):
         raise __import__('argparse').ArgumentTypeError(tr('Nama interface tidak valid', 'Invalid interface name'))
     return v
+
+
+def _wifux_dir():
+    d = pathlib.Path.home() / '.WiFuX'
+    try:
+        d.mkdir(parents=True, exist_ok=True)
+    except Exception:
+        pass
+    return d
+
+def record_nack(bssid):
+    if not bssid:
+        return 0
+    bssid = bssid.upper()
+    path = _wifux_dir() / 'lockout.json'
+    try:
+        data = json.loads(path.read_text(encoding='utf-8'))
+        if not isinstance(data, dict):
+            data = {}
+    except Exception:
+        data = {}
+    entry = data.get(bssid, {}) if isinstance(data.get(bssid), dict) else {}
+    count = int(entry.get('count', 0)) + 1
+    data[bssid] = {'count': count, 'last': datetime.now().isoformat()}
+    try:
+        path.write_text(json.dumps(data, indent=2), encoding='utf-8')
+    except Exception:
+        pass
+    if count >= 3:
+        print('[!] ' + tr(f'WSC NACK ke-{count} untuk {bssid} — router kemungkinan lockout. Berhenti, reboot router, lalu coba sekali saja.',
+                          f'WSC NACK #{count} for {bssid} — router is likely locked out. Stop, reboot the router, then try once.'))
+    return count
+
+def clear_lockout(bssid):
+    if not bssid:
+        return
+    path = _wifux_dir() / 'lockout.json'
+    try:
+        data = json.loads(path.read_text(encoding='utf-8'))
+        if isinstance(data, dict) and data.pop(bssid.upper(), None) is not None:
+            path.write_text(json.dumps(data, indent=2), encoding='utf-8')
+    except Exception:
+        pass
 
 _PHRASES = [
     ('Select target (press Enter to refresh):', 'Pilih target (Enter untuk refresh):'),
@@ -493,6 +537,7 @@ class Companion:
                 return True
             if 'Received WSC_NACK' in line:
                 self.connection_status.status = 'WSC_NACK'
+                record_nack(getattr(self, '_current_bssid', None))
                 print('[*] Received WSC NACK')
                 print('[-] Error: wrong PIN code')
                 return True
@@ -648,6 +693,7 @@ class Companion:
             return pin
 
     def __wps_connection(self, bssid, pin, pixiemode=False, verbose=None):
+        self._current_bssid = bssid
         if not verbose:
             verbose = self.print_debug
         self.pixie_creds.clear()
@@ -700,6 +746,7 @@ class Companion:
         else:
             self.__wps_connection(bssid, pin, pixiemode)
         if self.connection_status.status == 'GOT_PSK':
+            clear_lockout(bssid)
             self.__credentialPrint(pin, self.connection_status.wpa_psk, self.connection_status.essid)
             if self.save_result:
                 self.__saveResult(bssid, self.connection_status.essid, pin, self.connection_status.wpa_psk)
