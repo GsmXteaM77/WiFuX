@@ -11,10 +11,10 @@
 
 **WiFuX v2.0** — WPS Security Auditing Tool for Android / Termux
 
-[![Version](https://img.shields.io/badge/version-2.0-brightgreen)](https://github.com/msrofficial/WiFuX/releases)
+[![Version](https://img.shields.io/badge/version-2.0-brightgreen)](https://github.com/GsmXteaM77/WiFuX/releases)
 [![Platform](https://img.shields.io/badge/platform-Android%20%2F%20Termux-blue)](https://termux.dev)
 [![License](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
-[![Visitors](https://visitor-badge.laobi.icu/badge?page_id=msrofficial.wifux)](https://github.com/msrofficial/WiFuX)
+[![Visitors](https://visitor-badge.laobi.icu/badge?page_id=GsmXteaM77.wifux)](https://github.com/GsmXteaM77/WiFuX)
 
 </div>
 
@@ -49,7 +49,7 @@ WiFuX v2.0 installs globally. Once set up, you can run it from any directory usi
 ### Method 1 — One Command (Recommended)
 
 ```bash
-curl -sLo installer.sh https://raw.githubusercontent.com/msrofficial/WiFuX/main/installer.sh && bash installer.sh
+curl -sLo installer.sh https://raw.githubusercontent.com/GsmXteaM77/WiFuX/main/installer.sh && bash installer.sh
 ```
 
 This will automatically update packages, install all dependencies, clone the repository, and register the `wifux` global command.
@@ -59,7 +59,7 @@ This will automatically update packages, install all dependencies, clone the rep
 ```bash
 pkg update && pkg upgrade -y
 pkg install root-repo git tsu python wpa-supplicant pixiewps iw -y
-git clone https://github.com/msrofficial/WiFuX
+git clone https://github.com/GsmXteaM77/WiFuX
 cd WiFuX
 chmod +x install.sh
 bash install.sh
@@ -174,11 +174,11 @@ This project is licensed under the MIT License. See [LICENSE](LICENSE) for detai
 
 | Platform | Link |
 |---|---|
-| GitHub | [msrofficial](https://github.com/msrofficial) |
-| Facebook | [sakibur.msr](https://facebook.com/sakibur.msr) |
-| Instagram | [msr.sakibur](https://instagram.com/msr.sakibur) |
-| Telegram | [@msrofficial](https://t.me/msrofficial) |
-| Website | [msrsakibur.pro.bd](https://msrsakibur.pro.bd) |
+| GitHub | [GsmXteaM77](https://github.com/GsmXteaM77) |
+| Facebook | [Ojo.Dumeh.Gan](https://m.facebook.com/Ojo.Dumeh.Gan) |
+| Instagram | [_syaiful_arif](https://www.instagram.com/_syaiful_arif) |
+| Telegram | [@crv9x](https://t.me/crv9x) |
+| WhatsApp | [GsmXteaM](https://wa.me/6285926412675) |
 
 Honorable mentions include: rofl0r, Rayhan, Alamin, Sojib, Sanji, Mustakin, Sakib, rizzi
 
