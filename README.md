@@ -9,7 +9,7 @@
  ╚══╝╚══╝ ╚═╝╚═╝      ╚═════╝ ╚═╝  ╚═╝
 ```
 
-**WiFuX v3.0** — WPS Security Auditing Tool for Android / Termux
+**WiFuX v3.1** — WPS Security Auditing Tool for Android / Termux
 
 👾 **GSMXTEAM — Reverse Engineer**
 

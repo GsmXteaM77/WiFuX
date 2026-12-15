@@ -4,6 +4,16 @@ All notable changes to WiFuX are documented in this file.
 
 ---
 
+## v3.1 — 2026-12-15
+
+- Menu Pilih Bahasa Indonesia/English (menu L), tersimpan di `~/.WiFuX/lang`, tersinkron di menu, scan, help, contact, laporan, `--help`, dan engine lama `w1.py`.
+- Deteksi lockout otomatis: hitung WSC NACK per BSSID, peringatan berhenti/reboot router mulai NACK ke-3, bersih saat berhasil.
+- Menu Riwayat & Laporan (H): daftar jaringan terbuka tersimpan dan ekspor HTML/TXT/JSON dari menu.
+- Cek update otomatis saat menu dibuka (maksimal 1x per 6 jam, diam saat offline).
+- Menu Profil Target (P): simpan label, BSSID, dan mode serangan router sendiri.
+- Menu Audit Pasif (A) / `--passive-audit`: scan saja dengan skor kerentanan WPS 0-100, tanpa serangan.
+- Perbaikan bug audit: EOF/Ctrl+D keluar bersih tanpa traceback, validasi BSSID/interface/PIN, kontak WhatsApp/Telegram terbuka dari menu root, banner persis repo asli, Ctrl+C di pilihan target bersih, screenshot v3.0 di README dan situs.
+
 ## v3.0 — 2026
 
 ### Clean Source Release by GsmXteaM
