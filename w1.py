@@ -13,7 +13,7 @@ import collections
 import statistics
 import csv
 from typing import Dict
-print('\n\x1b[1;32m\n██╗    ██╗██╗███████╗██╗   ██╗██╗  ██╗\n██║    ██║██║██╔════╝██║   ██║╚██╗██╔╝\n██║ █╗ ██║██║█████╗  ██║   ██║ ╚███╔╝ \n██║███╗██║██║██╔══╝  ██║   ██║ ██╔██╗ \n╚███╔███╔╝██║██║     ╚██████╔╝██╔╝ ██╗\n ╚══╝╚══╝ ╚═╝╚═╝      ╚═════╝ ╚═╝  ╚═╝ \n\x1b[1;37m\n[\x1b[1;32m+\x1b[1;37m] Modified By: GsmXteaM (CrackMe)\n[\x1b[1;32m+\x1b[1;37m] GitHub     : GsmXteaM77\n[\x1b[1;32m+\x1b[1;37m] Facebook   : Ojo.Dumeh.Gan\n[\x1b[1;32m+\x1b[1;37m] Website    : https://github.com/GsmXteaM77 \n\x1b[1;32m\n\t\t\tVersion: WiFuX v1.0\n\x1b[1;37m\n')
+print('\n\x1b[1;32m\n██╗    ██╗██╗███████╗██╗   ██╗██╗  ██╗\n██║    ██║██║██╔════╝██║   ██║╚██╗██╔╝\n██║ █╗ ██║██║█████╗  ██║   ██║ ╚███╔╝ \n██║███╗██║██║██╔══╝  ██║   ██║ ██╔██╗ \n╚███╔███╔╝██║██║     ╚██████╔╝██╔╝ ██╗\n ╚══╝╚══╝ ╚═╝╚═╝      ╚═════╝ ╚═╝  ╚═╝ \n\x1b[1;37m\n[\x1b[1;32m+\x1b[1;37m] Modified By: GsmXteaM (CrackMe)\n[\x1b[1;32m+\x1b[1;37m] GitHub     : GsmXteaM77\n[\x1b[1;32m+\x1b[1;37m] Facebook   : Ojo.Dumeh.Gan\n[\x1b[1;32m+\x1b[1;37m] Website    : https://github.com/GsmXteaM77 \n\x1b[1;32m\n\t\t\tVersion: WiFuX v3.0\n\x1b[1;37m\n')
 
 class NetworkAddress:
     def __init__(self, mac):
@@ -860,7 +860,7 @@ class WiFiScanner:
 
     def prompt_network(self) -> str:
         os.system('clear')
-        print('\n\x1b[1;32m\n██╗    ██╗██╗███████╗██╗   ██╗██╗  ██╗\n██║    ██║██║██╔════╝██║   ██║╚██╗██╔╝\n██║ █╗ ██║██║█████╗  ██║   ██║ ╚███╔╝ \n██║███╗██║██║██╔══╝  ██║   ██║ ██╔██╗ \n╚███╔███╔╝██║██║     ╚██████╔╝██╔╝ ██╗\n ╚══╝╚══╝ ╚═╝╚═╝      ╚═════╝ ╚═╝  ╚═╝ \n\x1b[1;37m\n[\x1b[1;32m+\x1b[1;37m] Modified By: GsmXteaM (CrackMe)\n[\x1b[1;32m+\x1b[1;37m] GitHub     : GsmXteaM77\n[\x1b[1;32m+\x1b[1;37m] Facebook   : Ojo.Dumeh.Gan\n[\x1b[1;32m+\x1b[1;37m] Website    : https://github.com/GsmXteaM77 \n\x1b[1;32m\n\t\t\tVersion: WiFuX v1.0\n\x1b━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n')
+        print('\n\x1b[1;32m\n██╗    ██╗██╗███████╗██╗   ██╗██╗  ██╗\n██║    ██║██║██╔════╝██║   ██║╚██╗██╔╝\n██║ █╗ ██║██║█████╗  ██║   ██║ ╚███╔╝ \n██║███╗██║██║██╔══╝  ██║   ██║ ██╔██╗ \n╚███╔███╔╝██║██║     ╚██████╔╝██╔╝ ██╗\n ╚══╝╚══╝ ╚═╝╚═╝      ╚═════╝ ╚═╝  ╚═╝ \n\x1b[1;37m\n[\x1b[1;32m+\x1b[1;37m] Modified By: GsmXteaM (CrackMe)\n[\x1b[1;32m+\x1b[1;37m] GitHub     : GsmXteaM77\n[\x1b[1;32m+\x1b[1;37m] Facebook   : Ojo.Dumeh.Gan\n[\x1b[1;32m+\x1b[1;37m] Website    : https://github.com/GsmXteaM77 \n\x1b[1;32m\n\t\t\tVersion: WiFuX v3.0\n\x1b━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n')
         networks = self.iw_scanner()
         if not networks:
             print('[\x1b[1;31mi\x1b[1;37m] No WPS networks found!')

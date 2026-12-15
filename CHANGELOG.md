@@ -4,6 +4,17 @@ All notable changes to WiFuX are documented in this file.
 
 ---
 
+## v3.0 — 2026
+
+### Clean Source Release by GsmXteaM
+
+- Decompiled the formerly obfuscated `main.py` (Python 3.14) and `w1.py` (Python 3.13) back to clean, readable source
+- No more marshal/obfuscation: the script runs on any modern Python version
+- Branding unified to GsmXteaM (CrackMe) / GsmXteaM77
+- Install method now points to https://github.com/GsmXteaM77/WiFuX
+
+---
+
 ## v2.0 — 2026
 
 ### Core Engine

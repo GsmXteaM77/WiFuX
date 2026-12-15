@@ -9,9 +9,9 @@
  ╚══╝╚══╝ ╚═╝╚═╝      ╚═════╝ ╚═╝  ╚═╝
 ```
 
-**WiFuX v2.0** — WPS Security Auditing Tool for Android / Termux
+**WiFuX v3.0** — WPS Security Auditing Tool for Android / Termux
 
-[![Version](https://img.shields.io/badge/version-2.0-brightgreen)](https://github.com/GsmXteaM77/WiFuX/releases)
+[![Version](https://img.shields.io/badge/version-3.0-brightgreen)](https://github.com/GsmXteaM77/WiFuX/releases)
 [![Platform](https://img.shields.io/badge/platform-Android%20%2F%20Termux-blue)](https://termux.dev)
 [![License](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 [![Visitors](https://visitor-badge.laobi.icu/badge?page_id=GsmXteaM77.wifux)](https://github.com/GsmXteaM77/WiFuX)
@@ -24,7 +24,7 @@
 
 WiFuX is a WPS (Wi-Fi Protected Setup) security auditing tool built for Android devices running Termux. It automates Pixie Dust and Bruteforce attacks against WPS-enabled routers, allowing security researchers and network administrators to evaluate the strength of their own wireless infrastructure.
 
-WiFuX v2.0 is a complete rewrite of the original v1 engine, introducing a global command system, session management, reporting, improved stability, and a built-in interactive help guide — all optimized for Android / Termux.
+WiFuX v3.0 is a complete rewrite of the original v1 engine, introducing a global command system, session management, reporting, improved stability, and a built-in interactive help guide — all optimized for Android / Termux.
 
 > This tool is intended for authorized security testing only. Only use it on networks you own or have explicit permission to test.
 
@@ -44,7 +44,7 @@ WiFuX v2.0 is a complete rewrite of the original v1 engine, introducing a global
 
 ## Installation
 
-WiFuX v2.0 installs globally. Once set up, you can run it from any directory using the `wifux` command.
+WiFuX v3.0 installs globally. Once set up, you can run it from any directory using the `wifux` command.
 
 ### Method 1 — One Command (Recommended)
 
