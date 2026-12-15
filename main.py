@@ -991,7 +991,8 @@ class WiFuXMenu:
             print(f'{cyan}┌─[ WiFuX Premium ]─•─[ ' + tr('Monitor Live WiFi', 'Live WiFi Monitor') + f' ]─[ {len(devices)} ' + tr('perangkat', 'devices') + f' ]┐{reset}')
             if devices:
                 for i, (ip, mac, state) in enumerate(devices, 1):
-                    print(f'{cyan}│{reset}  {green}[{i}]{reset}  {white}{ip:<15}{reset}  {yellow}{mac}{reset}  {cyan}{state}{reset}')
+                    _st = {'REACHABLE': tr('AKTIF', 'REACHABLE'), 'STALE': tr('LAMA', 'STALE'), 'DELAY': tr('TUNDA', 'DELAY'), 'PROBE': tr('CEK', 'PROBE'), 'ARP': 'ARP'}.get(state, state)
+                    print(f'{cyan}│{reset}  {green}[{i}]{reset}  {white}{ip:<15}{reset}  {yellow}{mac}{reset}  {cyan}{_st}{reset}')
             else:
                 print(f'{cyan}│{reset}  ' + tr('Belum ada perangkat terdeteksi.', 'No devices detected yet.'))
             print(f'{cyan}└──────────────────────────────────────────────┘{reset}')
