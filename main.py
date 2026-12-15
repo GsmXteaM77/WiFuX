@@ -3742,19 +3742,41 @@ if __name__ == '__main__':
                 companion.pin_algo = args.pin_algo
                 companion.check_vuln = args.check_vuln
                 companion.single_connection(pbc_mode=True)
-            elif not args.bssid:
-                pass
-            try:
-                with open(args.vuln_list, 'r', encoding='utf-8') as file:
-                    vuln_list = file.read().splitlines()
-            except FileNotFoundError:
-                vuln_list = []
             else:
-                scanner = WiFiScanner(args.interface, vuln_list, reverse_scan=args.reverse_scan)
-                if not args.loop:
-                    print(f'{info} BSSID not specified (--bssid) — scanning for available networks')
-                if args.detect_weak_algo:
-                    pass
+                try:
+                    with open(args.vuln_list, 'r', encoding='utf-8') as file:
+                        vuln_list = file.read().splitlines()
+                except FileNotFoundError:
+                    vuln_list = []
+                if not args.bssid:
+                    scanner = WiFiScanner(args.interface, vuln_list, reverse_scan=args.reverse_scan)
+                    if not args.loop:
+                        print(f'{info} BSSID not specified (--bssid) — scanning for available networks')
+                    args.bssid = scanner.prompt_network()
+                if args.bssid:
+                    companion = Companion(args.interface, print_debug=args.verbose, loop=args.loop)
+                    companion.timeout = args.timeout
+                    companion.m57_timeout = args.m57_timeout
+                    companion.lock_delay = args.lock_delay
+                    companion.max_attempts = args.max_attempts
+                    companion.ignore_locks = args.ignore_locks
+                    companion.mac_changer = args.mac_changer
+                    companion.json_output = args.json_output
+                    companion.csv_output = args.csv_output
+                    companion.log_file = args.log_file
+                    companion.vuln_list_file = args.vuln_list
+                    companion.add_to_vuln_list = args.auto_vuln_list
+                    companion.write_legacy = args.write_legacy
+                    companion.pin_algo = args.pin_algo
+                    companion.check_vuln = args.check_vuln
+                    if getattr(args, 'bruteforce', False):
+                        companion.smart_bruteforce(args.bssid, args.pin, args.delay or None)
+                    elif getattr(args, 'pixie_dust', False):
+                        companion.single_connection(args.bssid, pin=args.pin, pixiemode=True, showpixiecmd=args.show_pixie_cmd, pixieforce=args.pixie_force)
+                    elif args.pin:
+                        companion.single_connection(args.bssid, pin=args.pin, pixiemode=False)
+                    else:
+                        companion.single_connection(args.bssid, pin=None, pixiemode=True, showpixiecmd=args.show_pixie_cmd, pixieforce=args.pixie_force)
         except:
             if isAndroid():
                 if not args.dont_touch_settings:
